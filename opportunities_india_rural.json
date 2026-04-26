@@ -1,0 +1,310 @@
+{
+  "version": "0.1",
+  "country": "IND-RUR",
+  "schema_note": "Skills are ESCO-style preferred labels resolved to URIs at runtime via embedding match. relevant_task_categories link to onet_tasks_curated.json categories for the task-level risk module.",
+  "opportunity_count": 12,
+  "opportunities": [
+    {
+      "id": "ind_rur_001",
+      "country": "IND-RUR",
+      "title": "Farm worker (own family land or share-cropping)",
+      "description": "Plant, tend, and harvest crops on family or leased land, typically rice and wheat in Bihar; supplement with seasonal kharif/rabi work.",
+      "sector": "Agriculture, forestry and fishing (ISIC 01)",
+      "isco_group": "9211",
+      "required_skills": [
+        "perform agricultural operations",
+        "use hand tools for cultivation",
+        "identify crop pests and diseases",
+        "operate basic farm equipment"
+      ],
+      "relevant_task_categories": [
+        "agriculture_crops"
+      ],
+      "wage_floor_local": 6000,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 1.4,
+      "employment_type": "agriculture_owner_operator",
+      "capital_required_local": 0,
+      "credential_required": "none",
+      "realism_notes": "Reflects net subsistence-plus-surplus on a small holding (1-2 acres). PLFS 2023 rural Bihar median earnings."
+    },
+    {
+      "id": "ind_rur_002",
+      "country": "IND-RUR",
+      "title": "MGNREGA labourer",
+      "description": "Government-guaranteed manual labor on rural public works (water conservation, road work, plantations) up to 100 days per household per year.",
+      "sector": "Public administration (ISIC 84) / Construction (ISIC 41)",
+      "isco_group": "9621",
+      "required_skills": [
+        "perform manual labour",
+        "use basic construction tools",
+        "follow worksite safety procedures"
+      ],
+      "relevant_task_categories": [
+        "construction_labor",
+        "agriculture_crops"
+      ],
+      "wage_floor_local": 6840,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 0.5,
+      "employment_type": "government_scheme",
+      "capital_required_local": 0,
+      "credential_required": "none",
+      "realism_notes": "Bihar MGNREGA 2024 daily rate \u20b9228 \u00d7 30 days/month effective; legally guaranteed wage floor. Job card required."
+    },
+    {
+      "id": "ind_rur_003",
+      "country": "IND-RUR",
+      "title": "Weekly haat / market vendor",
+      "description": "Sell vegetables, eggs, dairy, or finished goods at weekly rural markets (haats); requires sourcing, transport, and cash handling.",
+      "sector": "Wholesale and retail trade (ISIC 47)",
+      "isco_group": "5211",
+      "required_skills": [
+        "negotiate prices in informal markets",
+        "handle cash transactions",
+        "transport goods to market",
+        "communicate in local languages",
+        "estimate product margins"
+      ],
+      "relevant_task_categories": [
+        "retail_and_sales",
+        "customer_service"
+      ],
+      "wage_floor_local": 4500,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 1.1,
+      "employment_type": "self_employment",
+      "capital_required_local": 3000,
+      "credential_required": "none",
+      "realism_notes": "Profit varies widely by goods and season; \u20b94,500 reflects lower-quartile monthly net earnings."
+    },
+    {
+      "id": "ind_rur_004",
+      "country": "IND-RUR",
+      "title": "SHG (self-help group) micro-enterprise member",
+      "description": "Participate in a Jeevika / NRLM-supported self-help group running activities like food processing, handicrafts, or papad/pickle production.",
+      "sector": "Manufacturing (ISIC 10-32, varies)",
+      "isco_group": "9329",
+      "required_skills": [
+        "produce food or craft products at small scale",
+        "manage group savings and credit",
+        "negotiate with buyers",
+        "maintain basic records"
+      ],
+      "relevant_task_categories": [
+        "food_preparation",
+        "textile_garment",
+        "retail_and_sales"
+      ],
+      "wage_floor_local": 2500,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 6.2,
+      "employment_type": "shg_microenterprise",
+      "capital_required_local": 1500,
+      "credential_required": "none",
+      "realism_notes": "Bihar Jeevika has 1.3M+ SHGs. Earnings supplemental rather than primary; pathway to micro-enterprise."
+    },
+    {
+      "id": "ind_rur_005",
+      "country": "IND-RUR",
+      "title": "Dairy cooperative member (Sudha / village DCS)",
+      "description": "Supply milk daily to a village dairy cooperative society, with payment based on fat and SNF content.",
+      "sector": "Animal production (ISIC 014)",
+      "isco_group": "6121",
+      "required_skills": [
+        "manage livestock",
+        "milk dairy animals",
+        "maintain animal health",
+        "transport produce to collection centre"
+      ],
+      "relevant_task_categories": [
+        "agriculture_livestock"
+      ],
+      "wage_floor_local": 4000,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 5.6,
+      "employment_type": "agriculture_owner_operator",
+      "capital_required_local": 8000,
+      "credential_required": "none",
+      "realism_notes": "Capital required for at least one milch animal. Dairy growth strong in Bihar (NDDB 2023). Earnings scale with herd size."
+    },
+    {
+      "id": "ind_rur_006",
+      "country": "IND-RUR",
+      "title": "CSC (Common Service Centre) operator helper",
+      "description": "Assist a Common Service Centre operator with G2C services (Aadhaar, PAN, ration card updates, bill payments).",
+      "sector": "Information and communication (ISIC 63)",
+      "isco_group": "4226",
+      "required_skills": [
+        "use government online portals",
+        "verify identity documents",
+        "operate computer for data entry",
+        "communicate with customers",
+        "handle digital payments"
+      ],
+      "relevant_task_categories": [
+        "digital_basic",
+        "clerical_data_entry",
+        "customer_service",
+        "financial_mobile_money"
+      ],
+      "wage_floor_local": 3500,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 18.4,
+      "employment_type": "informal_employment",
+      "capital_required_local": 0,
+      "credential_required": "secondary",
+      "realism_notes": "CSC network expanding rapidly under Digital India. Helper roles a common entry to becoming a VLE (Village Level Entrepreneur)."
+    },
+    {
+      "id": "ind_rur_007",
+      "country": "IND-RUR",
+      "title": "Anganwadi sahayika (assistant)",
+      "description": "Government scheme assistant role at an Anganwadi centre, supporting nutrition, immunization, and pre-school activities for under-6 children.",
+      "sector": "Human health and social work (ISIC 88)",
+      "isco_group": "5311",
+      "required_skills": [
+        "supervise young children",
+        "prepare and serve nutritious meals",
+        "maintain attendance and immunization records",
+        "communicate with mothers and caregivers"
+      ],
+      "relevant_task_categories": [
+        "teaching_childcare",
+        "food_preparation",
+        "health_support"
+      ],
+      "wage_floor_local": 4500,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 0.8,
+      "employment_type": "government_scheme",
+      "capital_required_local": 0,
+      "credential_required": "secondary",
+      "realism_notes": "Bihar Anganwadi sahayika honorarium \u20b94,500/month (2024). Stable but limited in number; rotational selection."
+    },
+    {
+      "id": "ind_rur_008",
+      "country": "IND-RUR",
+      "title": "Mobile money / UPI agent (village)",
+      "description": "Operate a small UPI / Aadhaar-enabled payment system point in the village, providing cash-out, bill payments, and money transfers.",
+      "sector": "Financial service activities (ISIC 64)",
+      "isco_group": "4211",
+      "required_skills": [
+        "use mobile money systems",
+        "handle cash transactions",
+        "verify identity documents",
+        "communicate with customers",
+        "maintain transaction records"
+      ],
+      "relevant_task_categories": [
+        "financial_mobile_money",
+        "customer_service",
+        "digital_basic"
+      ],
+      "wage_floor_local": 3000,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 22.7,
+      "employment_type": "self_employment",
+      "capital_required_local": 5000,
+      "credential_required": "secondary",
+      "realism_notes": "AePS / UPI agent network expanding via banking correspondents. Strong rural growth post-Jio."
+    },
+    {
+      "id": "ind_rur_009",
+      "country": "IND-RUR",
+      "title": "Tailoring at home (women's enterprise)",
+      "description": "Take stitching orders from village customers for kurtas, salwar suits, school uniforms; often combined with SHG group work.",
+      "sector": "Manufacturing of wearing apparel (ISIC 14)",
+      "isco_group": "7531",
+      "required_skills": [
+        "tailor garments",
+        "take customer measurements",
+        "operate sewing machines",
+        "communicate with customers"
+      ],
+      "relevant_task_categories": [
+        "textile_garment",
+        "customer_service"
+      ],
+      "wage_floor_local": 3500,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 2.1,
+      "employment_type": "self_employment",
+      "capital_required_local": 6000,
+      "credential_required": "none",
+      "realism_notes": "Sewing machine cost \u20b95,000\u20138,000. Common pathway for women through Jeevika trainings."
+    },
+    {
+      "id": "ind_rur_010",
+      "country": "IND-RUR",
+      "title": "Skill India / PMKVY training enrollee",
+      "description": "Enroll in a 200-300 hour training in a job-role like electrician, healthcare assistant, or retail; placement support included.",
+      "sector": "Education (ISIC 85)",
+      "isco_group": "5414",
+      "required_skills": [
+        "follow technical instructions",
+        "demonstrate basic literacy and numeracy"
+      ],
+      "relevant_task_categories": [
+        "construction_skilled",
+        "health_support",
+        "retail_and_sales"
+      ],
+      "wage_floor_local": 0,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 0.0,
+      "employment_type": "training_pathway",
+      "capital_required_local": 0,
+      "credential_required": "secondary",
+      "realism_notes": "Training pathway, not direct income. PMKVY / DDU-GKY courses are free for eligible rural youth; placement rates vary widely (~30-50% for completers)."
+    },
+    {
+      "id": "ind_rur_011",
+      "country": "IND-RUR",
+      "title": "Government clerk (formal)",
+      "description": "Junior clerk role in state or central government \u2014 Bihar Public Service Commission, SSC, banking, or railways.",
+      "sector": "Public administration (ISIC 84)",
+      "isco_group": "4110",
+      "required_skills": [
+        "perform clerical work",
+        "use government databases",
+        "draft official correspondence",
+        "manage records and files"
+      ],
+      "relevant_task_categories": [
+        "clerical_data_entry"
+      ],
+      "wage_floor_local": 22000,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 0.4,
+      "employment_type": "informal_employment",
+      "capital_required_local": 0,
+      "credential_required": "tertiary",
+      "realism_notes": "Tertiary qualification minimum + competitive exam (BPSC, SSC). Included to demonstrate honest credential gating."
+    },
+    {
+      "id": "ind_rur_012",
+      "country": "IND-RUR",
+      "title": "Software engineer (urban migration required)",
+      "description": "Software development role at a tech company, would require relocation to Patna, Bengaluru, or other urban centre.",
+      "sector": "Information and communication (ISIC 62)",
+      "isco_group": "2512",
+      "required_skills": [
+        "write computer programs",
+        "use software development frameworks",
+        "manage source code",
+        "design software architecture"
+      ],
+      "relevant_task_categories": [
+        "digital_basic"
+      ],
+      "wage_floor_local": 35000,
+      "wage_currency": "INR",
+      "sector_growth_yoy_pct": 8.7,
+      "employment_type": "informal_employment",
+      "capital_required_local": 0,
+      "credential_required": "tertiary",
+      "realism_notes": "Included to demonstrate honest matching: requires tertiary degree + urban migration cost, not realistic for most rural Bihar youth."
+    }
+  ]
+}

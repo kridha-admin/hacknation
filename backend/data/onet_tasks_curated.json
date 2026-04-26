@@ -1,821 +1,1663 @@
 [
   {
-    "task_id": "onet_000",
-    "statement": "Diagnose hardware faults in mobile phones, tablets, and small electronics.",
-    "soc_codes": [
-      "49-2022"
-    ],
+    "task_id": "onet_49-2097_T1",
+    "soc_code": "49-2097",
+    "soc_title": "Electronic Home Entertainment Equipment Repairers",
     "category": "electronics_repair",
-    "risk_score": 0.36
+    "statement": "Diagnose problems in mobile phones, tablets, or other consumer electronics using diagnostic test equipment.",
+    "parent_fo_probability": 0.65,
+    "task_adjustment": -0.1,
+    "risk_score": 0.55,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_001",
-    "statement": "Replace screens, batteries, charging ports, and other components on mobile devices.",
-    "soc_codes": [
-      "49-2022"
-    ],
+    "task_id": "onet_49-2097_T2",
+    "soc_code": "49-2097",
+    "soc_title": "Electronic Home Entertainment Equipment Repairers",
     "category": "electronics_repair",
-    "risk_score": 0.36
+    "statement": "Repair or replace defective parts such as screens, batteries, charging ports, or speakers.",
+    "parent_fo_probability": 0.65,
+    "task_adjustment": -0.15,
+    "risk_score": 0.5,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_002",
-    "statement": "Test electrical circuits and components for continuity using electrical test equipment.",
-    "soc_codes": [
-      "49-2022"
-    ],
+    "task_id": "onet_49-2097_T3",
+    "soc_code": "49-2097",
+    "soc_title": "Electronic Home Entertainment Equipment Repairers",
     "category": "electronics_repair",
-    "risk_score": 0.36
+    "statement": "Calibrate or align electronic components to manufacturer specifications.",
+    "parent_fo_probability": 0.65,
+    "task_adjustment": -0.05,
+    "risk_score": 0.6,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_003",
-    "statement": "Reflash firmware and reinstall operating systems on mobile devices.",
-    "soc_codes": [
-      "49-2022"
-    ],
+    "task_id": "onet_49-2097_T4",
+    "soc_code": "49-2097",
+    "soc_title": "Electronic Home Entertainment Equipment Repairers",
     "category": "electronics_repair",
-    "risk_score": 0.36
+    "statement": "Read schematic diagrams or service manuals to determine repair procedures.",
+    "parent_fo_probability": 0.65,
+    "task_adjustment": -0.1,
+    "risk_score": 0.55,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_004",
-    "statement": "Solder and desolder components on printed circuit boards.",
-    "soc_codes": [
-      "49-9098"
-    ],
+    "task_id": "onet_49-2097_T5",
+    "soc_code": "49-2097",
+    "soc_title": "Electronic Home Entertainment Equipment Repairers",
     "category": "electronics_repair",
-    "risk_score": 0.79
+    "statement": "Install software updates, restore operating systems, or remove malware on customer devices.",
+    "parent_fo_probability": 0.65,
+    "task_adjustment": 0.1,
+    "risk_score": 0.75,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_005",
-    "statement": "Source replacement parts from local suppliers and online catalogues.",
-    "soc_codes": [
-      "49-2022"
-    ],
+    "task_id": "onet_49-2092_T1",
+    "soc_code": "49-2092",
+    "soc_title": "Electric Motor and Power Tool Repairers",
     "category": "electronics_repair",
-    "risk_score": 0.36
+    "statement": "Disassemble appliances or equipment to inspect for defects.",
+    "parent_fo_probability": 0.5,
+    "task_adjustment": -0.05,
+    "risk_score": 0.45,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_006",
-    "statement": "Maintain a small inventory of phone repair parts and tools.",
-    "soc_codes": [
-      "49-2022"
-    ],
+    "task_id": "onet_49-2092_T2",
+    "soc_code": "49-2092",
+    "soc_title": "Electric Motor and Power Tool Repairers",
     "category": "electronics_repair",
-    "risk_score": 0.36
+    "statement": "Reassemble repaired components and test units for proper function before returning to customers.",
+    "parent_fo_probability": 0.5,
+    "task_adjustment": -0.05,
+    "risk_score": 0.45,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_007",
-    "statement": "Greet customers, identify their needs, and recommend products.",
-    "soc_codes": [
-      "41-2031"
-    ],
-    "category": "retail_sales",
-    "risk_score": 0.92
+    "task_id": "onet_49-2092_T3",
+    "soc_code": "49-2092",
+    "soc_title": "Electric Motor and Power Tool Repairers",
+    "category": "electronics_repair",
+    "statement": "Lubricate, clean, or adjust mechanical parts of equipment.",
+    "parent_fo_probability": 0.5,
+    "task_adjustment": 0.1,
+    "risk_score": 0.6,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_008",
-    "statement": "Process cash, mobile money, and card transactions accurately.",
-    "soc_codes": [
-      "41-2011"
-    ],
-    "category": "retail_sales",
-    "risk_score": 0.97
+    "task_id": "onet_51-2022_T1",
+    "soc_code": "51-2022",
+    "soc_title": "Electrical and Electronic Equipment Assemblers",
+    "category": "electronics_repair",
+    "statement": "Solder components onto circuit boards or chassis using hand or machine soldering.",
+    "parent_fo_probability": 0.95,
+    "task_adjustment": -0.05,
+    "risk_score": 0.9,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_009",
-    "statement": "Maintain stock displays and re-shelve merchandise.",
-    "soc_codes": [
-      "41-2031"
-    ],
-    "category": "retail_sales",
-    "risk_score": 0.92
+    "task_id": "onet_51-2022_T2",
+    "soc_code": "51-2022",
+    "soc_title": "Electrical and Electronic Equipment Assemblers",
+    "category": "electronics_repair",
+    "statement": "Assemble electrical or electronic components on circuit boards by following blueprints.",
+    "parent_fo_probability": 0.95,
+    "task_adjustment": 0.0,
+    "risk_score": 0.95,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_010",
-    "statement": "Resolve customer complaints and process returns.",
-    "soc_codes": [
-      "43-4051"
-    ],
+    "task_id": "onet_49-9091_T1",
+    "soc_code": "49-9091",
+    "soc_title": "Coin, Vending, and Amusement Machine Repairers",
+    "category": "electronics_repair",
+    "statement": "Replace defective parts such as keys, springs, or switches in mechanical devices.",
+    "parent_fo_probability": 0.85,
+    "task_adjustment": -0.1,
+    "risk_score": 0.75,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_49-9091_T2",
+    "soc_code": "49-9091",
+    "soc_title": "Coin, Vending, and Amusement Machine Repairers",
+    "category": "electronics_repair",
+    "statement": "Service or stock kiosks, ATMs, or point-of-sale terminals at customer sites.",
+    "parent_fo_probability": 0.85,
+    "task_adjustment": -0.05,
+    "risk_score": 0.8,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-2011_T1",
+    "soc_code": "41-2011",
+    "soc_title": "Cashiers",
+    "category": "retail_and_sales",
+    "statement": "Receive payment by cash, check, mobile money, or store credit.",
+    "parent_fo_probability": 0.97,
+    "task_adjustment": -0.1,
+    "risk_score": 0.87,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-2011_T2",
+    "soc_code": "41-2011",
+    "soc_title": "Cashiers",
+    "category": "retail_and_sales",
+    "statement": "Total purchases, calculate change, and provide receipts to customers.",
+    "parent_fo_probability": 0.97,
+    "task_adjustment": 0.0,
+    "risk_score": 0.97,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-2011_T3",
+    "soc_code": "41-2011",
+    "soc_title": "Cashiers",
+    "category": "retail_and_sales",
+    "statement": "Greet customers and answer basic questions about products or services.",
+    "parent_fo_probability": 0.97,
+    "task_adjustment": -0.3,
+    "risk_score": 0.67,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-2011_T4",
+    "soc_code": "41-2011",
+    "soc_title": "Cashiers",
+    "category": "retail_and_sales",
+    "statement": "Restock shelves or product displays during slow periods.",
+    "parent_fo_probability": 0.97,
+    "task_adjustment": -0.05,
+    "risk_score": 0.92,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-2031_T1",
+    "soc_code": "41-2031",
+    "soc_title": "Retail Salespersons",
+    "category": "retail_and_sales",
+    "statement": "Demonstrate or describe products and their features to customers.",
+    "parent_fo_probability": 0.92,
+    "task_adjustment": -0.2,
+    "risk_score": 0.72,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-2031_T2",
+    "soc_code": "41-2031",
+    "soc_title": "Retail Salespersons",
+    "category": "retail_and_sales",
+    "statement": "Recommend products based on customer needs, budget, or preferences.",
+    "parent_fo_probability": 0.92,
+    "task_adjustment": -0.2,
+    "risk_score": 0.72,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-2031_T3",
+    "soc_code": "41-2031",
+    "soc_title": "Retail Salespersons",
+    "category": "retail_and_sales",
+    "statement": "Process exchanges, returns, or refunds of merchandise.",
+    "parent_fo_probability": 0.92,
+    "task_adjustment": -0.05,
+    "risk_score": 0.87,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-9091_T1",
+    "soc_code": "41-9091",
+    "soc_title": "Door-to-Door Sales and Street Vendors",
+    "category": "retail_and_sales",
+    "statement": "Set up and arrange goods for display at markets, stalls, or roadside stands.",
+    "parent_fo_probability": 0.94,
+    "task_adjustment": -0.2,
+    "risk_score": 0.74,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-9091_T2",
+    "soc_code": "41-9091",
+    "soc_title": "Door-to-Door Sales and Street Vendors",
+    "category": "retail_and_sales",
+    "statement": "Negotiate prices with customers in informal markets.",
+    "parent_fo_probability": 0.94,
+    "task_adjustment": -0.4,
+    "risk_score": 0.54,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_41-9091_T3",
+    "soc_code": "41-9091",
+    "soc_title": "Door-to-Door Sales and Street Vendors",
+    "category": "retail_and_sales",
+    "statement": "Travel within neighborhoods to sell goods directly to households.",
+    "parent_fo_probability": 0.94,
+    "task_adjustment": -0.2,
+    "risk_score": 0.74,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_41-3011_T1",
+    "soc_code": "41-3011",
+    "soc_title": "Advertising Sales Agents",
+    "category": "retail_and_sales",
+    "statement": "Identify potential customers using directories, business networks, or door-to-door visits.",
+    "parent_fo_probability": 0.54,
+    "task_adjustment": -0.05,
+    "risk_score": 0.49,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_41-3011_T2",
+    "soc_code": "41-3011",
+    "soc_title": "Advertising Sales Agents",
+    "category": "retail_and_sales",
+    "statement": "Maintain customer relationships through periodic follow-up communications.",
+    "parent_fo_probability": 0.54,
+    "task_adjustment": -0.05,
+    "risk_score": 0.49,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_43-4051_T1",
+    "soc_code": "43-4051",
+    "soc_title": "Customer Service Representatives",
     "category": "customer_service",
-    "risk_score": 0.55
+    "statement": "Listen to customer complaints and resolve them within the scope of authority.",
+    "parent_fo_probability": 0.55,
+    "task_adjustment": -0.1,
+    "risk_score": 0.45,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_011",
-    "statement": "Answer phone and messaging-app inquiries from customers.",
-    "soc_codes": [
-      "43-4051"
-    ],
+    "task_id": "onet_43-4051_T2",
+    "soc_code": "43-4051",
+    "soc_title": "Customer Service Representatives",
     "category": "customer_service",
-    "risk_score": 0.55
+    "statement": "Translate or interpret information for customers in their preferred language.",
+    "parent_fo_probability": 0.55,
+    "task_adjustment": -0.3,
+    "risk_score": 0.25,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_012",
-    "statement": "Negotiate prices with customers in informal market settings.",
-    "soc_codes": [
-      "41-9099"
-    ],
-    "category": "retail_sales",
-    "risk_score": 0.94
+    "task_id": "onet_43-4051_T3",
+    "soc_code": "43-4051",
+    "soc_title": "Customer Service Representatives",
+    "category": "customer_service",
+    "statement": "Record details of customer inquiries and any actions taken.",
+    "parent_fo_probability": 0.55,
+    "task_adjustment": 0.1,
+    "risk_score": 0.65,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_013",
-    "statement": "Track sales and reconcile cash drawer at end of day.",
-    "soc_codes": [
-      "41-2031"
-    ],
-    "category": "retail_sales",
-    "risk_score": 0.92
+    "task_id": "onet_43-4051_T4",
+    "soc_code": "43-4051",
+    "soc_title": "Customer Service Representatives",
+    "category": "customer_service",
+    "statement": "Refer unresolved complaints to designated supervisors or specialists.",
+    "parent_fo_probability": 0.55,
+    "task_adjustment": -0.05,
+    "risk_score": 0.5,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_014",
-    "statement": "Conduct cash-in / cash-out transactions for mobile-money customers.",
-    "soc_codes": [
-      "43-3071"
-    ],
-    "category": "financial_services",
-    "risk_score": 0.98
+    "task_id": "onet_43-4171_T1",
+    "soc_code": "43-4171",
+    "soc_title": "Receptionists and Information Clerks",
+    "category": "customer_service",
+    "statement": "Greet visitors and direct them to the appropriate person or department.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": -0.2,
+    "risk_score": 0.76,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_015",
-    "statement": "Verify customer identity for mobile-money KYC compliance.",
-    "soc_codes": [
-      "43-3071"
-    ],
-    "category": "financial_services",
-    "risk_score": 0.98
+    "task_id": "onet_43-4171_T2",
+    "soc_code": "43-4171",
+    "soc_title": "Receptionists and Information Clerks",
+    "category": "customer_service",
+    "statement": "Answer telephones and take messages or transfer calls.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": 0.0,
+    "risk_score": 0.96,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_016",
-    "statement": "Reconcile mobile-money agent float at end of shift.",
-    "soc_codes": [
-      "43-3071"
-    ],
-    "category": "financial_services",
-    "risk_score": 0.98
+    "task_id": "onet_43-4171_T3",
+    "soc_code": "43-4171",
+    "soc_title": "Receptionists and Information Clerks",
+    "category": "customer_service",
+    "statement": "Schedule appointments and maintain calendars.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": 0.0,
+    "risk_score": 0.96,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_017",
-    "statement": "Take customer measurements and record specifications for custom garments.",
-    "soc_codes": [
-      "51-6031"
-    ],
-    "category": "tailoring",
-    "risk_score": 0.89
+    "task_id": "onet_43-4171_T4",
+    "soc_code": "43-4171",
+    "soc_title": "Receptionists and Information Clerks",
+    "category": "customer_service",
+    "statement": "Provide basic information about an organization to callers or visitors.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": -0.1,
+    "risk_score": 0.86,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_018",
-    "statement": "Cut fabric to pattern using shears or rotary cutters.",
-    "soc_codes": [
-      "51-6031"
-    ],
-    "category": "tailoring",
-    "risk_score": 0.89
+    "task_id": "onet_45-2092_T1",
+    "soc_code": "45-2092",
+    "soc_title": "Farmworkers and Laborers, Crop",
+    "category": "agriculture_crops",
+    "statement": "Plant, water, weed, or harvest crops by hand.",
+    "parent_fo_probability": 0.87,
+    "task_adjustment": -0.2,
+    "risk_score": 0.67,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_019",
-    "statement": "Operate single-needle and overlock sewing machines.",
-    "soc_codes": [
-      "51-6031"
-    ],
-    "category": "tailoring",
-    "risk_score": 0.89
+    "task_id": "onet_45-2092_T2",
+    "soc_code": "45-2092",
+    "soc_title": "Farmworkers and Laborers, Crop",
+    "category": "agriculture_crops",
+    "statement": "Identify and remove pests, weeds, or damaged plants from fields.",
+    "parent_fo_probability": 0.87,
+    "task_adjustment": -0.1,
+    "risk_score": 0.77,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_020",
-    "statement": "Hand-stitch buttons, hems, and finishing details.",
-    "soc_codes": [
-      "51-6051"
-    ],
-    "category": "tailoring",
-    "risk_score": 0.99
+    "task_id": "onet_45-2092_T3",
+    "soc_code": "45-2092",
+    "soc_title": "Farmworkers and Laborers, Crop",
+    "category": "agriculture_crops",
+    "statement": "Inspect crops for signs of disease or nutrient deficiency.",
+    "parent_fo_probability": 0.87,
+    "task_adjustment": -0.2,
+    "risk_score": 0.67,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_021",
-    "statement": "Receive customer orders via WhatsApp and coordinate fittings.",
-    "soc_codes": [
-      "51-6051"
-    ],
-    "category": "tailoring",
-    "risk_score": 0.99
+    "task_id": "onet_45-2092_T4",
+    "soc_code": "45-2092",
+    "soc_title": "Farmworkers and Laborers, Crop",
+    "category": "agriculture_crops",
+    "statement": "Apply fertilizers or pesticides to crops following label instructions.",
+    "parent_fo_probability": 0.87,
+    "task_adjustment": -0.05,
+    "risk_score": 0.82,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_022",
-    "statement": "Repair and alter existing garments to customer specifications.",
-    "soc_codes": [
-      "51-6052"
-    ],
-    "category": "tailoring",
-    "risk_score": 0.84
+    "task_id": "onet_45-2092_T5",
+    "soc_code": "45-2092",
+    "soc_title": "Farmworkers and Laborers, Crop",
+    "category": "agriculture_crops",
+    "statement": "Sort and pack harvested crops for sale or storage.",
+    "parent_fo_probability": 0.87,
+    "task_adjustment": -0.05,
+    "risk_score": 0.82,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_023",
-    "statement": "Plant, weed, and harvest field crops by hand or with simple tools.",
-    "soc_codes": [
-      "45-2092"
-    ],
-    "category": "agriculture",
-    "risk_score": 0.905
+    "task_id": "onet_45-2091_T1",
+    "soc_code": "45-2091",
+    "soc_title": "Agricultural Equipment Operators",
+    "category": "agriculture_crops",
+    "statement": "Operate tractors or other agricultural machinery to till soil or harvest crops.",
+    "parent_fo_probability": 0.97,
+    "task_adjustment": -0.05,
+    "risk_score": 0.92,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_024",
-    "statement": "Apply fertilizer, pesticides, and irrigation to field crops.",
-    "soc_codes": [
-      "45-2092"
-    ],
-    "category": "agriculture",
-    "risk_score": 0.905
+    "task_id": "onet_45-2091_T2",
+    "soc_code": "45-2091",
+    "soc_title": "Agricultural Equipment Operators",
+    "category": "agriculture_crops",
+    "statement": "Maintain or perform minor repairs on agricultural equipment.",
+    "parent_fo_probability": 0.97,
+    "task_adjustment": -0.2,
+    "risk_score": 0.77,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_025",
-    "statement": "Tend livestock \u2014 feed, water, and observe for signs of illness.",
-    "soc_codes": [
-      "45-2093"
-    ],
-    "category": "agriculture",
-    "risk_score": 0.905
+    "task_id": "onet_11-9013_T1",
+    "soc_code": "11-9013",
+    "soc_title": "Farmers and Agricultural Managers",
+    "category": "agriculture_crops",
+    "statement": "Plan crop rotation and crop selection based on soil and weather conditions.",
+    "parent_fo_probability": 0.46,
+    "task_adjustment": -0.1,
+    "risk_score": 0.36,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_026",
-    "statement": "Operate and maintain small farm equipment such as pumps and tillers.",
-    "soc_codes": [
-      "45-2091"
-    ],
-    "category": "agriculture",
-    "risk_score": 0.905
+    "task_id": "onet_11-9013_T2",
+    "soc_code": "11-9013",
+    "soc_title": "Farmers and Agricultural Managers",
+    "category": "agriculture_crops",
+    "statement": "Negotiate the sale of farm produce with traders, cooperatives, or processors.",
+    "parent_fo_probability": 0.46,
+    "task_adjustment": -0.2,
+    "risk_score": 0.26,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_027",
-    "statement": "Sort, grade, and pack produce for sale at local markets.",
-    "soc_codes": [
-      "45-2041"
-    ],
-    "category": "agriculture",
-    "risk_score": 0.41
+    "task_id": "onet_11-9013_T3",
+    "soc_code": "11-9013",
+    "soc_title": "Farmers and Agricultural Managers",
+    "category": "agriculture_crops",
+    "statement": "Maintain financial records of farm income and expenses.",
+    "parent_fo_probability": 0.46,
+    "task_adjustment": 0.1,
+    "risk_score": 0.56,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_028",
-    "statement": "Manage daily logbook of farm inputs, yields, and sales.",
-    "soc_codes": [
-      "45-1011"
-    ],
-    "category": "agriculture",
-    "risk_score": 0.57
+    "task_id": "onet_45-2093_T1",
+    "soc_code": "45-2093",
+    "soc_title": "Farmworkers, Farm and Ranch Animals",
+    "category": "agriculture_livestock",
+    "statement": "Feed, water, or examine animals for signs of illness or injury.",
+    "parent_fo_probability": 0.86,
+    "task_adjustment": -0.2,
+    "risk_score": 0.66,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_029",
-    "statement": "Prepare ingredients \u2014 chop, marinate, measure \u2014 for daily service.",
-    "soc_codes": [
-      "35-2021"
-    ],
-    "category": "food_prep",
-    "risk_score": 0.87
+    "task_id": "onet_45-2093_T2",
+    "soc_code": "45-2093",
+    "soc_title": "Farmworkers, Farm and Ranch Animals",
+    "category": "agriculture_livestock",
+    "statement": "Clean barns, stalls, or animal enclosures.",
+    "parent_fo_probability": 0.86,
+    "task_adjustment": -0.15,
+    "risk_score": 0.71,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_030",
-    "statement": "Cook menu items to order on stovetop and grill.",
-    "soc_codes": [
-      "35-2014"
-    ],
-    "category": "food_prep",
-    "risk_score": 0.96
+    "task_id": "onet_45-2093_T3",
+    "soc_code": "45-2093",
+    "soc_title": "Farmworkers, Farm and Ranch Animals",
+    "category": "agriculture_livestock",
+    "statement": "Milk dairy animals using mechanical or hand methods.",
+    "parent_fo_probability": 0.86,
+    "task_adjustment": -0.1,
+    "risk_score": 0.76,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_031",
-    "statement": "Maintain food safety and hygiene standards in a small kitchen.",
-    "soc_codes": [
-      "35-2021"
-    ],
-    "category": "food_prep",
-    "risk_score": 0.87
+    "task_id": "onet_45-2093_T4",
+    "soc_code": "45-2093",
+    "soc_title": "Farmworkers, Farm and Ranch Animals",
+    "category": "agriculture_livestock",
+    "statement": "Assist in the birthing of animals when needed.",
+    "parent_fo_probability": 0.86,
+    "task_adjustment": -0.4,
+    "risk_score": 0.46,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_032",
-    "statement": "Serve customers at table or counter and take orders.",
-    "soc_codes": [
-      "35-3023"
-    ],
-    "category": "hospitality",
-    "risk_score": 0.92
+    "task_id": "onet_45-2093_T5",
+    "soc_code": "45-2093",
+    "soc_title": "Farmworkers, Farm and Ranch Animals",
+    "category": "agriculture_livestock",
+    "statement": "Move livestock between pastures, pens, or grazing areas.",
+    "parent_fo_probability": 0.86,
+    "task_adjustment": -0.2,
+    "risk_score": 0.66,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_033",
-    "statement": "Clean and reset dining areas between customer visits.",
-    "soc_codes": [
-      "37-2012"
-    ],
-    "category": "hospitality",
-    "risk_score": 0.69
+    "task_id": "onet_35-2014_T1",
+    "soc_code": "35-2014",
+    "soc_title": "Cooks, Restaurant",
+    "category": "food_preparation",
+    "statement": "Prepare ingredients by chopping, peeling, washing, or measuring before cooking.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": -0.2,
+    "risk_score": 0.76,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_034",
-    "statement": "Manage inventory of perishables and place daily supplier orders.",
-    "soc_codes": [
-      "35-1012"
-    ],
-    "category": "food_prep",
-    "risk_score": 0.63
+    "task_id": "onet_35-2014_T2",
+    "soc_code": "35-2014",
+    "soc_title": "Cooks, Restaurant",
+    "category": "food_preparation",
+    "statement": "Cook food using grills, ovens, fryers, or stovetops.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": -0.2,
+    "risk_score": 0.76,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_035",
-    "statement": "Operate motorcycle or three-wheeler for passenger or parcel transport.",
-    "soc_codes": [
-      "53-3052"
-    ],
-    "category": "transport",
-    "risk_score": 0.79
+    "task_id": "onet_35-2014_T3",
+    "soc_code": "35-2014",
+    "soc_title": "Cooks, Restaurant",
+    "category": "food_preparation",
+    "statement": "Adjust seasoning, temperature, or cooking time based on judgment and taste.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": -0.4,
+    "risk_score": 0.56,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_036",
-    "statement": "Plan and follow delivery routes using map apps.",
-    "soc_codes": [
-      "53-3033"
-    ],
-    "category": "transport",
-    "risk_score": 0.69
+    "task_id": "onet_35-2014_T4",
+    "soc_code": "35-2014",
+    "soc_title": "Cooks, Restaurant",
+    "category": "food_preparation",
+    "statement": "Plate finished dishes according to standard presentation.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": -0.15,
+    "risk_score": 0.81,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_037",
-    "statement": "Inspect and perform minor maintenance on vehicles before each shift.",
-    "soc_codes": [
-      "53-3033"
-    ],
-    "category": "transport",
-    "risk_score": 0.69
+    "task_id": "onet_35-2021_T1",
+    "soc_code": "35-2021",
+    "soc_title": "Food Preparation Workers",
+    "category": "food_preparation",
+    "statement": "Wash and peel vegetables, fruits, or other ingredients.",
+    "parent_fo_probability": 0.87,
+    "task_adjustment": -0.1,
+    "risk_score": 0.77,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_038",
-    "statement": "Collect cash or mobile-money fares and issue receipts.",
-    "soc_codes": [
-      "53-3041"
-    ],
-    "category": "transport",
-    "risk_score": 0.89
+    "task_id": "onet_35-2021_T2",
+    "soc_code": "35-2021",
+    "soc_title": "Food Preparation Workers",
+    "category": "food_preparation",
+    "statement": "Portion and wrap food for service or storage.",
+    "parent_fo_probability": 0.87,
+    "task_adjustment": -0.1,
+    "risk_score": 0.77,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_039",
-    "statement": "Use ride-hailing apps to accept and complete passenger trips.",
-    "soc_codes": [
-      "53-3054"
-    ],
-    "category": "transport",
-    "risk_score": 0.79
+    "task_id": "onet_35-2021_T3",
+    "soc_code": "35-2021",
+    "soc_title": "Food Preparation Workers",
+    "category": "food_preparation",
+    "statement": "Clean food preparation areas, equipment, and utensils.",
+    "parent_fo_probability": 0.87,
+    "task_adjustment": -0.05,
+    "risk_score": 0.82,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_040",
-    "statement": "Handle parcel pickups and customer signatures for last-mile delivery.",
-    "soc_codes": [
-      "43-5052"
-    ],
-    "category": "transport",
-    "risk_score": 0.68
+    "task_id": "onet_35-2012_T1",
+    "soc_code": "35-2012",
+    "soc_title": "Cooks, Institution and Cafeteria",
+    "category": "food_preparation",
+    "statement": "Prepare large quantities of food for schools, hostels, or worksite canteens.",
+    "parent_fo_probability": 0.83,
+    "task_adjustment": -0.1,
+    "risk_score": 0.73,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_041",
-    "statement": "Mix and pour concrete for foundations and floors.",
-    "soc_codes": [
-      "47-2061"
-    ],
-    "category": "construction",
-    "risk_score": 0.88
+    "task_id": "onet_35-2012_T2",
+    "soc_code": "35-2012",
+    "soc_title": "Cooks, Institution and Cafeteria",
+    "category": "food_preparation",
+    "statement": "Maintain inventory of food supplies and place orders as needed.",
+    "parent_fo_probability": 0.83,
+    "task_adjustment": 0.05,
+    "risk_score": 0.88,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_042",
-    "statement": "Lay bricks, blocks, and stones in mortar to construct walls.",
-    "soc_codes": [
-      "47-2021"
-    ],
-    "category": "construction",
-    "risk_score": 0.82
+    "task_id": "onet_35-2012_T3",
+    "soc_code": "35-2012",
+    "soc_title": "Cooks, Institution and Cafeteria",
+    "category": "food_preparation",
+    "statement": "Follow standardized recipes to ensure consistent quality across batches.",
+    "parent_fo_probability": 0.83,
+    "task_adjustment": 0.05,
+    "risk_score": 0.88,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_043",
-    "statement": "Install electrical wiring, fixtures, and basic switchgear in residential buildings.",
-    "soc_codes": [
-      "47-2111"
-    ],
-    "category": "construction",
-    "risk_score": 0.15
+    "task_id": "onet_35-3021_T1",
+    "soc_code": "35-3021",
+    "soc_title": "Combined Food Preparation and Serving Workers",
+    "category": "food_service",
+    "statement": "Take customer orders at counters or drive-through windows.",
+    "parent_fo_probability": 0.92,
+    "task_adjustment": -0.1,
+    "risk_score": 0.82,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_044",
-    "statement": "Install plumbing fixtures and basic water-supply lines.",
-    "soc_codes": [
-      "47-2152"
-    ],
-    "category": "construction",
-    "risk_score": 0.35
+    "task_id": "onet_35-3021_T2",
+    "soc_code": "35-3021",
+    "soc_title": "Combined Food Preparation and Serving Workers",
+    "category": "food_service",
+    "statement": "Assemble customer orders from prepared food items.",
+    "parent_fo_probability": 0.92,
+    "task_adjustment": 0.0,
+    "risk_score": 0.92,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_045",
-    "statement": "Frame, hang, and finish drywall and plaster.",
-    "soc_codes": [
-      "47-2081"
-    ],
-    "category": "construction",
-    "risk_score": 0.79
+    "task_id": "onet_35-3031_T1",
+    "soc_code": "35-3031",
+    "soc_title": "Waiters and Waitresses",
+    "category": "food_service",
+    "statement": "Greet customers and present menus or daily specials.",
+    "parent_fo_probability": 0.94,
+    "task_adjustment": -0.2,
+    "risk_score": 0.74,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_046",
-    "statement": "Read simple architectural drawings and material specifications.",
-    "soc_codes": [
-      "47-2031"
-    ],
-    "category": "construction",
-    "risk_score": 0.72
+    "task_id": "onet_35-3031_T2",
+    "soc_code": "35-3031",
+    "soc_title": "Waiters and Waitresses",
+    "category": "food_service",
+    "statement": "Take and relay food and drink orders to kitchen staff.",
+    "parent_fo_probability": 0.94,
+    "task_adjustment": -0.1,
+    "risk_score": 0.84,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_047",
-    "statement": "Assemble products on a manual or semi-automated production line.",
-    "soc_codes": [
-      "51-2092"
-    ],
-    "category": "light_mfg",
-    "risk_score": 0.97
+    "task_id": "onet_35-3031_T3",
+    "soc_code": "35-3031",
+    "soc_title": "Waiters and Waitresses",
+    "category": "food_service",
+    "statement": "Resolve customer complaints about food quality or service.",
+    "parent_fo_probability": 0.94,
+    "task_adjustment": -0.3,
+    "risk_score": 0.64,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_048",
-    "statement": "Inspect finished goods for visible defects and reject non-conforming items.",
-    "soc_codes": [
-      "51-9061"
-    ],
-    "category": "light_mfg",
-    "risk_score": 0.98
+    "task_id": "onet_51-6052_T1",
+    "soc_code": "51-6052",
+    "soc_title": "Tailors, Dressmakers, and Custom Sewers",
+    "category": "textile_garment",
+    "statement": "Take measurements of customers to ensure proper fit of garments.",
+    "parent_fo_probability": 0.84,
+    "task_adjustment": -0.3,
+    "risk_score": 0.54,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_049",
-    "statement": "Pack finished products into cartons for shipment.",
-    "soc_codes": [
-      "53-7064"
-    ],
-    "category": "light_mfg",
-    "risk_score": 0.38
+    "task_id": "onet_51-6052_T2",
+    "soc_code": "51-6052",
+    "soc_title": "Tailors, Dressmakers, and Custom Sewers",
+    "category": "textile_garment",
+    "statement": "Cut fabric pieces according to patterns.",
+    "parent_fo_probability": 0.84,
+    "task_adjustment": -0.1,
+    "risk_score": 0.74,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_050",
-    "statement": "Operate and tend simple metal- or plastic-working machines.",
-    "soc_codes": [
-      "51-4033"
-    ],
-    "category": "light_mfg",
-    "risk_score": 0.95
+    "task_id": "onet_51-6052_T3",
+    "soc_code": "51-6052",
+    "soc_title": "Tailors, Dressmakers, and Custom Sewers",
+    "category": "textile_garment",
+    "statement": "Sew fabric pieces together using machine or hand stitching.",
+    "parent_fo_probability": 0.84,
+    "task_adjustment": -0.05,
+    "risk_score": 0.79,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_051",
-    "statement": "Style and cut customer hair using scissors, clippers, and styling tools.",
-    "soc_codes": [
-      "39-5012"
-    ],
+    "task_id": "onet_51-6052_T4",
+    "soc_code": "51-6052",
+    "soc_title": "Tailors, Dressmakers, and Custom Sewers",
+    "category": "textile_garment",
+    "statement": "Alter ready-made garments by adjusting hems, waistbands, or sleeves.",
+    "parent_fo_probability": 0.84,
+    "task_adjustment": -0.2,
+    "risk_score": 0.64,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_51-6052_T5",
+    "soc_code": "51-6052",
+    "soc_title": "Tailors, Dressmakers, and Custom Sewers",
+    "category": "textile_garment",
+    "statement": "Repair tears, replace zippers or buttons, or mend damaged garments.",
+    "parent_fo_probability": 0.84,
+    "task_adjustment": -0.2,
+    "risk_score": 0.64,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_51-6031_T1",
+    "soc_code": "51-6031",
+    "soc_title": "Sewing Machine Operators",
+    "category": "textile_garment",
+    "statement": "Operate industrial sewing machines to attach pieces of fabric.",
+    "parent_fo_probability": 0.89,
+    "task_adjustment": 0.0,
+    "risk_score": 0.89,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_51-6031_T2",
+    "soc_code": "51-6031",
+    "soc_title": "Sewing Machine Operators",
+    "category": "textile_garment",
+    "statement": "Inspect garments for defects in stitching or material.",
+    "parent_fo_probability": 0.89,
+    "task_adjustment": 0.05,
+    "risk_score": 0.94,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_51-6031_T3",
+    "soc_code": "51-6031",
+    "soc_title": "Sewing Machine Operators",
+    "category": "textile_garment",
+    "statement": "Trim excess thread, fabric, or interfacing from finished pieces.",
+    "parent_fo_probability": 0.89,
+    "task_adjustment": 0.05,
+    "risk_score": 0.94,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_53-3033_T1",
+    "soc_code": "53-3033",
+    "soc_title": "Light Truck and Delivery Services Drivers",
+    "category": "transport_driving",
+    "statement": "Load or unload cargo from vehicles.",
+    "parent_fo_probability": 0.69,
+    "task_adjustment": -0.3,
+    "risk_score": 0.39,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_53-3033_T2",
+    "soc_code": "53-3033",
+    "soc_title": "Light Truck and Delivery Services Drivers",
+    "category": "transport_driving",
+    "statement": "Plan routes for deliveries using maps or navigation apps.",
+    "parent_fo_probability": 0.69,
+    "task_adjustment": 0.05,
+    "risk_score": 0.74,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_53-3033_T3",
+    "soc_code": "53-3033",
+    "soc_title": "Light Truck and Delivery Services Drivers",
+    "category": "transport_driving",
+    "statement": "Collect payment or signatures at delivery points.",
+    "parent_fo_probability": 0.69,
+    "task_adjustment": -0.05,
+    "risk_score": 0.64,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_53-3033_T4",
+    "soc_code": "53-3033",
+    "soc_title": "Light Truck and Delivery Services Drivers",
+    "category": "transport_driving",
+    "statement": "Maintain logs of trips, mileage, fuel, or cargo.",
+    "parent_fo_probability": 0.69,
+    "task_adjustment": 0.1,
+    "risk_score": 0.79,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_53-3041_T1",
+    "soc_code": "53-3041",
+    "soc_title": "Taxi Drivers and Chauffeurs",
+    "category": "transport_driving",
+    "statement": "Transport passengers between locations safely and on time.",
+    "parent_fo_probability": 0.89,
+    "task_adjustment": -0.1,
+    "risk_score": 0.79,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_53-3041_T2",
+    "soc_code": "53-3041",
+    "soc_title": "Taxi Drivers and Chauffeurs",
+    "category": "transport_driving",
+    "statement": "Communicate with dispatchers or ride-hailing apps to receive trip requests.",
+    "parent_fo_probability": 0.89,
+    "task_adjustment": 0.05,
+    "risk_score": 0.94,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_53-3041_T3",
+    "soc_code": "53-3041",
+    "soc_title": "Taxi Drivers and Chauffeurs",
+    "category": "transport_driving",
+    "statement": "Calculate or collect fares from passengers.",
+    "parent_fo_probability": 0.89,
+    "task_adjustment": -0.05,
+    "risk_score": 0.84,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_53-3041_T4",
+    "soc_code": "53-3041",
+    "soc_title": "Taxi Drivers and Chauffeurs",
+    "category": "transport_driving",
+    "statement": "Help passengers with luggage or mobility needs.",
+    "parent_fo_probability": 0.89,
+    "task_adjustment": -0.3,
+    "risk_score": 0.59,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_49-3052_T1",
+    "soc_code": "49-3052",
+    "soc_title": "Motorcycle Mechanics",
+    "category": "transport_driving",
+    "statement": "Diagnose mechanical problems in motorcycles using observation and test equipment.",
+    "parent_fo_probability": 0.32,
+    "task_adjustment": -0.1,
+    "risk_score": 0.22,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_49-3052_T2",
+    "soc_code": "49-3052",
+    "soc_title": "Motorcycle Mechanics",
+    "category": "transport_driving",
+    "statement": "Repair or replace engine parts, brakes, or transmissions on motorcycles.",
+    "parent_fo_probability": 0.32,
+    "task_adjustment": -0.15,
+    "risk_score": 0.17,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_49-3023_T1",
+    "soc_code": "49-3023",
+    "soc_title": "Automotive Service Technicians and Mechanics",
+    "category": "mechanical_repair",
+    "statement": "Inspect vehicles for mechanical or safety problems described by customers.",
+    "parent_fo_probability": 0.59,
+    "task_adjustment": -0.1,
+    "risk_score": 0.49,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_49-3023_T2",
+    "soc_code": "49-3023",
+    "soc_title": "Automotive Service Technicians and Mechanics",
+    "category": "mechanical_repair",
+    "statement": "Replace fluids, filters, brakes, or other consumable parts.",
+    "parent_fo_probability": 0.59,
+    "task_adjustment": -0.1,
+    "risk_score": 0.49,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_49-3023_T3",
+    "soc_code": "49-3023",
+    "soc_title": "Automotive Service Technicians and Mechanics",
+    "category": "mechanical_repair",
+    "statement": "Test driven vehicles to confirm completion of repairs.",
+    "parent_fo_probability": 0.59,
+    "task_adjustment": -0.1,
+    "risk_score": 0.49,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_49-3021_T1",
+    "soc_code": "49-3021",
+    "soc_title": "Automotive Body and Glass Repairers",
+    "category": "mechanical_repair",
+    "statement": "Remove dents from vehicle bodies using mallets, dollies, or hydraulic tools.",
+    "parent_fo_probability": 0.91,
+    "task_adjustment": -0.2,
+    "risk_score": 0.71,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_49-3021_T2",
+    "soc_code": "49-3021",
+    "soc_title": "Automotive Body and Glass Repairers",
+    "category": "mechanical_repair",
+    "statement": "Sand, prime, and paint repaired vehicle surfaces.",
+    "parent_fo_probability": 0.91,
+    "task_adjustment": -0.1,
+    "risk_score": 0.81,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_49-9071_T1",
+    "soc_code": "49-9071",
+    "soc_title": "Maintenance and Repair Workers, General",
+    "category": "mechanical_repair",
+    "statement": "Repair leaking pipes, fixtures, or fittings.",
+    "parent_fo_probability": 0.64,
+    "task_adjustment": -0.2,
+    "risk_score": 0.44,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_49-9071_T2",
+    "soc_code": "49-9071",
+    "soc_title": "Maintenance and Repair Workers, General",
+    "category": "mechanical_repair",
+    "statement": "Patch walls, ceilings, or floors using plaster or other materials.",
+    "parent_fo_probability": 0.64,
+    "task_adjustment": -0.2,
+    "risk_score": 0.44,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_47-2111_T1",
+    "soc_code": "47-2111",
+    "soc_title": "Electricians",
+    "category": "construction_skilled",
+    "statement": "Install electrical wiring, fixtures, or equipment in residential or commercial buildings.",
+    "parent_fo_probability": 0.15,
+    "task_adjustment": -0.05,
+    "risk_score": 0.1,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_47-2111_T2",
+    "soc_code": "47-2111",
+    "soc_title": "Electricians",
+    "category": "construction_skilled",
+    "statement": "Diagnose malfunctioning electrical systems using test equipment.",
+    "parent_fo_probability": 0.15,
+    "task_adjustment": -0.05,
+    "risk_score": 0.1,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_47-2111_T3",
+    "soc_code": "47-2111",
+    "soc_title": "Electricians",
+    "category": "construction_skilled",
+    "statement": "Connect wires to circuit breakers, transformers, or other components.",
+    "parent_fo_probability": 0.15,
+    "task_adjustment": -0.05,
+    "risk_score": 0.1,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_47-2152_T1",
+    "soc_code": "47-2152",
+    "soc_title": "Plumbers, Pipefitters, and Steamfitters",
+    "category": "construction_skilled",
+    "statement": "Install or repair pipes, fittings, or fixtures in plumbing systems.",
+    "parent_fo_probability": 0.35,
+    "task_adjustment": -0.05,
+    "risk_score": 0.3,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_47-2152_T2",
+    "soc_code": "47-2152",
+    "soc_title": "Plumbers, Pipefitters, and Steamfitters",
+    "category": "construction_skilled",
+    "statement": "Locate and mark positions for pipe connections or fixtures.",
+    "parent_fo_probability": 0.35,
+    "task_adjustment": -0.05,
+    "risk_score": 0.3,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_47-2031_T1",
+    "soc_code": "47-2031",
+    "soc_title": "Carpenters",
+    "category": "construction_skilled",
+    "statement": "Measure and cut wood, plastic, or fiberglass to specified dimensions.",
+    "parent_fo_probability": 0.72,
+    "task_adjustment": -0.1,
+    "risk_score": 0.62,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_47-2031_T2",
+    "soc_code": "47-2031",
+    "soc_title": "Carpenters",
+    "category": "construction_skilled",
+    "statement": "Build, install, or repair wooden frames, doors, windows, or furniture.",
+    "parent_fo_probability": 0.72,
+    "task_adjustment": -0.1,
+    "risk_score": 0.62,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_47-2031_T3",
+    "soc_code": "47-2031",
+    "soc_title": "Carpenters",
+    "category": "construction_skilled",
+    "statement": "Read blueprints or sketches to determine work specifications.",
+    "parent_fo_probability": 0.72,
+    "task_adjustment": -0.05,
+    "risk_score": 0.67,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_47-2022_T1",
+    "soc_code": "47-2022",
+    "soc_title": "Stonemasons",
+    "category": "construction_skilled",
+    "statement": "Lay bricks, blocks, or stones in mortar to build walls, partitions, or fireplaces.",
+    "parent_fo_probability": 0.36,
+    "task_adjustment": -0.1,
+    "risk_score": 0.26,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_47-2022_T2",
+    "soc_code": "47-2022",
+    "soc_title": "Stonemasons",
+    "category": "construction_skilled",
+    "statement": "Mix mortar or grout and apply it to surfaces with trowels.",
+    "parent_fo_probability": 0.36,
+    "task_adjustment": -0.05,
+    "risk_score": 0.31,
+    "risk_band": "low"
+  },
+  {
+    "task_id": "onet_47-2061_T1",
+    "soc_code": "47-2061",
+    "soc_title": "Construction Laborers",
+    "category": "construction_labor",
+    "statement": "Load, unload, or transport construction materials at job sites.",
+    "parent_fo_probability": 0.88,
+    "task_adjustment": -0.2,
+    "risk_score": 0.68,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_47-2061_T2",
+    "soc_code": "47-2061",
+    "soc_title": "Construction Laborers",
+    "category": "construction_labor",
+    "statement": "Dig trenches, holes, or foundations using hand tools or small machinery.",
+    "parent_fo_probability": 0.88,
+    "task_adjustment": -0.1,
+    "risk_score": 0.78,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_47-2061_T3",
+    "soc_code": "47-2061",
+    "soc_title": "Construction Laborers",
+    "category": "construction_labor",
+    "statement": "Mix concrete, mortar, or other building materials.",
+    "parent_fo_probability": 0.88,
+    "task_adjustment": -0.05,
+    "risk_score": 0.83,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_47-2061_T4",
+    "soc_code": "47-2061",
+    "soc_title": "Construction Laborers",
+    "category": "construction_labor",
+    "statement": "Erect or dismantle scaffolding to provide working platforms.",
+    "parent_fo_probability": 0.88,
+    "task_adjustment": -0.2,
+    "risk_score": 0.68,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_47-2141_T1",
+    "soc_code": "47-2141",
+    "soc_title": "Painters, Construction and Maintenance",
+    "category": "construction_labor",
+    "statement": "Apply paint, varnish, or other finishes to surfaces using brushes, rollers, or spray guns.",
+    "parent_fo_probability": 0.75,
+    "task_adjustment": -0.1,
+    "risk_score": 0.65,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_51-9111_T1",
+    "soc_code": "51-9111",
+    "soc_title": "Packaging and Filling Machine Operators",
+    "category": "light_manufacturing",
+    "statement": "Tend machines that fill, label, or seal containers.",
+    "parent_fo_probability": 0.98,
+    "task_adjustment": 0.0,
+    "risk_score": 0.98,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_51-9111_T2",
+    "soc_code": "51-9111",
+    "soc_title": "Packaging and Filling Machine Operators",
+    "category": "light_manufacturing",
+    "statement": "Inspect filled containers for defects in fill level or sealing.",
+    "parent_fo_probability": 0.98,
+    "task_adjustment": 0.0,
+    "risk_score": 0.98,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_51-9061_T1",
+    "soc_code": "51-9061",
+    "soc_title": "Inspectors, Testers, Sorters, and Samplers",
+    "category": "light_manufacturing",
+    "statement": "Inspect manufactured items for defects against quality standards.",
+    "parent_fo_probability": 0.98,
+    "task_adjustment": 0.0,
+    "risk_score": 0.98,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_51-9061_T2",
+    "soc_code": "51-9061",
+    "soc_title": "Inspectors, Testers, Sorters, and Samplers",
+    "category": "light_manufacturing",
+    "statement": "Sort or grade finished products by visual inspection.",
+    "parent_fo_probability": 0.98,
+    "task_adjustment": 0.0,
+    "risk_score": 0.98,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_51-2092_T1",
+    "soc_code": "51-2092",
+    "soc_title": "Team Assemblers",
+    "category": "light_manufacturing",
+    "statement": "Assemble parts into finished products following work instructions.",
+    "parent_fo_probability": 0.97,
+    "task_adjustment": 0.0,
+    "risk_score": 0.97,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_51-2092_T2",
+    "soc_code": "51-2092",
+    "soc_title": "Team Assemblers",
+    "category": "light_manufacturing",
+    "statement": "Pack finished products into boxes for shipment.",
+    "parent_fo_probability": 0.97,
+    "task_adjustment": 0.0,
+    "risk_score": 0.97,
+    "risk_band": "high"
+  },
+  {
+    "task_id": "onet_37-2012_T1",
+    "soc_code": "37-2012",
+    "soc_title": "Maids and Housekeeping Cleaners",
+    "category": "hospitality_cleaning",
+    "statement": "Clean rooms, hallways, or public areas in hotels, hospitals, or offices.",
+    "parent_fo_probability": 0.69,
+    "task_adjustment": -0.1,
+    "risk_score": 0.59,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_37-2012_T2",
+    "soc_code": "37-2012",
+    "soc_title": "Maids and Housekeeping Cleaners",
+    "category": "hospitality_cleaning",
+    "statement": "Change bed linens and replenish toiletries or supplies.",
+    "parent_fo_probability": 0.69,
+    "task_adjustment": -0.05,
+    "risk_score": 0.64,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_37-2012_T3",
+    "soc_code": "37-2012",
+    "soc_title": "Maids and Housekeeping Cleaners",
+    "category": "hospitality_cleaning",
+    "statement": "Report damage, theft, or maintenance issues to supervisors.",
+    "parent_fo_probability": 0.69,
+    "task_adjustment": -0.1,
+    "risk_score": 0.59,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_37-2011_T1",
+    "soc_code": "37-2011",
+    "soc_title": "Janitors and Building Cleaners",
+    "category": "hospitality_cleaning",
+    "statement": "Empty trash bins and replace liners.",
+    "parent_fo_probability": 0.66,
+    "task_adjustment": -0.05,
+    "risk_score": 0.61,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_37-2011_T2",
+    "soc_code": "37-2011",
+    "soc_title": "Janitors and Building Cleaners",
+    "category": "hospitality_cleaning",
+    "statement": "Sweep, mop, or vacuum floors and stairs.",
+    "parent_fo_probability": 0.66,
+    "task_adjustment": 0.0,
+    "risk_score": 0.66,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_37-2011_T3",
+    "soc_code": "37-2011",
+    "soc_title": "Janitors and Building Cleaners",
+    "category": "hospitality_cleaning",
+    "statement": "Clean restrooms and replenish soap, paper, or other supplies.",
+    "parent_fo_probability": 0.66,
+    "task_adjustment": -0.05,
+    "risk_score": 0.61,
+    "risk_band": "medium"
+  },
+  {
+    "task_id": "onet_39-5012_T1",
+    "soc_code": "39-5012",
+    "soc_title": "Hairdressers, Hairstylists, and Cosmetologists",
     "category": "personal_services",
-    "risk_score": 0.11
+    "statement": "Cut, style, or color hair according to customer preferences.",
+    "parent_fo_probability": 0.11,
+    "task_adjustment": -0.05,
+    "risk_score": 0.06,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_052",
-    "statement": "Apply makeup, threading, and skincare treatments for clients.",
-    "soc_codes": [
-      "39-5091"
-    ],
+    "task_id": "onet_39-5012_T2",
+    "soc_code": "39-5012",
+    "soc_title": "Hairdressers, Hairstylists, and Cosmetologists",
     "category": "personal_services",
-    "risk_score": 0.01
+    "statement": "Recommend hair products or styling routines based on hair type and customer goals.",
+    "parent_fo_probability": 0.11,
+    "task_adjustment": -0.05,
+    "risk_score": 0.06,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_053",
-    "statement": "Manage walk-in and appointment-based bookings for a salon.",
-    "soc_codes": [
-      "43-4181"
-    ],
+    "task_id": "onet_39-5012_T3",
+    "soc_code": "39-5012",
+    "soc_title": "Hairdressers, Hairstylists, and Cosmetologists",
     "category": "personal_services",
-    "risk_score": 0.61
+    "statement": "Sterilize or maintain salon tools and equipment.",
+    "parent_fo_probability": 0.11,
+    "task_adjustment": 0.05,
+    "risk_score": 0.16,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_054",
-    "statement": "File and organize physical and digital records.",
-    "soc_codes": [
-      "43-4071"
-    ],
-    "category": "admin",
-    "risk_score": 0.97
+    "task_id": "onet_39-5092_T1",
+    "soc_code": "39-5092",
+    "soc_title": "Manicurists and Pedicurists",
+    "category": "personal_services",
+    "statement": "Shape, polish, or paint customer fingernails or toenails.",
+    "parent_fo_probability": 0.95,
+    "task_adjustment": -0.4,
+    "risk_score": 0.55,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_055",
-    "statement": "Type, format, and print correspondence and invoices.",
-    "soc_codes": [
-      "43-9022"
-    ],
-    "category": "admin",
-    "risk_score": 0.81
+    "task_id": "onet_39-5011_T1",
+    "soc_code": "39-5011",
+    "soc_title": "Barbers",
+    "category": "personal_services",
+    "statement": "Cut hair using scissors, clippers, or razors based on customer requests.",
+    "parent_fo_probability": 0.8,
+    "task_adjustment": -0.4,
+    "risk_score": 0.4,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_056",
-    "statement": "Schedule appointments and manage a paper or digital calendar.",
-    "soc_codes": [
-      "43-6014"
-    ],
-    "category": "admin",
-    "risk_score": 0.96
+    "task_id": "onet_43-9021_T1",
+    "soc_code": "43-9021",
+    "soc_title": "Data Entry Keyers",
+    "category": "clerical_data_entry",
+    "statement": "Enter information from paper forms or recordings into computer systems.",
+    "parent_fo_probability": 0.99,
+    "task_adjustment": 0.0,
+    "risk_score": 0.99,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_057",
-    "statement": "Greet visitors and direct them to the right person or office.",
-    "soc_codes": [
-      "43-4171"
-    ],
-    "category": "admin",
-    "risk_score": 0.96
+    "task_id": "onet_43-9021_T2",
+    "soc_code": "43-9021",
+    "soc_title": "Data Entry Keyers",
+    "category": "clerical_data_entry",
+    "statement": "Verify accuracy of entered data by comparing to source documents.",
+    "parent_fo_probability": 0.99,
+    "task_adjustment": 0.0,
+    "risk_score": 0.99,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_058",
-    "statement": "Supervise small groups of children during play and learning activities.",
-    "soc_codes": [
-      "39-9011"
-    ],
-    "category": "childcare",
-    "risk_score": 0.084
+    "task_id": "onet_43-9061_T1",
+    "soc_code": "43-9061",
+    "soc_title": "Office Clerks, General",
+    "category": "clerical_data_entry",
+    "statement": "File documents in physical or electronic filing systems.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": 0.0,
+    "risk_score": 0.96,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_059",
-    "statement": "Plan and deliver basic literacy and numeracy lessons to young learners.",
-    "soc_codes": [
-      "25-2021"
-    ],
-    "category": "teaching",
-    "risk_score": 0.0044
+    "task_id": "onet_43-9061_T2",
+    "soc_code": "43-9061",
+    "soc_title": "Office Clerks, General",
+    "category": "clerical_data_entry",
+    "statement": "Operate office equipment such as photocopiers or printers.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": 0.0,
+    "risk_score": 0.96,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_060",
-    "statement": "Prepare daily lesson materials and grade student work.",
-    "soc_codes": [
-      "25-2021"
-    ],
-    "category": "teaching",
-    "risk_score": 0.0044
+    "task_id": "onet_43-6014_T1",
+    "soc_code": "43-6014",
+    "soc_title": "Secretaries and Administrative Assistants",
+    "category": "clerical_data_entry",
+    "statement": "Schedule meetings or coordinate calendars for one or more people.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": 0.0,
+    "risk_score": 0.96,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_061",
-    "statement": "Tutor secondary-school students in mathematics or language subjects.",
-    "soc_codes": [
-      "25-3021"
-    ],
-    "category": "teaching",
-    "risk_score": 0.13
+    "task_id": "onet_43-6014_T2",
+    "soc_code": "43-6014",
+    "soc_title": "Secretaries and Administrative Assistants",
+    "category": "clerical_data_entry",
+    "statement": "Draft routine correspondence such as letters, memos, or emails.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": 0.0,
+    "risk_score": 0.96,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_062",
-    "statement": "Create simple landing pages or shop pages using site builders.",
-    "soc_codes": [
-      "15-1254"
-    ],
+    "task_id": "onet_27-3031_T1",
+    "soc_code": "27-3031",
+    "soc_title": "Public Relations Specialists",
     "category": "digital_basic",
-    "risk_score": 0.086
+    "statement": "Create and post content for social media accounts on behalf of a small business.",
+    "parent_fo_probability": 0.18,
+    "task_adjustment": 0.1,
+    "risk_score": 0.28,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_063",
-    "statement": "Manage a small business's social-media presence \u2014 posting, replying.",
-    "soc_codes": [
-      "13-1161"
-    ],
+    "task_id": "onet_27-3031_T2",
+    "soc_code": "27-3031",
+    "soc_title": "Public Relations Specialists",
     "category": "digital_basic",
-    "risk_score": 0.61
+    "statement": "Respond to customer messages, comments, or reviews on online platforms.",
+    "parent_fo_probability": 0.18,
+    "task_adjustment": -0.05,
+    "risk_score": 0.13,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_064",
-    "statement": "Edit short videos for social media using a phone or laptop.",
-    "soc_codes": [
-      "27-4032"
-    ],
+    "task_id": "onet_27-3031_T3",
+    "soc_code": "27-3031",
+    "soc_title": "Public Relations Specialists",
     "category": "digital_basic",
-    "risk_score": 0.31
+    "statement": "Monitor online conversations or reviews about a brand or product.",
+    "parent_fo_probability": 0.18,
+    "task_adjustment": 0.1,
+    "risk_score": 0.28,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_065",
-    "statement": "Edit and tag photos for online product listings.",
-    "soc_codes": [
-      "27-4021"
-    ],
+    "task_id": "onet_13-1161_T1",
+    "soc_code": "13-1161",
+    "soc_title": "Market Research Analysts",
     "category": "digital_basic",
-    "risk_score": 0.021
+    "statement": "Compile lists of customer contacts using public directories or online sources.",
+    "parent_fo_probability": 0.61,
+    "task_adjustment": 0.1,
+    "risk_score": 0.71,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_066",
-    "statement": "Run paid social ads and monitor basic engagement metrics.",
-    "soc_codes": [
-      "13-1161"
-    ],
+    "task_id": "onet_15-1199_T1",
+    "soc_code": "15-1199",
+    "soc_title": "Computer Occupations, All Other",
     "category": "digital_basic",
-    "risk_score": 0.61
+    "statement": "Build simple websites or landing pages using templates or low-code tools.",
+    "parent_fo_probability": 0.22,
+    "task_adjustment": -0.05,
+    "risk_score": 0.17,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_067",
-    "statement": "Write and proofread short product descriptions and captions.",
-    "soc_codes": [
-      "27-3041"
-    ],
+    "task_id": "onet_15-1199_T2",
+    "soc_code": "15-1199",
+    "soc_title": "Computer Occupations, All Other",
     "category": "digital_basic",
-    "risk_score": 0.055
+    "statement": "Process digital images by cropping, color-correcting, or removing backgrounds.",
+    "parent_fo_probability": 0.22,
+    "task_adjustment": 0.1,
+    "risk_score": 0.32,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_068",
-    "statement": "Provide remote tech support to small business owners over chat.",
-    "soc_codes": [
-      "15-1232"
-    ],
+    "task_id": "onet_15-1199_T3",
+    "soc_code": "15-1199",
+    "soc_title": "Computer Occupations, All Other",
     "category": "digital_basic",
-    "risk_score": 0.086
+    "statement": "Tag images, audio, or text for machine learning training datasets.",
+    "parent_fo_probability": 0.22,
+    "task_adjustment": 0.1,
+    "risk_score": 0.32,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_069",
-    "statement": "Enter, clean, and validate data in spreadsheets.",
-    "soc_codes": [
-      "43-9021"
-    ],
+    "task_id": "onet_43-9031_T1",
+    "soc_code": "43-9031",
+    "soc_title": "Desktop Publishers",
     "category": "digital_basic",
-    "risk_score": 0.99
+    "statement": "Format documents, flyers, or pamphlets using publishing software.",
+    "parent_fo_probability": 0.96,
+    "task_adjustment": -0.1,
+    "risk_score": 0.86,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_070",
-    "statement": "Write basic Python or JavaScript scripts for data processing.",
-    "soc_codes": [
-      "15-1252"
-    ],
-    "category": "digital_basic",
-    "risk_score": 0.086
+    "task_id": "onet_25-2011_T1",
+    "soc_code": "25-2011",
+    "soc_title": "Preschool Teachers, Except Special Education",
+    "category": "teaching_childcare",
+    "statement": "Plan and lead activities to teach young children basic skills and concepts.",
+    "parent_fo_probability": 0.07,
+    "task_adjustment": -0.05,
+    "risk_score": 0.02,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_071",
-    "statement": "Translate written content between local languages and English.",
-    "soc_codes": [
-      "27-3091"
-    ],
-    "category": "digital_basic",
-    "risk_score": 0.38
+    "task_id": "onet_25-2011_T2",
+    "soc_code": "25-2011",
+    "soc_title": "Preschool Teachers, Except Special Education",
+    "category": "teaching_childcare",
+    "statement": "Observe children and assess their physical, social, or emotional development.",
+    "parent_fo_probability": 0.07,
+    "task_adjustment": -0.05,
+    "risk_score": 0.02,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_072",
-    "statement": "Transcribe audio recordings into text.",
-    "soc_codes": [
-      "27-3091"
-    ],
-    "category": "digital_basic",
-    "risk_score": 0.38
+    "task_id": "onet_39-9011_T1",
+    "soc_code": "39-9011",
+    "soc_title": "Childcare Workers",
+    "category": "teaching_childcare",
+    "statement": "Supervise children during meals, play, or rest periods.",
+    "parent_fo_probability": 0.08,
+    "task_adjustment": -0.05,
+    "risk_score": 0.03,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_073",
-    "statement": "Annotate images or text for AI training datasets.",
-    "soc_codes": [
-      "43-9111"
-    ],
-    "category": "digital_basic",
-    "risk_score": 0.66
+    "task_id": "onet_39-9011_T2",
+    "soc_code": "39-9011",
+    "soc_title": "Childcare Workers",
+    "category": "teaching_childcare",
+    "statement": "Help children develop hygiene and self-care routines.",
+    "parent_fo_probability": 0.08,
+    "task_adjustment": -0.05,
+    "risk_score": 0.03,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_074",
-    "statement": "Sweep, mop, and clean floors and surfaces in homes or shops.",
-    "soc_codes": [
-      "37-2011"
-    ],
-    "category": "cleaning",
-    "risk_score": 0.66
+    "task_id": "onet_25-3098_T1",
+    "soc_code": "25-3098",
+    "soc_title": "Substitute Teachers and Tutors",
+    "category": "teaching_childcare",
+    "statement": "Tutor students one-on-one or in small groups on academic subjects.",
+    "parent_fo_probability": 0.18,
+    "task_adjustment": -0.05,
+    "risk_score": 0.13,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_075",
-    "statement": "Wash and iron laundry for households or hotels.",
-    "soc_codes": [
-      "51-6011"
-    ],
-    "category": "cleaning",
-    "risk_score": 0.71
+    "task_id": "onet_25-3098_T2",
+    "soc_code": "25-3098",
+    "soc_title": "Substitute Teachers and Tutors",
+    "category": "teaching_childcare",
+    "statement": "Adapt explanations or examples to match a student's learning style.",
+    "parent_fo_probability": 0.18,
+    "task_adjustment": -0.05,
+    "risk_score": 0.13,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_076",
-    "statement": "Carry out routine waste collection and sorting.",
-    "soc_codes": [
-      "53-7081"
-    ],
-    "category": "cleaning",
-    "risk_score": 0.93
+    "task_id": "onet_31-1131_T1",
+    "soc_code": "31-1131",
+    "soc_title": "Nursing Assistants",
+    "category": "health_support",
+    "statement": "Assist patients with daily activities such as bathing, dressing, or eating.",
+    "parent_fo_probability": 0.39,
+    "task_adjustment": -0.2,
+    "risk_score": 0.19,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_077",
-    "statement": "Take and record patient vital signs in a clinic.",
-    "soc_codes": [
-      "31-9092"
-    ],
-    "category": "healthcare_aux",
-    "risk_score": 0.3
+    "task_id": "onet_31-1131_T2",
+    "soc_code": "31-1131",
+    "soc_title": "Nursing Assistants",
+    "category": "health_support",
+    "statement": "Measure and record patient vital signs such as temperature or blood pressure.",
+    "parent_fo_probability": 0.39,
+    "task_adjustment": -0.05,
+    "risk_score": 0.34,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_078",
-    "statement": "Sterilize and prepare basic medical instruments.",
-    "soc_codes": [
-      "31-9093"
-    ],
-    "category": "healthcare_aux",
-    "risk_score": 0.78
+    "task_id": "onet_31-1131_T3",
+    "soc_code": "31-1131",
+    "soc_title": "Nursing Assistants",
+    "category": "health_support",
+    "statement": "Move patients to or from beds, wheelchairs, or examination tables.",
+    "parent_fo_probability": 0.39,
+    "task_adjustment": -0.2,
+    "risk_score": 0.19,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_079",
-    "statement": "Counsel community members on basic hygiene and nutrition.",
-    "soc_codes": [
-      "21-1094"
-    ],
-    "category": "healthcare_aux",
-    "risk_score": 0.014
+    "task_id": "onet_39-9021_T1",
+    "soc_code": "39-9021",
+    "soc_title": "Personal Care Aides",
+    "category": "health_support",
+    "statement": "Provide companionship and emotional support to elderly or disabled clients.",
+    "parent_fo_probability": 0.74,
+    "task_adjustment": -0.5,
+    "risk_score": 0.24,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_080",
-    "statement": "Monitor entry points and check identification of visitors.",
-    "soc_codes": [
-      "33-9032"
-    ],
-    "category": "security",
-    "risk_score": 0.84
+    "task_id": "onet_39-9021_T2",
+    "soc_code": "39-9021",
+    "soc_title": "Personal Care Aides",
+    "category": "health_support",
+    "statement": "Help clients with household tasks such as light cleaning or meal preparation.",
+    "parent_fo_probability": 0.74,
+    "task_adjustment": -0.2,
+    "risk_score": 0.54,
+    "risk_band": "medium"
   },
   {
-    "task_id": "onet_081",
-    "statement": "Patrol assigned premises and report incidents.",
-    "soc_codes": [
-      "33-9032"
-    ],
-    "category": "security",
-    "risk_score": 0.84
+    "task_id": "onet_21-1094_T1",
+    "soc_code": "21-1094",
+    "soc_title": "Community Health Workers",
+    "category": "health_support",
+    "statement": "Visit households to provide health education on topics such as nutrition or hygiene.",
+    "parent_fo_probability": 0.4,
+    "task_adjustment": -0.2,
+    "risk_score": 0.2,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_082",
-    "statement": "Set retail prices based on cost, demand, and competition.",
-    "soc_codes": [
-      "11-1021"
-    ],
-    "category": "micro_business",
-    "risk_score": 0.16
+    "task_id": "onet_21-1094_T2",
+    "soc_code": "21-1094",
+    "soc_title": "Community Health Workers",
+    "category": "health_support",
+    "statement": "Refer community members to clinics, hospitals, or social services.",
+    "parent_fo_probability": 0.4,
+    "task_adjustment": -0.1,
+    "risk_score": 0.3,
+    "risk_band": "low"
   },
   {
-    "task_id": "onet_083",
-    "statement": "Track daily revenue, expenses, and gross margin in a notebook or app.",
-    "soc_codes": [
-      "13-2011"
-    ],
-    "category": "micro_business",
-    "risk_score": 0.94
+    "task_id": "onet_29-2052_T1",
+    "soc_code": "29-2052",
+    "soc_title": "Pharmacy Technicians",
+    "category": "health_support",
+    "statement": "Receive prescriptions, verify customer information, and dispense medications under supervision.",
+    "parent_fo_probability": 0.92,
+    "task_adjustment": -0.1,
+    "risk_score": 0.82,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_084",
-    "statement": "Negotiate purchase prices with wholesale suppliers.",
-    "soc_codes": [
-      "13-1023"
-    ],
-    "category": "micro_business",
-    "risk_score": 0.77
+    "task_id": "onet_43-3071_T1",
+    "soc_code": "43-3071",
+    "soc_title": "Tellers",
+    "category": "financial_mobile_money",
+    "statement": "Receive deposits, process withdrawals, or send money transfers.",
+    "parent_fo_probability": 0.98,
+    "task_adjustment": -0.2,
+    "risk_score": 0.78,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_085",
-    "statement": "Manage one or two staff or apprentices.",
-    "soc_codes": [
-      "11-1021"
-    ],
-    "category": "micro_business",
-    "risk_score": 0.16
+    "task_id": "onet_43-3071_T2",
+    "soc_code": "43-3071",
+    "soc_title": "Tellers",
+    "category": "financial_mobile_money",
+    "statement": "Use mobile money platforms to send, receive, or convert payments for customers.",
+    "parent_fo_probability": 0.98,
+    "task_adjustment": -0.1,
+    "risk_score": 0.88,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_086",
-    "statement": "Communicate with customers across multiple languages.",
-    "soc_codes": [
-      "43-4051"
-    ],
-    "category": "languages",
-    "risk_score": 0.55
+    "task_id": "onet_13-2072_T1",
+    "soc_code": "13-2072",
+    "soc_title": "Loan Officers",
+    "category": "financial_mobile_money",
+    "statement": "Interview applicants for small loans and verify identity documents.",
+    "parent_fo_probability": 0.98,
+    "task_adjustment": -0.3,
+    "risk_score": 0.68,
+    "risk_band": "high"
   },
   {
-    "task_id": "onet_087",
-    "statement": "Resolve disputes and complaints with customers and suppliers.",
-    "soc_codes": [
-      "13-1075"
-    ],
-    "category": "micro_business",
-    "risk_score": 0.31
-  },
-  {
-    "task_id": "onet_088",
-    "statement": "Load and unload goods from trucks, vans, and motorcycles.",
-    "soc_codes": [
-      "53-7062"
-    ],
-    "category": "logistics",
-    "risk_score": 0.85
-  },
-  {
-    "task_id": "onet_089",
-    "statement": "Maintain a stock-in / stock-out logbook for a small warehouse.",
-    "soc_codes": [
-      "43-5081"
-    ],
-    "category": "logistics",
-    "risk_score": 0.64
-  },
-  {
-    "task_id": "onet_090",
-    "statement": "Pack and label parcels for courier dispatch.",
-    "soc_codes": [
-      "43-5071"
-    ],
-    "category": "logistics",
-    "risk_score": 0.98
+    "task_id": "onet_13-2072_T2",
+    "soc_code": "13-2072",
+    "soc_title": "Loan Officers",
+    "category": "financial_mobile_money",
+    "statement": "Explain loan terms, repayment schedules, or interest calculations to customers.",
+    "parent_fo_probability": 0.98,
+    "task_adjustment": -0.2,
+    "risk_score": 0.78,
+    "risk_band": "high"
   }
 ]

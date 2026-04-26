@@ -1,0 +1,104 @@
+# UNMAPPED country configuration — India (rural, Bihar focus)
+# This file fully parametrizes the system for a South Asian rural agricultural context.
+
+country:
+  code: IND-RUR
+  name: India (rural)
+  display_name: India (rural agricultural economy, Bihar focus)
+  region: South Asia
+  income_classification: lower_middle_income   # World Bank 2024
+
+# Languages the system should expect in user input + UI language
+languages:
+  expected_input: [hi, bho, en, mai, ur]   # Hindi, Bhojpuri, English, Maithili, Urdu
+  ui_language: hi
+  fallback_language: en
+
+data_sources:
+  wages:
+    primary: ILOSTAT
+    series: EAR_4MTH_SEX_OCU_NB_A
+    year: 2023
+    url: https://ilostat.ilo.org/data/
+  employment:
+    primary: PLFS_India     # Periodic Labour Force Survey, NSO India
+    cross_reference: ILOSTAT
+    year: 2023
+  rural_wage_floor:
+    primary: MGNREGA_state_rates
+    bihar_daily_rate_inr: 228
+    year: 2024
+  sector_growth:
+    primary: World Bank WDI
+    year: 2023
+  automation_baseline:
+    primary: Frey & Osborne 2017
+    note: US-derived; LMIC calibration applied below
+  digital_access:
+    primary: ITU Digital Development
+    indicator: mobile_broadband_subscriptions_per_100
+    value: 81.2          # India national; rural penetration lower but rising fast
+    year: 2023
+    rural_modifier: 0.65 # rural Bihar broadband approx 53/100
+
+automation_calibration:
+  factor: 0.80
+  rationale: |
+    India's rural automation profile is bimodal. Manual labor in agriculture remains
+    cheap relative to capital, suppressing automation incentive (this pulls risk DOWN).
+    But rural digital services (CSC kiosks, UPI penetration, Jio data rollout) are
+    digitizing clerical and last-mile financial roles rapidly (this pulls risk UP).
+    Net calibration of 0.80 reflects the agricultural-labor weighting of the typical
+    Bihar youth profile. A clerical-weighted profile would warrant a different factor;
+    future versions should make calibration profile-aware.
+  effective_horizon_years: 15
+
+opportunity_types:
+  - self_employment
+  - government_scheme    # MGNREGA, Anganwadi, Asha workers
+  - agriculture_owner_operator
+  - agriculture_wage
+  - shg_microenterprise  # Self-help group / Jeevika
+  - apprenticeship
+  - training_pathway
+  - gig_employment
+
+credential_taxonomy:
+  - id: none
+    label: No formal credential
+    isced_level: 0
+  - id: primary
+    label: Primary (Class 5)
+    isced_level: 1
+  - id: middle
+    label: Middle school (Class 8)
+    isced_level: 2
+  - id: secondary
+    label: Secondary (Class 10) / Matric
+    isced_level: 2
+  - id: senior_secondary
+    label: Senior Secondary (Class 12) / Intermediate
+    isced_level: 3
+  - id: iti
+    label: ITI / Skill India / vocational certificate
+    isced_level: 3
+  - id: tertiary
+    label: Graduation / post-graduation
+    isced_level: 6
+
+currency:
+  code: INR
+  symbol: "₹"
+  usd_rate: 88.0
+
+affordable_capital_local: 8000   # ~$90 USD; achievable via SHG / Jeevika / Mudra loan
+
+opportunities_path: data/opportunities_india_rural.json
+
+narrative:
+  short: "Designed for youth in rural Bihar and similar agricultural contexts."
+  long: |
+    Rural Bihar represents one of the most challenging youth-employment contexts in
+    South Asia: agriculture-dominant, high seasonal migration, low formal-sector access,
+    but with rapidly improving digital infrastructure and active government schemes
+    (MGNREGA, Anganwadi, Skill India, CSC) that the system explicitly surfaces.

@@ -1,76 +1,59 @@
-# UNMAPPED — India rural country config (rural micro-enterprise belt — Bihar/UP archetype)
-# Schema: backend/core/schemas.py :: CountryConfig (v0.1)
-# Persona alignment: rural youth, agri/non-farm micro-enterprise, intermittent broadband.
-#
-# Sourcing rule: every numeric value below traces to a public dataset. Citations inline.
-
 country:
-  code: IND
-  name: India
-  display_name: "India (rural micro-enterprise — Bihar/UP belt)"
-
-# Hindi + Bhojpuri reflect the Hindi-belt rural persona; English retained as v1 UI fallback.
-# Source: Census of India 2011 language tables; PLFS 2022-23 rural language indicators.
-languages: [en, hi, bho]
-ui_language: en
-
+  code: IND-RUR
+  name: India (rural)
+  display_name: India (rural agricultural economy, Bihar focus)
+languages:
+- hi
+- bho
+- en
+- mai
+- ur
+ui_language: hi
 data_sources:
-  # ILOSTAT India 2023 + NSO Periodic Labour Force Survey (PLFS) 2022-23 rural module.
-  # MGNREGA notified wage rates, state-wise 2024-25, used for rural daily wage floor.
-  # https://nrega.nic.in/  /  https://mospi.gov.in/sites/default/files/publication_reports/AnnualReportPLFS2022-23.pdf
-  wages: ILOSTAT_IND_RURAL_2023
-  employment: ILOSTAT_EMP_TEMP_SEX_AGE_ECO_NB_A
-  automation_baseline: FreyOsborne2017_US
-
+  wages: ILOSTAT_EAR_4MTH_SEX_OCU_NB_A_2023
+  employment: PLFS_India_2023
+  automation_baseline: Frey & Osborne 2017
 automation_calibration:
-  # 0.70 — rural India has high manual-agriculture share (~57% of rural workforce per
-  # PLFS 2022-23), very low rural fixed broadband (~3-7% of households per TRAI 2023),
-  # and intermittent grid power. Together these compress automation timelines further
-  # than the US Frey-Osborne baseline implies.
-  # Sources: TRAI Indian Telecom Services Performance Indicator Report, Sep 2023;
-  # PLFS 2022-23 (rural workforce composition); CEEW rural electrification audit 2022.
-  factor: 0.70
-  rationale: "Manual agriculture dominance, low rural broadband, and intermittent grid power slow automation beyond the US baseline."
+  factor: 0.8
+  rationale: 'India''s rural automation profile is bimodal. Manual labor in agriculture
+    remains
 
-# Self-employment + micro-enterprise dominate rural India. Government training pathways
-# (PMKVY, DDU-GKY, Skill India) are real and must be matchable. Gig is excluded —
-# rural gig density is too low to be a primary pathway.
+    cheap relative to capital, suppressing automation incentive (this pulls risk DOWN).
+
+    But rural digital services (CSC kiosks, UPI penetration, Jio data rollout) are
+
+    digitizing clerical and last-mile financial roles rapidly (this pulls risk UP).
+
+    Net calibration of 0.80 reflects the agricultural-labor weighting of the typical
+
+    Bihar youth profile. A clerical-weighted profile would warrant a different factor;
+
+    future versions should make calibration profile-aware.
+
+    '
 opportunity_types:
-  - self_employment
-  - micro_enterprise
-  - training_pathway
-  - informal_employment
-
-# India credential ladder per NCERT/CBSE/State board + NSDC ITI/PMKVY conventions.
-# 10th = Secondary School Certificate (SSC). 12th = Higher Secondary (HSC).
-# ITI = Industrial Training Institute trade certificate.
-# PMKVY = Pradhan Mantri Kaushal Vikas Yojana (NSDC short-term training).
+- self_employment
+- training_pathway
+- informal_employment
+- micro_enterprise
 credential_taxonomy:
-  - id: none
-    label: No formal credential
-  - id: primary
-    label: Primary (5th std)
-  - id: middle_8
-    label: Middle (8th std)
-  - id: ssc_10
-    label: Secondary (10th, SSC)
-  - id: hsc_12
-    label: Higher Secondary (12th, HSC)
-  - id: iti_pmkvy
-    label: ITI / PMKVY certificate
-  - id: tertiary
-    label: Tertiary degree
-
+- id: none
+  label: No formal credential
+- id: primary
+  label: Primary (Class 5)
+- id: middle
+  label: Middle school (Class 8)
+- id: secondary
+  label: Secondary (Class 10) / Matric
+- id: senior_secondary
+  label: Senior Secondary (Class 12) / Intermediate
+- id: iti
+  label: ITI / Skill India / vocational certificate
+- id: tertiary
+  label: Graduation / post-graduation
 currency:
   code: INR
-  symbol: "₹"
-  # RBI reference rate band, 2026 estimate (~₹83/USD).
-  # Source: https://www.rbi.org.in/Scripts/ReferenceRateArchive.aspx
-  usd_rate: 0.012
-
+  symbol: ₹
+  usd_rate: 0.011363636363636364
 opportunities_path: backend/data/opportunities_india_rural.json
-
-# ~₹40,000 (~USD 480) sits below the MUDRA Shishu loan ceiling (₹50,000) and matches
-# typical first-loan band for rural micro-enterprise (dairy unit, agri-input kiosk).
-# Source: PMMY (MUDRA) Shishu loan category guidelines, SIDBI annual report 2023.
-affordable_capital_local: 40000.0
+affordable_capital_local: 8000.0

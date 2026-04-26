@@ -1,0 +1,318 @@
+{
+  "version": "0.1",
+  "country": "GHA",
+  "schema_note": "Skills are ESCO-style preferred labels resolved to URIs at runtime via embedding match. relevant_task_categories link to onet_tasks_curated.json categories for the task-level risk module.",
+  "opportunity_count": 12,
+  "opportunities": [
+    {
+      "id": "gha_001",
+      "country": "GHA",
+      "title": "Phone repair micro-enterprise (kiosk or shop)",
+      "description": "Run a small phone repair operation, either from a kiosk or a fixed shop, serving local customers with screen replacement, battery, and software fixes.",
+      "sector": "Repair of computers and personal goods (ISIC 95)",
+      "isco_group": "7421",
+      "required_skills": [
+        "repair mobile devices",
+        "diagnose electronic equipment problems",
+        "communicate with customers",
+        "maintain inventory of spare parts"
+      ],
+      "relevant_task_categories": [
+        "electronics_repair",
+        "customer_service"
+      ],
+      "wage_floor_local": 1200,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 4.1,
+      "employment_type": "self_employment",
+      "capital_required_local": 2500,
+      "credential_required": "none",
+      "realism_notes": "Smartphone penetration in Ghana ~85% urban (GSMA 2023). Spare parts available at Tudu / Circle markets. Wage floor reflects net income after parts cost."
+    },
+    {
+      "id": "gha_002",
+      "country": "GHA",
+      "title": "Mobile money agent (MTN MoMo, AirtelTigo, Vodafone Cash)",
+      "description": "Operate a registered mobile money agent point, providing cash-in/cash-out, bill payments, and basic financial services to community members.",
+      "sector": "Financial service activities (ISIC 64)",
+      "isco_group": "4211",
+      "required_skills": [
+        "use mobile money systems",
+        "handle cash transactions",
+        "verify identity documents",
+        "communicate with customers",
+        "maintain transaction records"
+      ],
+      "relevant_task_categories": [
+        "financial_mobile_money",
+        "customer_service",
+        "retail_and_sales"
+      ],
+      "wage_floor_local": 800,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 12.4,
+      "employment_type": "self_employment",
+      "capital_required_local": 2000,
+      "credential_required": "jhs",
+      "realism_notes": "BoG (Bank of Ghana) registers mobile money agents. Income is commission-based; \u20b5800 is the lower-quartile floor per GSMA agent earnings survey 2023."
+    },
+    {
+      "id": "gha_003",
+      "country": "GHA",
+      "title": "Phone screen / battery replacement specialist (subcontractor)",
+      "description": "Specialize in fast turnaround phone screen and battery work for other repair shops as a subcontractor, building reputation through volume.",
+      "sector": "Repair of computers and personal goods (ISIC 95)",
+      "isco_group": "7421",
+      "required_skills": [
+        "repair mobile devices",
+        "perform precision manual assembly",
+        "manage time pressure"
+      ],
+      "relevant_task_categories": [
+        "electronics_repair"
+      ],
+      "wage_floor_local": 1000,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 4.1,
+      "employment_type": "informal_employment",
+      "capital_required_local": 800,
+      "credential_required": "none",
+      "realism_notes": "Common entry point for newcomers to the repair trade; pays per-unit, lower stable income but lower capital requirement."
+    },
+    {
+      "id": "gha_004",
+      "country": "GHA",
+      "title": "Digital sales assistant for small shops",
+      "description": "Help local shop owners take orders via WhatsApp, manage simple inventory in spreadsheets, and process mobile money payments.",
+      "sector": "Retail trade (ISIC 47)",
+      "isco_group": "5223",
+      "required_skills": [
+        "use spreadsheet software",
+        "process online orders",
+        "use mobile money systems",
+        "communicate with customers",
+        "manage product inventory",
+        "create simple digital content"
+      ],
+      "relevant_task_categories": [
+        "digital_basic",
+        "retail_and_sales",
+        "customer_service",
+        "financial_mobile_money"
+      ],
+      "wage_floor_local": 800,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 6.2,
+      "employment_type": "informal_employment",
+      "capital_required_local": 0,
+      "credential_required": "jhs",
+      "realism_notes": "Hybrid role increasingly common in Accra markets. Often part-time / commission shared with shop owner."
+    },
+    {
+      "id": "gha_005",
+      "country": "GHA",
+      "title": "Social media manager for small business",
+      "description": "Manage social media presence (Facebook, Instagram, TikTok) for a small business: content calendar, response to messages, basic graphics.",
+      "sector": "Information and communication (ISIC 63)",
+      "isco_group": "2432",
+      "required_skills": [
+        "create digital marketing content",
+        "manage social media accounts",
+        "use basic graphic design tools",
+        "communicate with customers",
+        "analyse engagement metrics"
+      ],
+      "relevant_task_categories": [
+        "digital_basic",
+        "customer_service"
+      ],
+      "wage_floor_local": 1500,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 8.0,
+      "employment_type": "gig_employment",
+      "capital_required_local": 200,
+      "credential_required": "shs",
+      "realism_notes": "Smartphone-only workflow common (Canva mobile, CapCut). Local rates \u20b51,500\u20134,000 depending on number of accounts managed."
+    },
+    {
+      "id": "gha_006",
+      "country": "GHA",
+      "title": "Tailoring shop digital orders coordinator",
+      "description": "Assist a tailoring or fashion shop with WhatsApp orders, customer measurements records, and delivery coordination.",
+      "sector": "Manufacturing of wearing apparel (ISIC 14)",
+      "isco_group": "5223",
+      "required_skills": [
+        "use messaging apps for business",
+        "maintain customer records",
+        "coordinate deliveries",
+        "communicate in local languages"
+      ],
+      "relevant_task_categories": [
+        "digital_basic",
+        "customer_service",
+        "textile_garment"
+      ],
+      "wage_floor_local": 1000,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 2.8,
+      "employment_type": "informal_employment",
+      "capital_required_local": 0,
+      "credential_required": "jhs",
+      "realism_notes": "Tailoring sector is mature but increasingly digitizing customer intake."
+    },
+    {
+      "id": "gha_007",
+      "country": "GHA",
+      "title": "Solar PV installer apprentice",
+      "description": "Learn-on-the-job role with a solar installation company; assist senior installers with mounting, wiring, and customer onboarding.",
+      "sector": "Electricity, gas, steam (ISIC 35) / Construction (ISIC 43)",
+      "isco_group": "7411",
+      "required_skills": [
+        "install electrical wiring",
+        "use hand tools safely",
+        "follow technical instructions",
+        "perform physical work outdoors"
+      ],
+      "relevant_task_categories": [
+        "construction_skilled",
+        "electronics_repair"
+      ],
+      "wage_floor_local": 1000,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 14.7,
+      "employment_type": "apprenticeship",
+      "capital_required_local": 0,
+      "credential_required": "shs",
+      "realism_notes": "Ghana energy transition policy + off-grid expansion has driven 12-18% YoY growth in solar installation jobs (Energy Commission Ghana 2023)."
+    },
+    {
+      "id": "gha_008",
+      "country": "GHA",
+      "title": "Community ICT trainer",
+      "description": "Teach basic digital literacy (smartphone use, mobile money, online safety) at a community centre or church.",
+      "sector": "Education (ISIC 85)",
+      "isco_group": "2356",
+      "required_skills": [
+        "teach digital literacy",
+        "communicate in local languages",
+        "create basic teaching materials",
+        "use presentation software"
+      ],
+      "relevant_task_categories": [
+        "teaching_childcare",
+        "digital_basic",
+        "customer_service"
+      ],
+      "wage_floor_local": 1800,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 5.5,
+      "employment_type": "gig_employment",
+      "capital_required_local": 0,
+      "credential_required": "shs",
+      "realism_notes": "Community digital literacy programs funded variably by NGOs, GIFEC, and church networks."
+    },
+    {
+      "id": "gha_009",
+      "country": "GHA",
+      "title": "Trotro mate (transport assistant)",
+      "description": "Conductor / fare collector on a shared minibus route, calling stops and collecting fares.",
+      "sector": "Transport (ISIC 49)",
+      "isco_group": "5111",
+      "required_skills": [
+        "handle cash transactions",
+        "communicate with passengers",
+        "navigate local routes"
+      ],
+      "relevant_task_categories": [
+        "transport_driving",
+        "customer_service"
+      ],
+      "wage_floor_local": 600,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 0.8,
+      "employment_type": "informal_employment",
+      "capital_required_local": 0,
+      "credential_required": "none",
+      "realism_notes": "Low wage floor, included for completeness; entry-level option."
+    },
+    {
+      "id": "gha_010",
+      "country": "GHA",
+      "title": "Bolt / Yango / Uber driver",
+      "description": "Ride-hailing driver in Accra, requires own or rented vehicle and valid driver licence.",
+      "sector": "Transport (ISIC 49)",
+      "isco_group": "8322",
+      "required_skills": [
+        "drive a motor vehicle",
+        "use ride-hailing apps",
+        "navigate using maps",
+        "communicate with customers",
+        "handle digital payments"
+      ],
+      "relevant_task_categories": [
+        "transport_driving",
+        "digital_basic",
+        "customer_service"
+      ],
+      "wage_floor_local": 2000,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 7.3,
+      "employment_type": "gig_employment",
+      "capital_required_local": 0,
+      "credential_required": "shs",
+      "realism_notes": "Most drivers rent vehicles via 'work-and-pay' arrangement. Income net of fuel and rental."
+    },
+    {
+      "id": "gha_011",
+      "country": "GHA",
+      "title": "Software engineer (formal sector)",
+      "description": "Software development role at a tech company, fintech, or telco.",
+      "sector": "Information and communication (ISIC 62)",
+      "isco_group": "2512",
+      "required_skills": [
+        "write computer programs",
+        "use software development frameworks",
+        "manage source code",
+        "design software architecture",
+        "communicate technical concepts"
+      ],
+      "relevant_task_categories": [
+        "digital_basic"
+      ],
+      "wage_floor_local": 6000,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 9.2,
+      "employment_type": "informal_employment",
+      "capital_required_local": 0,
+      "credential_required": "tertiary",
+      "realism_notes": "Included to demonstrate honest matching: requires tertiary degree credential most informal-sector youth do not hold. System should flag as unrealistic without further training pathway."
+    },
+    {
+      "id": "gha_012",
+      "country": "GHA",
+      "title": "Bank teller (formal sector)",
+      "description": "Customer-facing role at a commercial bank handling deposits, withdrawals, and account services.",
+      "sector": "Financial service activities (ISIC 64)",
+      "isco_group": "4211",
+      "required_skills": [
+        "handle cash transactions",
+        "verify identity documents",
+        "use banking software",
+        "communicate with customers",
+        "understand financial regulations"
+      ],
+      "relevant_task_categories": [
+        "financial_mobile_money",
+        "customer_service",
+        "clerical_data_entry"
+      ],
+      "wage_floor_local": 3500,
+      "wage_currency": "GHS",
+      "sector_growth_yoy_pct": 1.8,
+      "employment_type": "informal_employment",
+      "capital_required_local": 0,
+      "credential_required": "tertiary",
+      "realism_notes": "Tellers in Ghana's banks require minimum HND/Bachelor's. Included to demonstrate honest credential gating."
+    }
+  ]
+}

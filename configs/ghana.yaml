@@ -1,77 +1,53 @@
-# UNMAPPED — Ghana country config (urban informal economy, Greater Accra focus)
-# Schema: backend/core/schemas.py :: CountryConfig (v0.1)
-# Persona alignment: Amara, 22, peri-urban Accra, phone-repair micro-business, multilingual.
-#
-# Sourcing rule: every numeric value below traces to a public dataset. Citations inline.
-# If a value is approximate, the source note states the range and chosen midpoint.
-
 country:
   code: GHA
   name: Ghana
-  display_name: "Ghana (urban informal economy — Greater Accra)"
-
-# Twi (Akan) is the most widely spoken local language in Greater Accra after English.
-# French is included for ECOWAS cross-border trade exposure (Togo, Côte d'Ivoire).
-# Source: Ghana Statistical Service, 2021 Population & Housing Census, Vol 3E.
-languages: [en, tw, fr]
+  display_name: Ghana (urban informal economy, Greater Accra focus)
+languages:
+- en
+- tw
+- ga
+- ew
+- fr
 ui_language: en
-
 data_sources:
-  # Ghana Statistical Service Labour Force Report 2022 + ILOSTAT GHA youth tables.
-  # National Daily Minimum Wage 2024: GH₵18.15/day (Tripartite Committee, Feb 2024).
-  # https://ilostat.ilo.org/topics/youth/  /  https://www.statsghana.gov.gh/
-  wages: ILOSTAT_GHA_2023
-  # Bulk indicator EMP_TEMP_SEX_AGE_ECO_NB_A — employment by sex, age, sector, annual.
-  employment: ILOSTAT_EMP_TEMP_SEX_AGE_ECO_NB_A
-  # Frey & Osborne (2017) US SOC-level automation probabilities, calibrated below.
-  automation_baseline: FreyOsborne2017_US
-
+  wages: ILOSTAT_EAR_4MTH_SEX_OCU_NB_A_2023
+  employment: ILOSTAT_EMP_TEMP_SEX_AGE_ECO_NB_A_2023
+  automation_baseline: Frey & Osborne 2017
 automation_calibration:
-  # Multiplier applied to US-derived task risk before the user sees it.
-  # 0.85 chosen because urban informal Ghana has partial digital infra
-  # (mobile-money penetration ~75% of adults, smartphone share ~70% in Accra)
-  # but materially lower fixed broadband (~22%) and capital intensity than the US.
-  # Sources: GSMA State of the Industry Report on Mobile Money 2024;
-  # ITU DataHub Ghana broadband indicators 2023.
   factor: 0.85
-  rationale: "Lower fixed broadband and capital intensity slow near-term automation in Accra's informal services."
+  rationale: 'Frey-Osborne probabilities reflect US capital intensity and broadband
+    saturation.
 
+    Ghana''s informal-sector dominance, lower capital availability, and uneven
+
+    broadband access (73 mobile-broadband subs per 100 people, 2023) reduce near-term
+
+    automation feasibility for routine occupations by ~15% relative to the US baseline.
+
+    Calibration is multiplicative on parent_fo_probability before task adjustment.
+
+    '
 opportunity_types:
-  - informal_employment
-  - self_employment
-  - micro_enterprise
-  - gig
-
-# Ghana credential ladder per Ministry of Education / WAEC / NVTI.
-# BECE = Basic Education Certificate (after JHS, 9 yrs).
-# WASSCE = West African Senior School Certificate (after SHS, 12 yrs).
-# NVTI = National Vocational Training Institute (Proficiency I/II / Cert II).
+- self_employment
+- micro_enterprise
+- informal_employment
+- training_pathway
 credential_taxonomy:
-  - id: none
-    label: No formal credential
-  - id: primary
-    label: Primary education
-  - id: jhs_bece
-    label: Junior High (BECE)
-  - id: shs_wassce
-    label: Senior High (WASSCE)
-  - id: nvti_vocational
-    label: NVTI vocational certificate
-  - id: tertiary
-    label: Tertiary degree
-
+- id: none
+  label: No formal credential
+- id: primary
+  label: Primary school (BECE not completed)
+- id: jhs
+  label: Junior High School / BECE
+- id: shs
+  label: Senior High School / WASSCE
+- id: vocational
+  label: Technical / vocational certificate (e.g. NVTI)
+- id: tertiary
+  label: Tertiary diploma or degree
 currency:
   code: GHS
-  symbol: "₵"
-  # Bank of Ghana indicative mid-rate. The Cedi has depreciated steadily 2022–2026;
-  # 0.075 is a conservative 2026 midpoint. Source: https://www.bog.gov.gh/economic-data/exchange-rate/
-  usd_rate: 0.075
-
+  symbol: ₵
+  usd_rate: 0.07407407407407407
 opportunities_path: backend/data/opportunities_ghana.json
-
-# Capital ceiling above which an opportunity is flagged unrealistic for the persona.
-# ~GH₵5,000 (~USD 375) covers a phone-repair starter kit + 1 month peri-urban shop rent.
-# Above this typically requires microfinance/SME loan, which we score as out-of-reach
-# for an unbanked youth without collateral. Source: MASLOC (Microfinance and Small
-# Loans Centre Ghana) typical first-loan band for self-employment startups.
-affordable_capital_local: 5000.0
+affordable_capital_local: 3000.0

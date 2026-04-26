@@ -1,0 +1,103 @@
+# UNMAPPED country configuration — Ghana (urban informal economy)
+# This file fully parametrizes the system for a Sub-Saharan African urban context.
+# To add a new country: copy this file, change the values, point opportunities_path.
+
+country:
+  code: GHA
+  name: Ghana
+  display_name: Ghana (urban informal economy, Greater Accra focus)
+  region: Sub-Saharan Africa
+  income_classification: lower_middle_income   # World Bank 2024
+
+# Languages the system should expect in user input + UI language
+languages:
+  expected_input: [en, tw, ga, ew, fr]   # English, Twi, Ga, Ewe, French
+  ui_language: en
+  fallback_language: en
+
+# Where labor-market signals come from
+data_sources:
+  wages:
+    primary: ILOSTAT
+    series: EAR_4MTH_SEX_OCU_NB_A   # mean monthly earnings by occupation
+    year: 2023
+    url: https://ilostat.ilo.org/data/
+  employment:
+    primary: ILOSTAT
+    series: EMP_TEMP_SEX_AGE_ECO_NB_A
+    year: 2023
+  sector_growth:
+    primary: World Bank WDI
+    series: NV_IND_TOTL_KD_ZG
+    year: 2023
+  automation_baseline:
+    primary: Frey & Osborne 2017
+    note: US-derived; LMIC calibration applied below
+  digital_access:
+    primary: ITU Digital Development
+    indicator: mobile_broadband_subscriptions_per_100
+    value: 73.4
+    year: 2023
+
+# How we recalibrate US-derived automation risk for this country
+automation_calibration:
+  factor: 0.85
+  rationale: |
+    Frey-Osborne probabilities reflect US capital intensity and broadband saturation.
+    Ghana's informal-sector dominance, lower capital availability, and uneven
+    broadband access (73 mobile-broadband subs per 100 people, 2023) reduce near-term
+    automation feasibility for routine occupations by ~15% relative to the US baseline.
+    Calibration is multiplicative on parent_fo_probability before task adjustment.
+  effective_horizon_years: 15
+
+# Which kinds of opportunities are realistic / surfaced in this market
+opportunity_types:
+  - self_employment
+  - micro_enterprise
+  - informal_employment
+  - apprenticeship
+  - training_pathway
+  - gig_employment
+
+# What credentials map to in this country's education system
+credential_taxonomy:
+  - id: none
+    label: No formal credential
+    isced_level: 0
+  - id: primary
+    label: Primary school (BECE not completed)
+    isced_level: 1
+  - id: jhs
+    label: Junior High School / BECE
+    isced_level: 2
+  - id: shs
+    label: Senior High School / WASSCE
+    isced_level: 3
+  - id: vocational
+    label: Technical / vocational certificate (e.g. NVTI)
+    isced_level: 3
+  - id: tertiary
+    label: Tertiary diploma or degree
+    isced_level: 6
+
+# Currency and capital affordability
+currency:
+  code: GHS
+  symbol: "₵"
+  usd_rate: 13.5         # 1 USD ≈ 13.5 GHS (2026 q1)
+
+affordable_capital_local: 3000   # ~$220 USD, achievable via susu / family / microfinance
+# Used by feasibility filter: opportunities requiring more capital than this
+# without a credit pathway are flagged as unrealistic.
+
+# Pointer to seed opportunities for this country
+opportunities_path: data/opportunities_ghana.json
+
+# Free-text framing for the demo header / share copy
+narrative:
+  short: "Designed for youth in Greater Accra and similar urban informal contexts."
+  long: |
+    Ghana's labor market features extensive informal self-employment, growing mobile
+    money infrastructure, and rapid smartphone adoption. The system surfaces opportunities
+    accessible without formal credentials and weighted toward the trade, repair, and
+    digital service sectors that have absorbed most youth labor over the past decade.
