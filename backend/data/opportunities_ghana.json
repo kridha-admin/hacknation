@@ -1,0 +1,259 @@
+[
+  {
+    "id": "gha_001",
+    "country": "ghana",
+    "title": "Phone repair shop owner",
+    "description": "Run an informal phone repair stall: screen replacements, board-level fault diagnosis, software flashing, accessory resale, and walk-in customer service.",
+    "sector": "Other services (incl. personal services, repair)",
+    "isco_group": "7421",
+    "required_esco_skills": [
+      "esco:repair-mobile-devices",
+      "esco:diagnose-electronic-faults",
+      "esco:solder-electronics",
+      "esco:provide-customer-service",
+      "esco:manage-small-business-finances"
+    ],
+    "wage_floor_local": 1500.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 2.5,
+    "employment_type": "self_employment",
+    "capital_required_local": 3000.0,
+    "credential_required": null,
+    "source_note": "GLSS7 informal-services owner-operator monthly net (inflation-adjusted to 2024); ILOSTAT GHA repair sector annual employment growth 2022→2023."
+  },
+  {
+    "id": "gha_002",
+    "country": "ghana",
+    "title": "Mobile money (MoMo) agent",
+    "description": "Cash-in / cash-out agent for MTN MoMo, AirtelTigo Money or Telecel Cash. Manage float, KYC customer ID checks, daily reconciliation, branding kiosk.",
+    "sector": "Financial and insurance activities",
+    "isco_group": "5230",
+    "required_esco_skills": [
+      "esco:operate-mobile-money-platform",
+      "esco:handle-cash",
+      "esco:verify-customer-identity",
+      "esco:reconcile-daily-takings",
+      "esco:provide-customer-service"
+    ],
+    "wage_floor_local": 1200.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 2.8,
+    "employment_type": "micro_enterprise",
+    "capital_required_local": 2000.0,
+    "credential_required": "jhs_bece",
+    "source_note": "GSMA State of the Industry Mobile Money 2024 — SSA agent commissions median; Bank of Ghana MoMo transaction value growth 2023."
+  },
+  {
+    "id": "gha_003",
+    "country": "ghana",
+    "title": "Bolt / Glovo motorcycle courier",
+    "description": "Okada-based food and parcel delivery via Bolt Food, Glovo, or Jumia. Manage fuel and maintenance, navigate Accra traffic, handle COD payments.",
+    "sector": "Transportation and storage",
+    "isco_group": "9621",
+    "required_esco_skills": [
+      "esco:ride-motorcycle-safely",
+      "esco:navigate-using-mobile-maps",
+      "esco:handle-cash",
+      "esco:provide-customer-service"
+    ],
+    "wage_floor_local": 2000.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 3.0,
+    "employment_type": "gig",
+    "capital_required_local": 8000.0,
+    "credential_required": "jhs_bece",
+    "source_note": "Bolt Ghana driver earnings press disclosures 2023; IFC 'Digital Platforms in Sub-Saharan Africa' 2022 — gross monthly courier earnings before vehicle costs."
+  },
+  {
+    "id": "gha_004",
+    "country": "ghana",
+    "title": "WhatsApp tailor — bespoke ankara/kente",
+    "description": "Bespoke garment tailoring (ankara, kente, school uniforms) sold via WhatsApp Status and Instagram catalog; mobile-money payment, motorbike delivery.",
+    "sector": "Manufacturing",
+    "isco_group": "7531",
+    "required_esco_skills": [
+      "esco:tailor-garments",
+      "esco:operate-sewing-machine",
+      "esco:take-body-measurements",
+      "esco:market-products-on-social-media",
+      "esco:handle-customer-orders"
+    ],
+    "wage_floor_local": 1000.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 1.4,
+    "employment_type": "self_employment",
+    "capital_required_local": 1500.0,
+    "credential_required": null,
+    "source_note": "GLSS7 garment trades informal earnings; GSS Labour Force Report 2022 Table 4.7."
+  },
+  {
+    "id": "gha_005",
+    "country": "ghana",
+    "title": "Peri-urban farm hand (vegetables / poultry)",
+    "description": "Day-labour or seasonal worker on peri-urban Accra vegetable plots and small poultry farms — irrigation, harvest, feed handling, market loading.",
+    "sector": "Agriculture, forestry and fishing",
+    "isco_group": "9211",
+    "required_esco_skills": [
+      "esco:harvest-crops",
+      "esco:operate-irrigation-equipment",
+      "esco:handle-livestock-feed",
+      "esco:perform-physical-labour"
+    ],
+    "wage_floor_local": 600.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": -1.2,
+    "employment_type": "informal_employment",
+    "capital_required_local": 0.0,
+    "credential_required": null,
+    "source_note": "Ghana national daily minimum wage GH₵18.15 (Tripartite Committee Feb 2024) × 24 working days/month + small premium for skilled tasks."
+  },
+  {
+    "id": "gha_006",
+    "country": "ghana",
+    "title": "Digital sales assistant for small shops",
+    "description": "Run inventory and online catalog (Instagram, WhatsApp Business, Jiji) for neighbourhood retail shops — photograph stock, post listings, take orders.",
+    "sector": "Wholesale and retail trade; repair of motor vehicles",
+    "isco_group": "5223",
+    "required_esco_skills": [
+      "esco:use-spreadsheet-software",
+      "esco:photograph-products",
+      "esco:manage-online-product-listings",
+      "esco:operate-mobile-money-platform",
+      "esco:provide-customer-service"
+    ],
+    "wage_floor_local": 1100.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 3.8,
+    "employment_type": "informal_employment",
+    "capital_required_local": 200.0,
+    "credential_required": "jhs_bece",
+    "source_note": "Jobberman Ghana 'Entry-level Wage Report' 2023 — informal retail support roles."
+  },
+  {
+    "id": "gha_007",
+    "country": "ghana",
+    "title": "Roadside electronics technician",
+    "description": "Repair TVs, radios, solar inverters, fans, and small home appliances at a roadside workshop. Stock common spares, source replacements from Tip-Toe.",
+    "sector": "Other services (incl. personal services, repair)",
+    "isco_group": "7421",
+    "required_esco_skills": [
+      "esco:repair-electronic-equipment",
+      "esco:diagnose-electronic-faults",
+      "esco:solder-electronics",
+      "esco:read-circuit-diagrams",
+      "esco:provide-customer-service"
+    ],
+    "wage_floor_local": 1200.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 2.5,
+    "employment_type": "self_employment",
+    "capital_required_local": 2500.0,
+    "credential_required": null,
+    "source_note": "GLSS7 informal repair sector earnings (2018) × CPI inflation factor to 2024."
+  },
+  {
+    "id": "gha_008",
+    "country": "ghana",
+    "title": "Salon apprentice — braiding and barbering",
+    "description": "Apprenticeship in a neighbourhood salon: braiding, barbering, basic facial treatments. Apprentice wage; transition to chair-rental within 12–18 months.",
+    "sector": "Other services (incl. personal services, repair)",
+    "isco_group": "5142",
+    "required_esco_skills": [
+      "esco:cut-and-style-hair",
+      "esco:braid-hair",
+      "esco:provide-customer-service",
+      "esco:maintain-salon-hygiene"
+    ],
+    "wage_floor_local": 400.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 2.5,
+    "employment_type": "informal_employment",
+    "capital_required_local": 0.0,
+    "credential_required": null,
+    "source_note": "GSS Labour Force Report 2022 informal services apprentice band; ILOSTAT GHA personal-services 2023 employment growth."
+  },
+  {
+    "id": "gha_009",
+    "country": "ghana",
+    "title": "Trotro mate → driver pathway",
+    "description": "Start as a trotro mate (fare collection, route calling, passenger boarding) with a path to commercial-vehicle licence and driver position within 2 years.",
+    "sector": "Transportation and storage",
+    "isco_group": "8331",
+    "required_esco_skills": [
+      "esco:handle-cash",
+      "esco:provide-passenger-information",
+      "esco:operate-public-vehicle",
+      "esco:navigate-urban-routes"
+    ],
+    "wage_floor_local": 800.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 3.0,
+    "employment_type": "informal_employment",
+    "capital_required_local": 0.0,
+    "credential_required": null,
+    "source_note": "Ghana Private Road Transport Union (GPRTU) reported mate earnings 2023; ILOSTAT GHA transport sector employment 2022→2023."
+  },
+  {
+    "id": "gha_010",
+    "country": "ghana",
+    "title": "Petty trader — corner provisions shop",
+    "description": "Operate a small provisions / table-top shop: sachet water, airtime, snacks, household basics. Daily restock from Makola/Madina, mobile-money receipts.",
+    "sector": "Wholesale and retail trade; repair of motor vehicles",
+    "isco_group": "5221",
+    "required_esco_skills": [
+      "esco:manage-small-business-finances",
+      "esco:handle-cash",
+      "esco:manage-stock-inventory",
+      "esco:operate-mobile-money-platform"
+    ],
+    "wage_floor_local": 900.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 3.8,
+    "employment_type": "self_employment",
+    "capital_required_local": 2000.0,
+    "credential_required": null,
+    "source_note": "GLSS7 retail trade informal earnings; GSS Integrated Business Establishment Survey 2018 (micro-retail revenue band)."
+  },
+  {
+    "id": "gha_011",
+    "country": "ghana",
+    "title": "Mason / construction site helper",
+    "description": "Apprentice mason role: block-laying, mortar mixing, scaffolding setup under a foreman. Move to certified mason within ~3 years.",
+    "sector": "Construction",
+    "isco_group": "7112",
+    "required_esco_skills": [
+      "esco:lay-bricks-and-blocks",
+      "esco:mix-mortar",
+      "esco:read-construction-plans",
+      "esco:perform-physical-labour"
+    ],
+    "wage_floor_local": 700.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 2.1,
+    "employment_type": "informal_employment",
+    "capital_required_local": 150.0,
+    "credential_required": null,
+    "source_note": "GSS Labour Force Report 2022 construction apprentice tier; ILOSTAT GHA construction sector employment 2022→2023 (~+5%)."
+  },
+  {
+    "id": "gha_012",
+    "country": "ghana",
+    "title": "Solar PV installer assistant",
+    "description": "Off-grid rooftop solar installation assistant — site survey, panel mounting, wiring, basic inverter setup. NVTI Renewable Energy track is a direct match.",
+    "sector": "Construction",
+    "isco_group": "7411",
+    "required_esco_skills": [
+      "esco:install-solar-photovoltaic-systems",
+      "esco:wire-electrical-circuits",
+      "esco:read-circuit-diagrams",
+      "esco:work-safely-at-height"
+    ],
+    "wage_floor_local": 1400.0,
+    "wage_currency": "GHS",
+    "sector_growth_yoy_pct": 2.1,
+    "employment_type": "informal_employment",
+    "capital_required_local": 500.0,
+    "credential_required": "nvti_vocational",
+    "source_note": "Energy Commission of Ghana 'Strategic National Energy Plan' update 2023 — off-grid installer wage band; NVTI graduate placement survey 2022."
+  }
+]

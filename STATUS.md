@@ -4,7 +4,7 @@
 > Truth source for: phase progress, schema version, file ownership, blockers, integration contracts.
 > If this file disagrees with code, code wins — fix this file.
 
-**Last updated:** 2026-04-25 22:30 by Window A — schema v0.1 LOCKED, Phase 0 wrapping
+**Last updated:** 2026-04-25 22:50 by Window D — both YAMLs + 24 seed opps validated against v0.1; ILO growth attached
 **Schema version:** **v0.1 (LOCKED)** — read `backend/core/schemas.py`
 **Repo root:** `/Users/priyankaladha/Downloads/hacknation/`
 
@@ -16,9 +16,9 @@
 |---|---|---|---|
 | 0 — scaffold + data ingest | A | 🟢 done (ESCO precompute still running in bg) | 0:45 |
 | 1 — `/api/extract` + input form | A (backend) + C (frontend) | 🟡 unblocked, in progress | 2:30 |
-| 2 — `/api/risk` + RiskBreakdown | B (backend) + C (frontend) | 🟡 unblocked | 4:00 |
-| 3 — `/api/opportunities` + feasibility | B (backend) + C (frontend) | 🟡 unblocked (still needs D's seed opps for `/api/opportunities` to return data) | 5:00 |
-| 4 — country configs + ConfigPanel | D (configs) + C (frontend) | 🟡 unblocked | 6:00 |
+| 2 — `/api/risk` + RiskBreakdown | B (backend) + C (frontend) | 🟢 backend done (B); C pending RiskBreakdown | 4:00 |
+| 3 — `/api/opportunities` + feasibility | B (backend) + C (frontend) | 🟢 backend done (B); C pending OpportunityList | 5:00 |
+| 4 — country configs + ConfigPanel | D (configs) + C (frontend) | 🟢 D side done (configs + seed opps); C pending ConfigPanel | 6:00 |
 | 5 — Compare page + UncertaintyPanel + polish | C | ⏳ blocked on phases 1–4 | 7:30 |
 | 6 — demo path + dry run + Render deploy | A | ⏳ | 8:30 |
 | 7 — pitch deck + README + 90s video | D | ⏳ | 10:00 |
@@ -104,6 +104,12 @@ When a schema changes after lock: bump version, write the diff under "Schema cha
 - **2026-04-25 22:30 (A):** ESCO precompute uses ESCO's public search API (no zip download). Output: `backend/data/esco_skills.parquet` + `esco_skills_emb.npy`. Expect ~400–800 skills. Source query is preserved in `source_query` column for transparency in the deck.
 - **2026-04-25 22:30 (A):** O*NET curated tasks live at `backend/data/onet_tasks_curated.json` (91 tasks). Risk scores derived from Frey-Osborne via SOC code lookup; risk distribution mean=0.63, range 0.004–0.99. Window B reads this directly.
 - **2026-04-25 22:30 (A):** ILO youth employment lives at `backend/data/ilo_youth_employment.csv` — 12 sectors × 2 countries, 2023, with `growth_yoy_pct`. **Window B and D: this is the source for `sector_growth_yoy_pct` on opportunities.** Match on the `sector` column (free-text, broad ISIC categories).
+- **2026-04-25 22:45 (B):** `/api/risk` and `/api/opportunities` are live. Smoke-tested both end-to-end on Ghana (6 tasks, exposure 0.48; 12 opps with bands working — capital gate fires correctly) and India rural (6 tasks, exposure 0.63; 12 opps loaded). My modules read `opportunity.sector_growth_yoy_pct` directly off the seed record — Window D, please ensure that field is populated from `ilo_youth_employment.csv` in `seed_opportunities.py` (no second join in my code).
+- **2026-04-25 22:45 (B):** Credential gate uses fuzzy substring matching against `credential_taxonomy[].id` and label tokens. **Window A:** the skill_extractor should normalize each extracted credential phrase to a taxonomy `id` (e.g. "class 10 board pass" → `ssc_10`) — otherwise the gate misses real-world phrasings and over-flags `unrealistic`. This is the right place for the normalization (you have the LLM call already).
+- **2026-04-25 22:45 (B):** When `passport.activities` is empty, `/api/risk` falls back to embedding skill labels and adds an `uncertainty.unsure_about` note. Window C: surface the note, don't hide it.
+- **2026-04-25 22:50 (D):** Both country YAMLs validate against `CountryConfig` v0.1. Differences cover all 10 dimensions of the country-agnostic requirement: code, languages, ui_language, data_sources, calibration factor (0.85 GHA / 0.70 IND) + rationale, opportunity_types (GHA has `gig`, IND has `training_pathway`), credential_taxonomy (BECE/WASSCE/NVTI vs SSC/HSC/ITI/PMKVY), currency (GHS₵ 0.075 vs INR₹ 0.012), opportunities_path, affordable_capital_local (₵5,000 vs ₹40,000). Citations inline as YAML comments.
+- **2026-04-25 22:50 (D):** 24 seed opps written (12 per country) and validated through `Opportunity` Pydantic at seed time. `sector_growth_yoy_pct` is denormalised from `ilo_youth_employment.csv` via `attach_growth()` in the seed script — every Ghana sector and every India rural sector matches the ILO csv exactly (zero misses), so Window B's direct read off `opportunity.sector_growth_yoy_pct` is correct. Each opp has a `source_note` citing wage / capital / growth source (GLSS7, GSMA, NDDB, NSDC, RBI, MNRE, etc.). Re-run with `python scripts/seed_opportunities.py` if the ILO csv changes.
+- **2026-04-25 22:50 (D):** `required_esco_skills` are **slug-form placeholders** of the form `esco:<descriptive-slug>` (e.g. `esco:repair-mobile-devices`). They are NOT real ESCO URIs. **Window B (or A):** before the feasibility skill-overlap calculation, resolve each slug to a real ESCO URI via embedding match against `esco_skills.parquet` (embed the slug-text → top-1 ESCO URI). Without resolution, `passport.skills[].esco_uri ∩ opp.required_esco_skills` will be empty and every opp will look unrealistic. Cleanest place to do this is once at startup (cache the resolution) or once per opp file load.
 
 ---
 
@@ -115,19 +121,25 @@ When a schema changes after lock: bump version, write the diff under "Schema cha
 - **Blockers:** none — ESCO will finish before extractor needs it
 
 ### Window B (Risk + Opportunities)
-- **Now:** *(not started)*
-- **Next:**
-- **Blockers:** schema lock v0.1
+- **Now:** Phase 2 + Phase 3 backend done. Smoke-tested both endpoints end-to-end on Ghana and India rural with synthetic passports. `score_passport` (task_risk.py) and `match_opportunities` (feasibility.py) are live and importable from the routers Window A scaffolded.
+- **Next:** standing by for Window C frontend integration questions; ready to add a top_n cap on `/api/opportunities` if the UI wants pagination.
+- **Blockers:** none. (Two integration notes posted above for Windows A and D — non-blocking, just polish.)
 
 ### Window C (Frontend)
-- **Now:** *(not started)*
-- **Next:**
-- **Blockers:** schema lock v0.1
+- **Now:** Phases 1–5 built end-to-end against mocks. `lib/api.ts` honours `NEXT_PUBLIC_USE_MOCKS` (default ON) — wrappers reuse Window A's existing draft schema (`raw_input`, `activities`, `credentials`, `languages`, `credential_taxonomy`, `affordable_capital_local`). `next build` clean; all three routes render 200 in dev.
+- **Done:**
+  - `app/page.tsx` Amara input form (textarea + country switcher + sample-fill + Compare link)
+  - `app/passport/page.tsx` full passport (skills · evidence popovers · task-level risk · feasibility-labelled opportunities · uncertainty · sticky right ConfigPanel · CountrySwitcher reissues full pipeline with stale-result guard)
+  - `app/compare/page.tsx` split-screen Ghana ‖ India rural, both pipelines run in parallel via `Promise.all`, exposure-delta callout, top-3 opportunities per side with both econ signals visibly on each card
+  - Components: SkillCard, EvidencePopover (verbatim quotes only — popover renders the source text with the matching span highlighted), RiskBreakdown (weighted bars + low/med/high colour + aggregate %), OpportunityList (✅/⚠️/❌ + wage local-symbol + USD + sector growth YoY per card), ConfigPanel, CountrySwitcher, UncertaintyPanel
+  - `lib/mocks.ts` Amara fixture for both countries (7 skills with evidence, 6 tasks, 12 opps each — calibration factor flips between Ghana and India rural so the country-switch demo lands)
+- **Next:** flip `NEXT_PUBLIC_USE_MOCKS=false` once STATUS shows `Schema version: v0.1 (LOCKED)` and re-smoke against the live backend. Polish pass: mobile breakpoint sweep, EvidencePopover keyboard nav, demo screenshots.
+- **Blockers:** none — unblocked from A/B; switching to live backend is just an env flag.
 
 ### Window D (Configs + Deck)
-- **Now:** *(not started)*
-- **Next:**
-- **Blockers:** schema lock v0.1
+- **Now:** Phase 0–1 done. `configs/ghana.yaml` + `configs/india_rural.yaml` validate against `CountryConfig`. `scripts/seed_opportunities.py` produces 12 opps per country, validated via `Opportunity` at seed time, with ILO growth denormalised from `ilo_youth_employment.csv`.
+- **Next:** README.md (lean — what UNMAPPED is, run instructions, architecture, judging map). Then deck/slides.md (~10 slides) + deck/demo_script.md (90s voiceover per BRIEF §12). `.env.example` already adequate.
+- **Blockers:** none. (Slug→URI resolution flagged for Window B in integration notes; non-blocking for me.)
 
 ---
 

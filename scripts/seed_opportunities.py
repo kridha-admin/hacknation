@@ -7,6 +7,10 @@ Writes:
 Each entry validates against `backend.core.schemas.Opportunity` (v0.1). Wage floors,
 sector growth, and capital figures trace to public sources cited inline as `source_note`.
 
+`sector` strings are aligned to the ISIC categories used in `ilo_youth_employment.csv`,
+so Window B's risk/feasibility module can look up `sector_growth_yoy_pct` via exact match.
+Each opp's `sector_growth_yoy_pct` is denormalised from that csv at seed time.
+
 `required_esco_skills` are slug-form placeholders (`esco:<slug>`). Window A/B resolve
 these to real ESCO URIs via embedding similarity against `backend/data/esco_skills.parquet`
 during precompute or at request time. See STATUS.md "Integration notes".
@@ -17,6 +21,7 @@ Run from repo root:
 
 from __future__ import annotations
 
+import csv
 import json
 import logging
 from pathlib import Path
@@ -28,6 +33,39 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = REPO_ROOT / "backend" / "data"
+ILO_CSV = DATA_DIR / "ilo_youth_employment.csv"
+
+
+def load_ilo_growth() -> dict[tuple[str, str], float]:
+    """Return {(country, sector): growth_yoy_pct} from the canonical ILO csv."""
+    if not ILO_CSV.exists():
+        log.warning("ILO csv missing at %s — sector growth will be None on every opp", ILO_CSV)
+        return {}
+    out: dict[tuple[str, str], float] = {}
+    with ILO_CSV.open() as f:
+        for row in csv.DictReader(f):
+            out[(row["country"], row["sector"])] = float(row["growth_yoy_pct"])
+    return out
+
+
+def attach_growth(opps: list[dict], ilo: dict[tuple[str, str], float]) -> list[dict]:
+    """Overwrite `sector_growth_yoy_pct` with the ILO value when the sector matches.
+
+    On miss, the literal value already on the dict is preserved (with a warning),
+    so the JSON stays usable even if the ILO csv is unavailable.
+    """
+    for o in opps:
+        key = (o["country"], o["sector"])
+        if key in ilo:
+            o["sector_growth_yoy_pct"] = ilo[key]
+        else:
+            log.warning(
+                "no ILO match for sector %r in %s — keeping literal %r",
+                o["sector"],
+                o["country"],
+                o.get("sector_growth_yoy_pct"),
+            )
+    return opps
 
 
 # ---------- Ghana — urban informal economy (Greater Accra) ----------
@@ -48,7 +86,7 @@ GHANA_OPPS: list[dict] = [
             "Run an informal phone repair stall: screen replacements, board-level fault "
             "diagnosis, software flashing, accessory resale, and walk-in customer service."
         ),
-        "sector": "Repair of computers and personal goods",
+        "sector": "Other services (incl. personal services, repair)",
         "isco_group": "7421",
         "required_esco_skills": [
             "esco:repair-mobile-devices",
@@ -76,7 +114,7 @@ GHANA_OPPS: list[dict] = [
             "Cash-in / cash-out agent for MTN MoMo, AirtelTigo Money or Telecel Cash. "
             "Manage float, KYC customer ID checks, daily reconciliation, branding kiosk."
         ),
-        "sector": "Mobile financial services",
+        "sector": "Financial and insurance activities",
         "isco_group": "5230",
         "required_esco_skills": [
             "esco:operate-mobile-money-platform",
@@ -104,7 +142,7 @@ GHANA_OPPS: list[dict] = [
             "Okada-based food and parcel delivery via Bolt Food, Glovo, or Jumia. Manage "
             "fuel and maintenance, navigate Accra traffic, handle COD payments."
         ),
-        "sector": "Last-mile gig delivery",
+        "sector": "Transportation and storage",
         "isco_group": "9621",
         "required_esco_skills": [
             "esco:ride-motorcycle-safely",
@@ -131,7 +169,7 @@ GHANA_OPPS: list[dict] = [
             "Bespoke garment tailoring (ankara, kente, school uniforms) sold via WhatsApp "
             "Status and Instagram catalog; mobile-money payment, motorbike delivery."
         ),
-        "sector": "Garment and textiles",
+        "sector": "Manufacturing",
         "isco_group": "7531",
         "required_esco_skills": [
             "esco:tailor-garments",
@@ -158,7 +196,7 @@ GHANA_OPPS: list[dict] = [
             "Day-labour or seasonal worker on peri-urban Accra vegetable plots and "
             "small poultry farms — irrigation, harvest, feed handling, market loading."
         ),
-        "sector": "Agriculture (peri-urban)",
+        "sector": "Agriculture, forestry and fishing",
         "isco_group": "9211",
         "required_esco_skills": [
             "esco:harvest-crops",
@@ -185,7 +223,7 @@ GHANA_OPPS: list[dict] = [
             "Run inventory and online catalog (Instagram, WhatsApp Business, Jiji) for "
             "neighbourhood retail shops — photograph stock, post listings, take orders."
         ),
-        "sector": "Retail digital services",
+        "sector": "Wholesale and retail trade; repair of motor vehicles",
         "isco_group": "5223",
         "required_esco_skills": [
             "esco:use-spreadsheet-software",
@@ -212,7 +250,7 @@ GHANA_OPPS: list[dict] = [
             "Repair TVs, radios, solar inverters, fans, and small home appliances at a "
             "roadside workshop. Stock common spares, source replacements from Tip-Toe."
         ),
-        "sector": "Repair of consumer electronics",
+        "sector": "Other services (incl. personal services, repair)",
         "isco_group": "7421",
         "required_esco_skills": [
             "esco:repair-electronic-equipment",
@@ -239,7 +277,7 @@ GHANA_OPPS: list[dict] = [
             "Apprenticeship in a neighbourhood salon: braiding, barbering, basic facial "
             "treatments. Apprentice wage; transition to chair-rental within 12–18 months."
         ),
-        "sector": "Personal services",
+        "sector": "Other services (incl. personal services, repair)",
         "isco_group": "5142",
         "required_esco_skills": [
             "esco:cut-and-style-hair",
@@ -266,7 +304,7 @@ GHANA_OPPS: list[dict] = [
             "Start as a trotro mate (fare collection, route calling, passenger boarding) "
             "with a path to commercial-vehicle licence and driver position within 2 years."
         ),
-        "sector": "Urban transport",
+        "sector": "Transportation and storage",
         "isco_group": "8331",
         "required_esco_skills": [
             "esco:handle-cash",
@@ -293,7 +331,7 @@ GHANA_OPPS: list[dict] = [
             "Operate a small provisions / table-top shop: sachet water, airtime, snacks, "
             "household basics. Daily restock from Makola/Madina, mobile-money receipts."
         ),
-        "sector": "Retail trade (informal)",
+        "sector": "Wholesale and retail trade; repair of motor vehicles",
         "isco_group": "5221",
         "required_esco_skills": [
             "esco:manage-small-business-finances",
@@ -347,7 +385,7 @@ GHANA_OPPS: list[dict] = [
             "Off-grid rooftop solar installation assistant — site survey, panel mounting, "
             "wiring, basic inverter setup. NVTI Renewable Energy track is a direct match."
         ),
-        "sector": "Renewable energy services",
+        "sector": "Construction",
         "isco_group": "7411",
         "required_esco_skills": [
             "esco:install-solar-photovoltaic-systems",
@@ -386,7 +424,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Licensed retail kiosk for seed, fertilizer, and pesticide — under a district "
             "dealer. Crop advisory to walk-in farmers; bulk season order management."
         ),
-        "sector": "Agri-input retail",
+        "sector": "Wholesale and retail trade; repair of motor vehicles",
         "isco_group": "5221",
         "required_esco_skills": [
             "esco:advise-on-crop-inputs",
@@ -414,7 +452,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Operate a milk-collection point for a cooperative (Sudha / Amul / Mother Dairy): "
             "fat-testing, daily logbook, payment disbursal, transport coordination."
         ),
-        "sector": "Dairy and livestock",
+        "sector": "Agriculture, forestry and fishing",
         "isco_group": "6121",
         "required_esco_skills": [
             "esco:test-milk-fat-content",
@@ -442,7 +480,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Social-commerce reseller: build a WhatsApp catalog, share product links, "
             "earn margin on each order, manage COD returns."
         ),
-        "sector": "Social commerce",
+        "sector": "Wholesale and retail trade; repair of motor vehicles",
         "isco_group": "5230",
         "required_esco_skills": [
             "esco:market-products-on-social-media",
@@ -470,7 +508,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Member of a Self-Help-Group tailoring unit producing school uniforms, festival "
             "garments, and bulk RMG orders for local government and small brands."
         ),
-        "sector": "Garment and textiles",
+        "sector": "Manufacturing",
         "isco_group": "7531",
         "required_esco_skills": [
             "esco:tailor-garments",
@@ -498,7 +536,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Install and maintain drip / sprinkler systems on small farms under PMKSY. "
             "Site survey, pipe laying, emitter calibration, leak repair, farmer training."
         ),
-        "sector": "Water and irrigation services",
+        "sector": "Construction",
         "isco_group": "7126",
         "required_esco_skills": [
             "esco:install-drip-irrigation",
@@ -526,7 +564,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Aadhaar-enabled cash-in / cash-out and account-opening agent under a public "
             "or private bank's BC programme — micro-banking presence in unbanked villages."
         ),
-        "sector": "Banking and financial services",
+        "sector": "Financial and insurance activities",
         "isco_group": "4211",
         "required_esco_skills": [
             "esco:operate-aadhaar-enabled-payment-system",
@@ -554,7 +592,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Operate small tractor, rotavator, or thresher under a Custom Hiring Centre "
             "scheme — rent equipment to smallholders by hour or acre."
         ),
-        "sector": "Farm mechanisation services",
+        "sector": "Agriculture, forestry and fishing",
         "isco_group": "8341",
         "required_esco_skills": [
             "esco:operate-tractor",
@@ -582,7 +620,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "KVK-supported backyard poultry (Vanaraja / Kadaknath) or oyster mushroom unit. "
             "Feed management, disease control, weekly market sale."
         ),
-        "sector": "Animal husbandry / horticulture",
+        "sector": "Agriculture, forestry and fishing",
         "isco_group": "6122",
         "required_esco_skills": [
             "esco:rear-poultry",
@@ -610,7 +648,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Install and service solar irrigation pumps under PM-KUSUM Component B/C. "
             "Site survey, panel mounting, pump alignment, farmer handover and warranty."
         ),
-        "sector": "Renewable energy services",
+        "sector": "Construction",
         "isco_group": "7412",
         "required_esco_skills": [
             "esco:install-solar-photovoltaic-systems",
@@ -638,7 +676,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Local taxi / shared transport on fixed routes — block / district headquarters "
             "to surrounding villages. Fuel + maintenance from gross fares."
         ),
-        "sector": "Rural transport",
+        "sector": "Transportation and storage",
         "isco_group": "8322",
         "required_esco_skills": [
             "esco:drive-three-wheeled-vehicle",
@@ -666,7 +704,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Frontline community health worker (ASHA) under NHM, or Anganwadi worker under "
             "ICDS — maternal/child health, immunisation outreach, nutrition counselling."
         ),
-        "sector": "Community health and nutrition",
+        "sector": "Human health and social work activities",
         "isco_group": "3253",
         "required_esco_skills": [
             "esco:provide-community-health-education",
@@ -694,7 +732,7 @@ INDIA_RURAL_OPPS: list[dict] = [
             "Short-term Skill India training cohort under PMKVY 4.0. Free training, monthly "
             "stipend during programme, placement support on completion."
         ),
-        "sector": "Skill training pathway",
+        "sector": "Education",
         "isco_group": None,
         "required_esco_skills": [
             "esco:follow-vocational-training-curriculum",
@@ -730,8 +768,16 @@ def write_json(path: Path, data: list[dict]) -> None:
 
 
 def main() -> None:
-    write_json(DATA_DIR / "opportunities_ghana.json", build_validated(GHANA_OPPS))
-    write_json(DATA_DIR / "opportunities_india_rural.json", build_validated(INDIA_RURAL_OPPS))
+    ilo = load_ilo_growth()
+    log.info("loaded %d ILO sector-growth rows", len(ilo))
+    write_json(
+        DATA_DIR / "opportunities_ghana.json",
+        build_validated(attach_growth(GHANA_OPPS, ilo)),
+    )
+    write_json(
+        DATA_DIR / "opportunities_india_rural.json",
+        build_validated(attach_growth(INDIA_RURAL_OPPS, ilo)),
+    )
 
 
 if __name__ == "__main__":
