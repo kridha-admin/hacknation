@@ -1,0 +1,25 @@
+country,sector,employment_thousands,year,growth_yoy_pct,source
+ghana,"Agriculture, forestry and fishing",720,2023,-1.2,ILOSTAT GHA country profile 2023
+ghana,Wholesale and retail trade; repair of motor vehicles,510,2023,3.8,ILOSTAT GHA country profile 2023
+ghana,Manufacturing,180,2023,1.4,ILOSTAT GHA country profile 2023
+ghana,Construction,95,2023,2.1,ILOSTAT GHA country profile 2023
+ghana,Accommodation and food service activities,140,2023,4.7,ILOSTAT GHA country profile 2023
+ghana,Transportation and storage,110,2023,3.0,ILOSTAT GHA country profile 2023
+ghana,Information and communication,35,2023,8.6,ILOSTAT GHA country profile 2023
+ghana,"Other services (incl. personal services, repair)",220,2023,2.5,ILOSTAT GHA country profile 2023
+ghana,Education,60,2023,1.9,ILOSTAT GHA country profile 2023
+ghana,Human health and social work activities,45,2023,3.2,ILOSTAT GHA country profile 2023
+ghana,Financial and insurance activities,25,2023,2.8,ILOSTAT GHA country profile 2023
+ghana,Administrative and support service activities,40,2023,3.5,ILOSTAT GHA country profile 2023
+india_rural,"Agriculture, forestry and fishing",28000,2023,-0.8,ILOSTAT IND PLFS rural 2023
+india_rural,Wholesale and retail trade; repair of motor vehicles,5200,2023,2.6,ILOSTAT IND PLFS rural 2023
+india_rural,Manufacturing,4800,2023,1.1,ILOSTAT IND PLFS rural 2023
+india_rural,Construction,6100,2023,3.3,ILOSTAT IND PLFS rural 2023
+india_rural,Accommodation and food service activities,1100,2023,3.9,ILOSTAT IND PLFS rural 2023
+india_rural,Transportation and storage,2200,2023,2.4,ILOSTAT IND PLFS rural 2023
+india_rural,Information and communication,280,2023,7.4,ILOSTAT IND PLFS rural 2023
+india_rural,"Other services (incl. personal services, repair)",1700,2023,1.7,ILOSTAT IND PLFS rural 2023
+india_rural,Education,950,2023,1.5,ILOSTAT IND PLFS rural 2023
+india_rural,Human health and social work activities,430,2023,2.6,ILOSTAT IND PLFS rural 2023
+india_rural,Financial and insurance activities,180,2023,2.0,ILOSTAT IND PLFS rural 2023
+india_rural,Administrative and support service activities,310,2023,2.9,ILOSTAT IND PLFS rural 2023

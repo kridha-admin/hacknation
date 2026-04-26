@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 250 250 249;
+  --foreground: 15 23 42;
+}
+
+html,
+body {
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+}
+
+.feasibility-feasible {
+  @apply bg-green-50 border-green-300 text-green-800;
+}
+.feasibility-stretch {
+  @apply bg-amber-50 border-amber-300 text-amber-800;
+}
+.feasibility-unrealistic {
+  @apply bg-red-50 border-red-300 text-red-800;
+}
+
+.risk-low {
+  @apply bg-green-100 text-green-800;
+}
+.risk-medium {
+  @apply bg-amber-100 text-amber-800;
+}
+.risk-high {
+  @apply bg-red-100 text-red-800;
+}

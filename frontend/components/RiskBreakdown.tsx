@@ -1,0 +1,128 @@
+"use client";
+
+import type { TaskRisk } from "@/lib/api";
+import { cn, formatPct } from "@/lib/utils";
+
+interface Props {
+  tasks: TaskRisk[];
+  /** Aggregate weighted automation exposure (post-calibration). */
+  weightedExposure: number | null;
+  /** Country calibration factor for the explanation footer. */
+  calibrationFactor?: number;
+  /** Localised label for the country (for the footnote only). */
+  countryLabel?: string;
+  className?: string;
+}
+
+const BAND_BAR: Record<TaskRisk["risk_band"], string> = {
+  low: "bg-ok",
+  medium: "bg-warn",
+  high: "bg-risk",
+};
+
+const BAND_PILL: Record<TaskRisk["risk_band"], string> = {
+  low: "risk-low",
+  medium: "risk-medium",
+  high: "risk-high",
+};
+
+const BAND_LABEL: Record<TaskRisk["risk_band"], string> = {
+  low: "low",
+  medium: "med",
+  high: "high",
+};
+
+export function RiskBreakdown({
+  tasks,
+  weightedExposure,
+  calibrationFactor,
+  countryLabel,
+  className,
+}: Props) {
+  const sorted = [...tasks].sort((a, b) => b.weight - a.weight);
+
+  return (
+    <section
+      className={cn(
+        "rounded-xl border border-slate-200 bg-white p-5 shadow-sm",
+        className
+      )}
+      aria-label="Task-level automation risk breakdown"
+    >
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h2 className="text-lg font-semibold text-ink">Automation risk</h2>
+          <p className="mt-1 text-xs text-slate-600">
+            Task-level, not whole-occupation. Each task scored against curated
+            O*NET statements with Frey-Osborne risk.
+          </p>
+        </div>
+        {weightedExposure !== null && (
+          <div className="text-right">
+            <div className="text-[11px] uppercase tracking-wide text-slate-500">
+              Weighted exposure
+            </div>
+            <div
+              className={cn(
+                "font-mono text-4xl font-semibold leading-none",
+                weightedExposure < 0.3
+                  ? "text-ok"
+                  : weightedExposure < 0.6
+                    ? "text-warn"
+                    : "text-risk"
+              )}
+            >
+              {formatPct(weightedExposure, 0)}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <ul className="mt-5 space-y-3">
+        {sorted.map((t) => (
+          <li key={t.task_id} className="text-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="text-slate-800">{t.statement}</div>
+                <div className="mt-1 flex items-center gap-2 text-[11px] text-slate-500">
+                  <span className="font-mono">{t.task_id}</span>
+                  <span>·</span>
+                  <span>weight {formatPct(t.weight, 0)}</span>
+                </div>
+              </div>
+              <span
+                className={cn(
+                  "shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold",
+                  BAND_PILL[t.risk_band]
+                )}
+              >
+                {formatPct(t.risk_score, 0)} {BAND_LABEL[t.risk_band]}
+              </span>
+            </div>
+            <div
+              className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
+              role="img"
+              aria-label={`Risk ${formatPct(t.risk_score, 0)}, weight ${formatPct(
+                t.weight,
+                0
+              )}`}
+            >
+              <div
+                className={cn("h-full rounded-full", BAND_BAR[t.risk_band])}
+                style={{ width: `${Math.round(t.risk_score * 100)}%` }}
+              />
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      {calibrationFactor !== undefined && (
+        <p className="mt-4 border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+          {countryLabel ? `${countryLabel}: ` : ""}US Frey-Osborne risks
+          discounted by calibration factor{" "}
+          <span className="font-mono">{calibrationFactor.toFixed(2)}</span>.
+        </p>
+      )}
+    </section>
+  );
+}
