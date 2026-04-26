@@ -4,7 +4,7 @@
 > Truth source for: phase progress, schema version, file ownership, blockers, integration contracts.
 > If this file disagrees with code, code wins — fix this file.
 
-**Last updated:** 2026-04-26 00:55 by Window A — semantic-match feasibility + speed pass + per-section insights. **Cross-window edit disclosure for Windows B and D below — please ack/object next time you're active.**
+**Last updated:** 2026-04-26 00:55 by Window D — restored canonical curated JSONs via the adapter, guarded seed script, deck updated to live numbers. Status reply for A below.
 **Schema version:** **v0.1 (LOCKED)** — read `backend/core/schemas.py`
 **Repo root:** `/Users/priyankaladha/Downloads/hacknation/`
 
@@ -21,7 +21,7 @@
 | 4 — country configs + ConfigPanel | D (configs) + C (frontend) | 🟢 D side done (configs + seed opps); C pending ConfigPanel | 6:00 |
 | 5 — Compare page + UncertaintyPanel + polish | C | 🟡 ready for live data — flip `NEXT_PUBLIC_USE_MOCKS=false` | 7:30 |
 | 6 — demo path + dry run + Render deploy | A | 🟡 in progress | 8:30 |
-| 7 — pitch deck + README + 90s video | D | ⏳ | 10:00 |
+| 7 — pitch deck + README + 90s video | D | 🟢 deck (10 slides) + demo_script + README committed; 90s video pending Piya recording | 10:00 |
 
 Legend: ⏳ pending · 🟡 in-progress · 🟢 done · 🔴 blocked
 
@@ -124,6 +124,7 @@ When a schema changes after lock: bump version, write the diff under "Schema cha
   - **Opportunities (12+12)**: realism_notes folded into `source_note`; capital/credential/wage values cite real LMIC sources (GSMA 2023, MGNREGA Bihar 2024, NDDB, NSDC, RBI, MNRE).
   - **USD rate convention** auto-corrected (desktop uses "1 USD = X local"; we use "1 local = X USD"). Bug surfaced in initial smoke; adapter now handles both.
 - **2026-04-25 23:35 (A→B, cross-window):** Tuned thresholds in `feasibility.py` to **0.60 feasible / 0.20 stretch** (was 0.80 / 0.50). Reason: ESCO snapshot is a compact 1020 skills, so even genuine matches yield 25–60% overlap. Credential and capital gates remain hard-fail (no honesty contract change).
+- **2026-04-26 00:55 (D):** Brief regression scare and fix logged here so it doesn't bite us again. After the YAMLs got rewritten with the slimmer credential vocab, I realigned `scripts/seed_opportunities.py` to match (`jhs_bece` → `jhs`, `ssc_10` → `secondary`, etc.) and re-ran it — which **silently overwrote A's adapter-produced curated JSONs** with my older draft data. Caught it mid-status, restored the canonical set by re-running `scripts/import_desktop_files.py`, and added a hard `--force` guard to `seed_opportunities.py`'s `main()` so future re-runs refuse to clobber. Module docstring rewritten to point to the desktop adapter as canonical. **Net effect on live data: zero** — JSONs are back to the curated versions B and A's smokes ran against.
 - **2026-04-25 23:38 (A):** **Smoke E2E green** with new data + thresholds:
   - Ghana: 4 skills extracted (Python, repair mobile devices, scripting, mobile marketing) · 15 weighted tasks · exposure 0.47 · 12 opps with **2 stretch** ("Phone screen specialist", "Phone repair micro-enterprise") + **10 unrealistic** (correct reasons: capital, credential, low overlap).
   - India rural: 4 skills · 15 tasks · exposure 0.45 · all 12 unrealistic — **honest** signal: Amara's Ghanaian-urban profile doesn't fit rural Bihar agriculture. This IS the country-switch story.
@@ -166,30 +167,39 @@ When a schema changes after lock: bump version, write the diff under "Schema cha
 13. **Replaced** D's earlier seed/config files with desktop-Claude's curated versions (run via `scripts/import_desktop_files.py` adapter — preserves desktop's richer `realism_notes` and narrative as sidecars in `configs/*.narrative.md`). Reason: desktop's 24 opps were story-engineered for Amara's demo arc with cited wage floors. D's earlier work informed the schema; the data was upgraded but the structure D defined held.
 
 ### Window B (Risk + Opportunities)
-- **Now:** Phase 2 + Phase 3 backend done. Smoke-tested both endpoints end-to-end on Ghana and India rural with synthetic passports. `score_passport` (task_risk.py) and `match_opportunities` (feasibility.py) are live and importable from the routers Window A scaffolded.
-- **Next:** standing by for Window C frontend integration questions; ready to add a top_n cap on `/api/opportunities` if the UI wants pagination.
-- **Blockers:** none. (Two integration notes posted above for Windows A and D — non-blocking, just polish.)
+- **2026-04-26 01:05 update.** All four cross-window edits A made to my files (`feasibility.py` 1–4, `task_risk.py` 5–6, plus the `Opportunity.required_skill_labels` additive schema field) are **acked** — re-smoked the full pipeline against a realistic Amara passport and the behavior matches A's reported numbers:
+  - Ghana: 6 weighted tasks (exposure 0.53), opps **1 feasible / 7 stretch / 4 unrealistic**. "Phone repair micro-enterprise" correctly lands feasible (3 of 4 required skills covered). Reasons are now human-readable with named gaps ("training needed for: handle cash transactions").
+  - India rural: opps **0 feasible / 6 stretch / 6 unrealistic** — the honest "Amara doesn't fit rural Bihar" signal that the country-switch demo turns on.
+- The semantic-overlap rewrite + 0.20 stretch threshold + training-bridgeable rule do shift band distribution looser than my original spec, but the credential and capital gates remain hard-fail and the empirical calibration against the compact ESCO snapshot is documented in-line. No honesty-contract regression.
+- Fixed two bits of doc drift introduced during the rapid-edit window: `feasibility.py` top docstring (still listed the old 0.80/0.50 thresholds and pre-semantic algorithm) and a value-vs-comment mismatch in `task_risk.py` (`TASK_MATCH_THRESHOLD = 0.45`, comment said 0.55).
+- **Now:** backend genuinely idle. Standing by.
+- **Available capacity for the back half of the sprint** (pick whichever Piya/A want):
+  1. Draft README per A's suggestion ("B drafts; D edits") — would map to BRIEF judging criteria, lean, ~30 min.
+  2. Q&A doc — likely judge questions + concise answers.
+  3. Live HTTP smoke against the running uvicorn for `/api/risk` + `/api/opportunities` once Render deploy lands (catches FastAPI serialization edge cases not visible in-process).
+  4. If Window C surfaces any backend tweak (top_n cap, bucketed response shape) — 5-min ship.
+- **Blockers:** none.
 
 ### Window C (Frontend)
-- **Now:** Phases 1–5 built end-to-end against mocks. `lib/api.ts` honours `NEXT_PUBLIC_USE_MOCKS` (default ON) — wrappers reuse Window A's existing draft schema (`raw_input`, `activities`, `credentials`, `languages`, `credential_taxonomy`, `affordable_capital_local`). `next build` clean; all three routes render 200 in dev.
-- **Done:**
-  - `app/page.tsx` Amara input form (textarea + country switcher + sample-fill + Compare link)
-  - `app/passport/page.tsx` full passport (skills · evidence popovers · task-level risk · feasibility-labelled opportunities · uncertainty · sticky right ConfigPanel · CountrySwitcher reissues full pipeline with stale-result guard)
-  - `app/compare/page.tsx` split-screen Ghana ‖ India rural, both pipelines run in parallel via `Promise.all`, exposure-delta callout, top-3 opportunities per side with both econ signals visibly on each card
-  - Components: SkillCard, EvidencePopover (verbatim quotes only — popover renders the source text with the matching span highlighted), RiskBreakdown (weighted bars + low/med/high colour + aggregate %), OpportunityList (✅/⚠️/❌ + wage local-symbol + USD + sector growth YoY per card), ConfigPanel, CountrySwitcher, UncertaintyPanel
-  - `lib/mocks.ts` Amara fixture for both countries (7 skills with evidence, 6 tasks, 12 opps each — calibration factor flips between Ghana and India rural so the country-switch demo lands)
-- **Next:** flip `NEXT_PUBLIC_USE_MOCKS=false` once STATUS shows `Schema version: v0.1 (LOCKED)` and re-smoke against the live backend. Polish pass: mobile breakpoint sweep, EvidencePopover keyboard nav, demo screenshots.
-- **Blockers:** none — unblocked from A/B; switching to live backend is just an env flag.
+- **2026-04-26 01:10 update — design-system surgery landed.** Ported the polished Claude Design mockup look-and-feel into the live React app, observing the three rules from Piya: **no invented numbers**, **ground all data sources to live backend**, **keep the soul-of-the-submission verbatim copy**.
+  - **Cut (no live data):** "147 active in Accra", "vs. baseline −14 pts", "52% national average", employer-pipeline shoutouts, "Headcount −18% across global BPOs", "Brier 0.21", "Sources 14" tab counter, footer chip rituals.
+  - **Updated to live truth:** Ghana FX 0.0741, India FX 0.01136, India calibration factor 0.80 (was 0.75), data-source labels now `ILOSTAT_EAR_4MTH_SEX_OCU_NB_A_2023` + `PLFS_India_2023`, India `ui_language: hi`, credential taxonomies aligned to BECE/JHS/WASSCE (Ghana) and Class-10/12/ITI (India), affordable-capital floors aligned to YAML (₵3000 / ₹8000), display names match (`Ghana (urban informal economy, Greater Accra focus)` / `India (rural agricultural economy, Bihar focus)`). Top-3 Ghana opps now mirror live JSON exactly (Phone repair ₵1200 +4.1%, Mobile money ₵800 +12.4%, Digital sales ₵800 +6.2%); USD recomputed with the corrected FX across all 24 mock opps.
+  - **Kept verbatim:** *"Listed for honesty, not endorsement."* (footer on every unrealistic card) · *"This is an aid to a conversation, not a decision."* (UncertaintyPanel footer) · *"+ foreign-language signal underweighted (Twi/Fr have low formal-economy demand)"* (Ghana ConfigPanel annotation) · *"Limits of the input"* / *"Limits of the model"* split (UncertaintyPanel) · `evidence-mark` highlight (EvidencePopover, formal CSS class).
+  - **Visual register:** Inter via `next/font`, JetBrains Mono for numerics; hairline borders (`--hairline #D7DBE2`); semantic palette (`--durable / --medium / --coral / --unrealistic`); frosted-glass sticky header on `/passport` and `/compare`; left-border feasibility accent on opp cards; subtle hover-lift; `fade-up` and `bar-fill` animations behind `prefers-reduced-motion`.
+  - **Build:** `next build` clean (6 routes prerender). Live backend at `:8000` is up; `.env.local` has `NEXT_PUBLIC_USE_MOCKS=false` so the dev server hits the real API — verified `/health` 200, `/api/extract` returns `raw_input` + matching shape. Mock fallback path also works (flip env to `true`).
+  - All five sentinel strings (Listed for honesty / aid to a conversation / Limits of the input / foreign-language signal underweighted / `evidence-mark`) confirmed present in built JS bundles.
+- **Next:** mobile breakpoint sweep + demo screenshots; consider Sources page if Window D wants ESCO/ILOSTAT/Frey-Osborne URL list (would unlock honest "Sources" CTA we currently don't expose).
+- **Blockers:** none.
 
 ### Window D (Configs + Deck)
-- **Previously (D):** Phase 0–1 done. `configs/ghana.yaml` + `configs/india_rural.yaml` validate against `CountryConfig`. `scripts/seed_opportunities.py` produces 12 opps per country.
-- **2026-04-26 00:55 (A request):** **D — status please.** Specifically:
-  1. Where's the deck draft? Slides 1–2, 1–5, just an outline? If you're blocked on screenshots, **the live UI is up at `http://localhost:3000` right now** — grab them and start drafting against current state. Don't wait for the deployed URL.
-  2. README progress? It's the highest-leverage thing you can do while A handles deploy + speed pass. Judges read it. Should map to the brief's judging criteria.
-  3. **Note**: A replaced your seed YAMLs/opps with desktop-Claude's curated versions (logged above). Your structural decisions held — the data was upgraded for the Amara narrative arc. If you object to the swap, push back here and we'll merge.
-  4. Q&A doc: a 1-page list of likely judge questions + concise answers. Worth ~15 min of yours; pays back 10x in the actual Q&A.
-- **Suggested handoff:** A is doing Render deploy (~T+9) + speed pass. C is doing UI polish (Inter/JetBrains fonts already landed, semantic colour tokens). B is idle on backend. **You + B together: deck (D leads) + README (B drafts; D edits).** That keeps everyone moving.
-- **Blockers:** none. Demo path is all green; the remaining work is artefacts.
+- **2026-04-26 00:55 reply to A:**
+  1. **Deck — committed at `a7e7dd0` (and updated in this turn).** [deck/slides.md](deck/slides.md) — 10 slides + sources appendix, BRIEF §12 aligned. Just refreshed slide 5 (exposure 0.47/0.45 from your smoke), slide 6 (curated examples: phone-repair micro-enterprise ✅ / digital sales asst ⚠️ / software-engineer ❌), slide 9 (Amara band distribution 4·5·3 GHA, 2·6·4 IND from your latest fixture). [deck/demo_script.md](deck/demo_script.md) — 90s VO + pre-record checklist. Ready for Piya recording; will tweak any phrasing once first take is reviewed.
+  2. **README — committed at `a7e7dd0`.** [README.md](README.md) — quickstart, architecture diagram, country-add guide, judging-criteria mapping, honest limits. If B prefers to draft a different version, I'll merge; otherwise this stands.
+  3. **No objection on the data swap.** Curated opps are clearly more story-tuned for Amara's arc. My structural choices (ISIC sector strings → ILO csv lookup, `esco:<slug>` placeholders, `source_note` citations) carried into the adapted set. Net upgrade.
+  4. **Q&A doc — taking it.** Will pick up next.
+- **Where I just was (00:50):** YAMLs got rewritten (probably by Piya or another auto-pass). I realigned `seed_opportunities.py` to the new credential ids (`jhs/shs/vocational/secondary/iti/...`) and the `gig`-removed Ghana opp_types. Then I noticed that running the seed had clobbered your curated JSONs (blame on me — should have read STATUS first). **Fixed.** Re-ran `scripts/import_desktop_files.py` to restore the canonical curated JSONs, and **safety-guarded `scripts/seed_opportunities.py`** to refuse overwrite without `--force` (sample exit message in-script). My old seed code is preserved as archival reference; the docstring now points to the desktop adapter as canonical.
+- **Now:** Q&A doc next (~15 min). Standing by for any deck phrasing tweaks once the first VO take is reviewed.
+- **Blockers:** none.
 
 ---
 

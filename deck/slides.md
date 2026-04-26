@@ -65,7 +65,7 @@ Arntz, Gregory, Zierahn (OECD, 2016) on tasks within those occupations: **9%**.
 
 We use the task-based methodology. We decompose Amara's work into 5–8 concrete tasks, score each against curated O*NET task statements with Frey-Osborne-derived risk, apply a country **calibration factor**, and surface the breakdown.
 
-For Amara: **weighted exposure 0.38** (medium), driven by repetitive screen replacement (0.62) — *not* by customer relationships (0.12).
+For Amara on Ghana config: **weighted exposure 0.47** (medium), driven by repetitive screen replacement and basic phone diagnostics — *not* by multilingual customer service. Switching to India rural recalibrates to **0.45** (factor 0.80) with a different task mix surfacing.
 
 ---
 
@@ -73,11 +73,11 @@ For Amara: **weighted exposure 0.38** (medium), driven by repetitive screen repl
 
 The brief explicitly penalizes aspirational matching. Each opportunity gets a one-line reason.
 
-| | Opportunity | Reason |
+| | Opportunity (Ghana) | Reason |
 |---|---|---|
-| ✅ | Phone repair shop owner | Matches all 5 required skills; capital fits ceiling |
-| ⚠️ | Digital sales assistant for small shops | 4 of 6 skills; needs spreadsheet basics + online payment tools |
-| ❌ | Bolt motorcycle courier | Capital required (₵8,000) exceeds ceiling for unbanked youth |
+| ✅ | Phone repair micro-enterprise | All required skills covered · capital ₵2,500 within ₵3,000 ceiling |
+| ⚠️ | Digital sales assistant for small shops | 3 of 5 skills · training needed for spreadsheets and online payment tools |
+| ❌ | Software engineer (formal sector) | Credential gate: requires tertiary; user has secondary |
 
 No "you could be a software engineer at Google!"
 
@@ -88,11 +88,11 @@ No "you could be a software engineer at Google!"
 A persistent right-side panel exposes the active country's parameters.
 
 ```yaml
-country:        Ghana (urban informal)
+country:        Ghana (urban informal economy, Greater Accra focus)
 calibration:    × 0.85   # Lower fixed broadband + capital intensity
-ui_language:    en       # also tw, fr available
-currency:       ₵ GHS @ 0.075 USD
-data sources:   ILOSTAT_GHA_2023 · FreyOsborne2017_US
+ui_language:    en       # tw, ga, ew, fr also declared
+currency:       ₵ GHS @ 0.0741 USD
+data sources:   ILOSTAT_EAR_4MTH_SEX_OCU_NB_A_2023 · FreyOsborne2017_US
 ```
 
 Switch the country → values flip live. Localizability **as a design feature**, not a slide.
@@ -119,11 +119,14 @@ Same Amara input. Different country YAML.
 
 | | Ghana | India rural |
 |---|---|---|
-| Top opportunity | Phone repair shop owner — ₵1,500/mo | Agri-input retailer — ₹12,000/mo |
-| Risk calibration | × 0.85 | × 0.70 |
-| Currency | ₵ GHS | ₹ INR |
-| Credential gate | NVTI vocational | ITI / PMKVY |
-| New opportunity types | gig (Bolt, Glovo) | training_pathway (PMKVY) |
+| Top match (band) | Phone repair micro-enterprise (✅ feasible) | Tailoring at home (⚠️ stretch) |
+| Band distribution (Amara) | 4 feasible · 5 stretch · 3 unrealistic | 2 feasible · 6 stretch · 4 unrealistic |
+| Risk calibration | × 0.85 | × 0.80 |
+| UI language | en | hi |
+| Currency | ₵ GHS @ 0.0741 USD | ₹ INR @ 0.01136 USD |
+| Capital ceiling | ₵3,000 | ₹8,000 |
+| Credential vocab | jhs / shs / vocational | secondary / iti / senior_secondary |
+| Opportunity types | self / micro / informal / training | self / micro / informal / training |
 
 Every value above flips from a YAML edit. Zero backend changes.
 

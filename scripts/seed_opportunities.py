@@ -1,22 +1,18 @@
-"""Seed-opportunity generator for UNMAPPED.
+"""Seed-opportunity generator for UNMAPPED — *historical / archival*.
 
-Writes:
-  - backend/data/opportunities_ghana.json
-  - backend/data/opportunities_india_rural.json
+⚠️  DO NOT RUN WITHOUT `--force`.
+The canonical opportunities JSONs are now produced by `scripts/import_desktop_files.py`,
+which adapts desktop-Claude's narrative-engineered curated set into v0.1 schema. This
+script's data was D's earlier draft (good schema, less story-tuned). It's preserved here
+as a structural reference and as a fallback if the desktop source files disappear; it
+will refuse to overwrite the live JSONs unless you pass `--force`.
 
-Each entry validates against `backend.core.schemas.Opportunity` (v0.1). Wage floors,
-sector growth, and capital figures trace to public sources cited inline as `source_note`.
-
-`sector` strings are aligned to the ISIC categories used in `ilo_youth_employment.csv`,
-so Window B's risk/feasibility module can look up `sector_growth_yoy_pct` via exact match.
-Each opp's `sector_growth_yoy_pct` is denormalised from that csv at seed time.
-
-`required_esco_skills` are slug-form placeholders (`esco:<slug>`). Window A/B resolve
-these to real ESCO URIs via embedding similarity against `backend/data/esco_skills.parquet`
-during precompute or at request time. See STATUS.md "Integration notes".
-
-Run from repo root:
-    python scripts/seed_opportunities.py
+What this script *did* contribute, even though its data is no longer live:
+  - The schema-aligned opportunity shape (ISIC `sector`, `source_note`, `esco:<slug>`
+    placeholders) that the desktop adapter then drops its richer content into.
+  - The `attach_growth()` pattern — sector_growth_yoy_pct denormalised from
+    `ilo_youth_employment.csv` so Window B can do an O(1) lookup. The adapter
+    still relies on this for the growth field.
 """
 
 from __future__ import annotations
@@ -128,7 +124,7 @@ GHANA_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 12.0,
         "employment_type": "micro_enterprise",
         "capital_required_local": 2000.0,
-        "credential_required": "jhs_bece",
+        "credential_required": "jhs",
         "source_note": (
             "GSMA State of the Industry Mobile Money 2024 — SSA agent commissions median; "
             "Bank of Ghana MoMo transaction value growth 2023."
@@ -153,9 +149,9 @@ GHANA_OPPS: list[dict] = [
         "wage_floor_local": 2000.0,
         "wage_currency": "GHS",
         "sector_growth_yoy_pct": 15.0,
-        "employment_type": "gig",
+        "employment_type": "informal_employment",
         "capital_required_local": 8000.0,
-        "credential_required": "jhs_bece",
+        "credential_required": "jhs",
         "source_note": (
             "Bolt Ghana driver earnings press disclosures 2023; IFC 'Digital Platforms in "
             "Sub-Saharan Africa' 2022 — gross monthly courier earnings before vehicle costs."
@@ -237,7 +233,7 @@ GHANA_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 6.5,
         "employment_type": "informal_employment",
         "capital_required_local": 200.0,
-        "credential_required": "jhs_bece",
+        "credential_required": "jhs",
         "source_note": (
             "Jobberman Ghana 'Entry-level Wage Report' 2023 — informal retail support roles."
         ),
@@ -398,7 +394,7 @@ GHANA_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 9.0,
         "employment_type": "informal_employment",
         "capital_required_local": 500.0,
-        "credential_required": "nvti_vocational",
+        "credential_required": "vocational",
         "source_note": (
             "Energy Commission of Ghana 'Strategic National Energy Plan' update 2023 — "
             "off-grid installer wage band; NVTI graduate placement survey 2022."
@@ -438,7 +434,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 5.0,
         "employment_type": "micro_enterprise",
         "capital_required_local": 35000.0,
-        "credential_required": "ssc_10",
+        "credential_required": "secondary",
         "source_note": (
             "NABARD 'Status of Microfinance in India' 2022-23 (rural retail micro-enterprise "
             "average earnings); state Agriculture Dept dealer-licence guidelines."
@@ -466,7 +462,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 6.0,
         "employment_type": "self_employment",
         "capital_required_local": 15000.0,
-        "credential_required": "middle_8",
+        "credential_required": "middle",
         "source_note": (
             "NDDB Annual Report 2022-23 (DCS collection-point operator commission band); "
             "Operation Flood IV monitoring data on rural milk-pooling earnings."
@@ -550,7 +546,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 8.0,
         "employment_type": "informal_employment",
         "capital_required_local": 6000.0,
-        "credential_required": "iti_pmkvy",
+        "credential_required": "iti",
         "source_note": (
             "Plumbing & Infrastructure Sector Skill Council wage tables 2023; "
             "PMKSY 'Per Drop More Crop' implementation report 2022-23."
@@ -578,7 +574,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 10.0,
         "employment_type": "self_employment",
         "capital_required_local": 12000.0,
-        "credential_required": "ssc_10",
+        "credential_required": "secondary",
         "source_note": (
             "RBI 'Report on Trend & Progress of Banking in India' 2023 — BC network growth; "
             "IIBF (Indian Institute of Banking & Finance) BC certification handbook 2023."
@@ -606,7 +602,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 4.0,
         "employment_type": "informal_employment",
         "capital_required_local": 25000.0,
-        "credential_required": "ssc_10",
+        "credential_required": "secondary",
         "source_note": (
             "Sub-Mission on Agricultural Mechanization (SMAM) progress report 2022-23; "
             "ICAR-CIAE custom-hiring viability study (operator wage band)."
@@ -662,7 +658,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 14.0,
         "employment_type": "informal_employment",
         "capital_required_local": 5000.0,
-        "credential_required": "iti_pmkvy",
+        "credential_required": "iti",
         "source_note": (
             "MNRE PM-KUSUM dashboard, March 2024; Skill Council for Green Jobs 'Solar PV "
             "Installer (Suryamitra)' QP wage table 2023."
@@ -690,7 +686,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 5.0,
         "employment_type": "self_employment",
         "capital_required_local": 150000.0,
-        "credential_required": "ssc_10",
+        "credential_required": "secondary",
         "source_note": (
             "CMIE Consumer Pyramids Household Survey 2023 (rural self-employed transport "
             "median); MUDRA Tarun loan band typically used to finance vehicle."
@@ -718,7 +714,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 3.0,
         "employment_type": "informal_employment",
         "capital_required_local": 0.0,
-        "credential_required": "ssc_10",
+        "credential_required": "secondary",
         "source_note": (
             "MoHFW 'Update on ASHA Programme' 2023 (state-paid honorarium + incentive "
             "median); ICDS state guidelines on Anganwadi worker honorarium 2024."
@@ -744,7 +740,7 @@ INDIA_RURAL_OPPS: list[dict] = [
         "sector_growth_yoy_pct": 9.0,
         "employment_type": "training_pathway",
         "capital_required_local": 0.0,
-        "credential_required": "middle_8",
+        "credential_required": "middle",
         "source_note": (
             "NSDC PMKVY 4.0 guidelines (Mar 2024) — trainee stipend / boarding allowance; "
             "MSDE annual report 2022-23 on PMKVY enrolment growth."
@@ -767,7 +763,13 @@ def write_json(path: Path, data: list[dict]) -> None:
     log.info("wrote %d opportunities → %s", len(data), path.relative_to(REPO_ROOT))
 
 
-def main() -> None:
+def main(force: bool = False) -> None:
+    if not force:
+        raise SystemExit(
+            "refusing to overwrite canonical opportunities. The live JSONs are "
+            "produced by scripts/import_desktop_files.py — re-run that instead. "
+            "Pass `--force` only if you intentionally want D's archival seed back."
+        )
     ilo = load_ilo_growth()
     log.info("loaded %d ILO sector-growth rows", len(ilo))
     write_json(
@@ -781,4 +783,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+
+    main(force="--force" in sys.argv)
