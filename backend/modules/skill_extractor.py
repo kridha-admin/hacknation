@@ -26,8 +26,10 @@ import numpy as np
 import pandas as pd
 
 from backend.core.claude_client import claude_json
+from backend.core.config_loader import load_country_config
 from backend.core.embeddings import cosine_topk, embed_texts, load_npy
 from backend.core.schemas import (
+    CountrySlug,
     EvidenceSpan,
     ExtractedPhrase,
     Skill,
@@ -137,9 +139,12 @@ PASS2_SYSTEM = """You disambiguate user-extracted skill phrases against the ESCO
 
 For each input phrase you'll see up to 5 candidate ESCO skills (uri + label + description). Pick the BEST match for the phrase, or return null if none of the candidates is a reasonable match.
 
-Return a confidence score in [0.0, 1.0] reflecting how certain you are the picked candidate is correct. If you return null, set confidence to 0.
+Calibration:
+- Activity phrases (e.g. "help aunt shop whatsapp") describe concrete work — they typically map well to ESCO skills like "provide customer service", "assist customers via messaging apps", "operate a point of sale", "manage a small retail business". MAP THEM to the closest plausible candidate when the candidate is in the right family — confidence in [0.55, 0.80] is appropriate even for imperfect matches.
+- Skill phrases (e.g. "phone repair") usually have a near-exact ESCO entry — confidence in [0.85, 0.99] when the label or description clearly matches.
+- Only return null when NONE of the 5 candidates is in a related occupational family. Don't be precious — recall matters as much as precision for this user.
 
-Be honest. It is better to return null than to force a poor match — we want a HIGH-PRECISION skill list. The user's reputation depends on it.
+Return a confidence score in [0.0, 1.0] reflecting how certain you are the picked candidate is correct. If you return null, set confidence to 0.
 
 Respond with JSON only, in this exact shape:
 {"matches": [{"phrase_id": "...", "esco_uri": "..." or null, "confidence": 0.0_to_1.0, "reasoning": "one short sentence"}]}"""
@@ -243,6 +248,54 @@ def pass2_disambiguate(
     return skills
 
 
+# ---------- Credential normalization (Window B requested) ----------
+
+
+CREDENTIAL_NORMALIZE_SYSTEM = """You normalize free-text credential phrases to a country-specific credential taxonomy.
+
+Given:
+- A list of taxonomy entries: each has an `id` (e.g. "shs_wassce") and a `label` (e.g. "Senior High (WASSCE)")
+- A list of phrases extracted from a user's life-experience text (e.g. "I finished SHS in 2022", "class 10 board pass")
+
+For each phrase, return the best-matching taxonomy `id`, or null if the phrase does not clearly correspond to any taxonomy entry. Match generously: regional/colloquial names ("BECE", "JHS", "matric", "SSC", "WASSCE", "10th board") should map to their formal taxonomy id.
+
+Respond with JSON only:
+{"matches": [{"phrase_index": int, "taxonomy_id": "..." or null}]}"""
+
+
+def normalize_credentials(
+    phrases: list[ExtractedPhrase], country: CountrySlug
+) -> list[tuple[ExtractedPhrase, str | None]]:
+    """Returns list of (phrase, normalized_taxonomy_id_or_None)."""
+    if not phrases:
+        return []
+    cfg = load_country_config(country)
+    tax = [{"id": c.id, "label": c.label} for c in cfg.credential_taxonomy]
+
+    user = (
+        "Taxonomy:\n"
+        + "\n".join(f"  - id: {c['id']}\n    label: {c['label']}" for c in tax)
+        + "\n\nPhrases:\n"
+        + "\n".join(f"  [{i}] {p.phrase!r} (evidence: {p.evidence_quote!r})" for i, p in enumerate(phrases))
+        + "\n\nReturn JSON now."
+    )
+    try:
+        raw = claude_json(system=CREDENTIAL_NORMALIZE_SYSTEM, user=user, max_tokens=600)
+    except Exception as e:  # noqa: BLE001
+        log.warning("credential normalization failed (%s) — leaving raw", e)
+        return [(p, None) for p in phrases]
+
+    matches = raw.get("matches") if isinstance(raw, dict) else raw
+    by_idx: dict[int, str | None] = {}
+    if isinstance(matches, list):
+        for m in matches:
+            try:
+                by_idx[int(m["phrase_index"])] = m.get("taxonomy_id")
+            except (KeyError, ValueError, TypeError):
+                continue
+    return [(p, by_idx.get(i)) for i, p in enumerate(phrases)]
+
+
 # ---------- Uncertainty heuristic ----------
 
 
@@ -298,8 +351,27 @@ def extract_passport(text: str, country: str) -> SkillPassport:
     log.info("pass2: produced %d unique ESCO skills", len(skills))
 
     activities = [p for p in phrases if p.type == "activity"]
-    credentials = [p for p in phrases if p.type == "credential"]
+    credentials_raw = [p for p in phrases if p.type == "credential"]
     languages = [p for p in phrases if p.type == "language"]
+
+    # Normalize credentials to country taxonomy ids so Window B's credential
+    # gate in feasibility.py can do exact-id matching. We fold the taxonomy id
+    # back into the phrase string so it's visible to downstream consumers
+    # without requiring a schema bump.
+    credentials: list[ExtractedPhrase] = []
+    if credentials_raw:
+        normalized = normalize_credentials(credentials_raw, country)  # type: ignore[arg-type]
+        for p, tid in normalized:
+            if tid:
+                credentials.append(p.model_copy(update={"phrase": tid}))
+            else:
+                credentials.append(p)
+        log.info(
+            "credentials normalized: %s",
+            ", ".join(
+                f"{p.evidence_quote!r}→{tid}" for p, tid in normalized
+            ),
+        )
 
     return SkillPassport(
         passport_version="0.1",

@@ -9,7 +9,16 @@ from collections import Counter
 import httpx
 
 BASE = "http://127.0.0.1:8000"
-SAMPLE = "fix phones 5 yrs\nspeak twi eng fr\nhelp aunt shop whatsapp\nlearn python youtube"
+# Richer Amara input — matches BRIEF persona (secondary cert, multilingual, 5y phone repair,
+# helps aunt's shop with WhatsApp + mobile money, self-taught Python).
+SAMPLE = (
+    "finished SHS in 2022, got WASSCE\n"
+    "fix phones 5 yrs - screens batteries charging ports, also reflash software\n"
+    "speak twi english some french for cross-border customers\n"
+    "help aunt small shop with whatsapp orders and mobile money\n"
+    "learn python from youtube, write basic scripts\n"
+    "no formal training certificate"
+)
 
 
 def run(country: str) -> int:
