@@ -39,18 +39,25 @@ opportunity_types:
 credential_taxonomy:
 - id: none
   label: No formal credential
+  isced_level: 0
 - id: primary
   label: Primary (Class 5)
+  isced_level: 1
 - id: middle
   label: Middle school (Class 8)
+  isced_level: 2
 - id: secondary
   label: Secondary (Class 10) / Matric
+  isced_level: 2
 - id: senior_secondary
   label: Senior Secondary (Class 12) / Intermediate
+  isced_level: 3
 - id: iti
   label: ITI / Skill India / vocational certificate
+  isced_level: 4
 - id: tertiary
   label: Graduation / post-graduation
+  isced_level: 6
 currency:
   code: INR
   symbol: ₹

@@ -33,17 +33,26 @@ export function CountUp({
 }: CountUpProps) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-30% 0px" });
+  // `once: true` was holding inView=true after the first run, but on a country
+  // switch the prop `to` changes while the element is already on-screen and
+  // the inView re-trigger never fires — leaving the displayed number frozen
+  // at the prior value (or 0 if the new mount happened off-screen).
+  // Drop `once` so any re-entry, and any change to `to`, kicks the animation.
+  const inView = useInView(ref, { margin: "-30% 0px" });
   const mv = useMotionValue(reduced ? to : 0);
   const display = useTransform(mv, (v) =>
     format ? format(v) : Math.round(v).toString()
   );
 
   useEffect(() => {
-    if (!inView || reduced) {
+    if (reduced) {
       mv.set(to);
       return;
     }
+    if (!inView) return;
+    // Reset to 0 first so the count visibly re-runs on country switch even
+    // when the previous and new values are close.
+    mv.set(0);
     const controls = animate(mv, to, {
       duration,
       ease: easeOut,
@@ -73,7 +82,7 @@ interface BarProps {
 export function Bar({ value, trackClassName, fillClassName, delay = 0 }: BarProps) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15% 0px" });
+  const inView = useInView(ref, { margin: "-15% 0px" });
   const pct = Math.max(0, Math.min(1, value)) * 100;
 
   return (

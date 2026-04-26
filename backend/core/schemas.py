@@ -48,6 +48,10 @@ class ExtractedPhrase(BaseModel):
     phrase: str
     evidence_quote: str
     span: tuple[int, int]
+    # Set only on credential phrases by normalize_credentials — the universal
+    # ISCED 2011 level the credential corresponds to. Lets the feasibility
+    # gate compare across country taxonomies (WASSCE ↔ Class 12 ↔ HSC).
+    isced_level: int | None = Field(default=None, ge=0, le=8)
 
 
 # ---------- Skill ----------
@@ -171,6 +175,12 @@ class CredentialLevel(BaseModel):
 
     id: str
     label: str
+    # UNESCO ISCED 2011 level: 0 pre-primary, 1 primary, 2 lower-secondary,
+    # 3 upper-secondary, 4 post-secondary non-tertiary, 5 short-cycle tertiary,
+    # 6 bachelor, 7 master, 8 doctorate. Used for cross-country credential
+    # comparison: a user's WASSCE (ISCED 3, Ghana) satisfies an Indian opp
+    # requiring "Class 10 / Matric" (ISCED 2). Optional for backward compat.
+    isced_level: int | None = Field(default=None, ge=0, le=8)
 
 
 class DataSources(BaseModel):

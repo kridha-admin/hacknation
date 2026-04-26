@@ -99,7 +99,8 @@ def _credential_levels(cfg: CountryConfig) -> dict[str, int]:
 
 def _user_max_credential_rank(passport: SkillPassport, cfg: CountryConfig) -> int:
     """Highest credential rank the user has, by fuzzy phrase ↔ taxonomy match.
-    Returns -1 if no credentials extracted."""
+    Returns -1 if no credentials extracted. Ordinal-rank fallback only —
+    cross-country gating uses _user_max_isced_level instead."""
     levels = _credential_levels(cfg)
     if not passport.credentials:
         return -1
@@ -117,20 +118,54 @@ def _user_max_credential_rank(passport: SkillPassport, cfg: CountryConfig) -> in
     return best
 
 
+def _user_max_isced_level(passport: SkillPassport) -> int | None:
+    """Highest ISCED level across the user's credentials. Country-independent.
+    Set by skill_extractor.normalize_credentials. Returns None if no credential
+    carries an isced_level."""
+    if not passport.credentials:
+        return None
+    levels = [
+        c.isced_level for c in passport.credentials if c.isced_level is not None
+    ]
+    return max(levels) if levels else None
+
+
 def _credential_gate(opp: Opportunity, passport: SkillPassport, cfg: CountryConfig) -> str | None:
-    """Returns reason string if the gate FAILS (unrealistic), else None."""
+    """Returns reason string if the gate FAILS (unrealistic), else None.
+
+    Two-tier comparison:
+      1. ISCED level — universal across countries (Ghana WASSCE = 3 satisfies
+         India "Secondary (Class 10) / Matric" = 2). Preferred when both the
+         opp's required credential and the user's credential carry isced_level.
+      2. Ordinal rank within the country's taxonomy — fallback when ISCED
+         data is missing.
+    """
     required = opp.credential_required
     if not required or required == "none":
         return None
     levels = _credential_levels(cfg)
     if required not in levels:
-        # Opp references a credential id we don't know; don't block on it.
         log.warning("opp %s requires unknown credential '%s' — skipping gate", opp.id, required)
         return None
+    required_cred = next(
+        (c for c in cfg.credential_taxonomy if c.id == required), None
+    )
+
+    # --- Path A: ISCED comparison (cross-country safe) ---
+    user_isced = _user_max_isced_level(passport)
+    if required_cred and required_cred.isced_level is not None and user_isced is not None:
+        if user_isced >= required_cred.isced_level:
+            return None
+        label = required_cred.label
+        return (
+            f"Requires credential not detected: {label}."
+        )
+
+    # --- Path B: ordinal-rank fallback ---
     required_rank = levels[required]
     user_rank = _user_max_credential_rank(passport, cfg)
     if user_rank < required_rank:
-        label = next((c.label for c in cfg.credential_taxonomy if c.id == required), required)
+        label = required_cred.label if required_cred else required
         return f"Requires credential not detected: {label}."
     return None
 
@@ -239,12 +274,18 @@ def _band_and_reason(
             "stretch",
             f"{n_have} of {n_total} required skills covered; short-term training needed for: {gap_preview}.",
         )
-    # Below stretch threshold by skills alone — but if no credential is required
-    # and capital is within reach (gates already passed), this is still a
-    # training-bridgeable entry point, not "unrealistic".
-    bridgeable = (
-        not opp.credential_required or opp.credential_required == "none"
-    ) and opp.employment_type in {"informal_employment", "training_pathway", "micro_enterprise", "self_employment"}
+    # Below stretch threshold by skills alone — but at this point the user has
+    # ALREADY cleared the credential and capital gates (we only reach this
+    # function when both passed). So if the role is in a training-bridgeable
+    # employment type, low skill overlap is honest "you'd need to learn X",
+    # not "unreachable". The credential gate did the credential filtering;
+    # don't second-guess it here.
+    bridgeable = opp.employment_type in {
+        "informal_employment",
+        "training_pathway",
+        "micro_enterprise",
+        "self_employment",
+    }
     if bridgeable:
         gap_preview = ", ".join(missing_labels[:2]) + (
             f" (+{len(missing_labels) - 2} more)" if len(missing_labels) > 2 else ""

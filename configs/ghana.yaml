@@ -35,16 +35,22 @@ opportunity_types:
 credential_taxonomy:
 - id: none
   label: No formal credential
+  isced_level: 0
 - id: primary
   label: Primary school (BECE not completed)
+  isced_level: 1
 - id: jhs
   label: Junior High School / BECE
+  isced_level: 2
 - id: shs
   label: Senior High School / WASSCE
+  isced_level: 3
 - id: vocational
   label: Technical / vocational certificate (e.g. NVTI)
+  isced_level: 4
 - id: tertiary
   label: Tertiary diploma or degree
+  isced_level: 6
 currency:
   code: GHS
   symbol: ₵

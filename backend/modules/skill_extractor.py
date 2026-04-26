@@ -258,49 +258,82 @@ def pass2_disambiguate(
 # ---------- Credential normalization (Window B requested) ----------
 
 
-CREDENTIAL_NORMALIZE_SYSTEM = """You normalize free-text credential phrases to a country-specific credential taxonomy.
+CREDENTIAL_NORMALIZE_SYSTEM = """You normalize free-text credential phrases to a country-specific credential taxonomy AND assign each one a universal UNESCO ISCED 2011 education level.
+
+ISCED 2011 reference:
+  0 = pre-primary / early childhood
+  1 = primary education (~6 years schooling)
+  2 = lower secondary (e.g. India Class 10 / Matric, Ghana Junior High / BECE, US 9th grade)
+  3 = upper secondary (e.g. India Class 12 / HSC / Intermediate, Ghana Senior High / WASSCE, US 12th grade / High school diploma)
+  4 = post-secondary non-tertiary (vocational certs, ITI, Skill India, Ghana NVTI)
+  5 = short-cycle tertiary (associate degree, diploma)
+  6 = bachelor's (or equivalent)
+  7 = master's
+  8 = doctorate
 
 Given:
-- A list of taxonomy entries: each has an `id` (e.g. "shs_wassce") and a `label` (e.g. "Senior High (WASSCE)")
-- A list of phrases extracted from a user's life-experience text (e.g. "I finished SHS in 2022", "class 10 board pass")
+- A list of taxonomy entries for the user's CURRENT country: each has `id`, `label`, `isced_level`
+- A list of credential phrases extracted from the user's life-experience text
 
-For each phrase, return the best-matching taxonomy `id`, or null if the phrase does not clearly correspond to any taxonomy entry. Match generously: regional/colloquial names ("BECE", "JHS", "matric", "SSC", "WASSCE", "10th board") should map to their formal taxonomy id.
+For EACH phrase, return BOTH:
+  taxonomy_id: best-matching country taxonomy id, or null if no entry matches.
+  isced_level: integer 0–8 — the universal ISCED level the credential corresponds to. ALWAYS provide this when you can identify the credential, even when taxonomy_id is null (e.g. WASSCE in an Indian taxonomy → taxonomy_id null, isced_level 3).
+
+Match generously: BECE/JHS → ISCED 2; WASSCE/SHS → ISCED 3; SSC/Matric/Class 10 → ISCED 2; HSC/Class 12/Intermediate → ISCED 3; NVTI/ITI/PMKVY → ISCED 4; Bachelor/B.Tech/B.Sc → ISCED 6.
 
 Respond with JSON only:
-{"matches": [{"phrase_index": int, "taxonomy_id": "..." or null}]}"""
+{"matches": [{"phrase_index": int, "taxonomy_id": "..." or null, "isced_level": int or null}]}"""
 
 
 def normalize_credentials(
     phrases: list[ExtractedPhrase], country: CountrySlug
-) -> list[tuple[ExtractedPhrase, str | None]]:
-    """Returns list of (phrase, normalized_taxonomy_id_or_None)."""
+) -> list[tuple[ExtractedPhrase, str | None, int | None]]:
+    """Returns list of (phrase, normalized_taxonomy_id, isced_level).
+
+    `isced_level` is universal and country-independent — always populated when
+    Claude can recognise the credential, so cross-country credential gates can
+    compare via ISCED even when the taxonomy_id is null in the current country.
+    """
     if not phrases:
         return []
     cfg = load_country_config(country)
-    tax = [{"id": c.id, "label": c.label} for c in cfg.credential_taxonomy]
+    tax = [
+        {"id": c.id, "label": c.label, "isced_level": c.isced_level}
+        for c in cfg.credential_taxonomy
+    ]
 
     user = (
         "Taxonomy:\n"
-        + "\n".join(f"  - id: {c['id']}\n    label: {c['label']}" for c in tax)
+        + "\n".join(
+            f"  - id: {c['id']}  isced: {c['isced_level']}  label: {c['label']}"
+            for c in tax
+        )
         + "\n\nPhrases:\n"
-        + "\n".join(f"  [{i}] {p.phrase!r} (evidence: {p.evidence_quote!r})" for i, p in enumerate(phrases))
+        + "\n".join(
+            f"  [{i}] {p.phrase!r} (evidence: {p.evidence_quote!r})"
+            for i, p in enumerate(phrases)
+        )
         + "\n\nReturn JSON now."
     )
     try:
-        raw = claude_json(system=CREDENTIAL_NORMALIZE_SYSTEM, user=user, max_tokens=600)
+        raw = claude_json(system=CREDENTIAL_NORMALIZE_SYSTEM, user=user, max_tokens=800)
     except Exception as e:  # noqa: BLE001
         log.warning("credential normalization failed (%s) — leaving raw", e)
-        return [(p, None) for p in phrases]
+        return [(p, None, None) for p in phrases]
 
     matches = raw.get("matches") if isinstance(raw, dict) else raw
-    by_idx: dict[int, str | None] = {}
+    by_idx: dict[int, tuple[str | None, int | None]] = {}
     if isinstance(matches, list):
         for m in matches:
             try:
-                by_idx[int(m["phrase_index"])] = m.get("taxonomy_id")
+                idx = int(m["phrase_index"])
+                tid = m.get("taxonomy_id")
+                isced = m.get("isced_level")
+                isced = int(isced) if isced is not None else None
+                by_idx[idx] = (tid, isced)
             except (KeyError, ValueError, TypeError):
                 continue
-    return [(p, by_idx.get(i)) for i, p in enumerate(phrases)]
+    return [(p, *by_idx.get(i, (None, None))) for i, p in enumerate(phrases)]
 
 
 # ---------- Uncertainty heuristic ----------
@@ -376,12 +409,20 @@ def extract_passport(text: str, country: str) -> SkillPassport:
     log.info("pass2: produced %d unique ESCO skills", len(skills))
 
     credentials: list[ExtractedPhrase] = []
-    for p, tid in normalized:
-        credentials.append(p.model_copy(update={"phrase": tid}) if tid else p)
+    for p, tid, isced in normalized:
+        update: dict = {}
+        if tid:
+            update["phrase"] = tid
+        if isced is not None:
+            update["isced_level"] = isced
+        credentials.append(p.model_copy(update=update) if update else p)
     if normalized:
         log.info(
             "credentials normalized: %s",
-            ", ".join(f"{p.evidence_quote!r}→{tid}" for p, tid in normalized),
+            ", ".join(
+                f"{p.evidence_quote!r}→{tid}(isced={isced})"
+                for p, tid, isced in normalized
+            ),
         )
 
     return SkillPassport(
