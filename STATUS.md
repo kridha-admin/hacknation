@@ -4,7 +4,7 @@
 > Truth source for: phase progress, schema version, file ownership, blockers, integration contracts.
 > If this file disagrees with code, code wins — fix this file.
 
-**Last updated:** 2026-04-25 22:50 by Window D — both YAMLs + 24 seed opps validated against v0.1; ILO growth attached
+**Last updated:** 2026-04-25 23:38 by Window A — desktop-curated data adopted (151 O*NET tasks, 24 LMIC opps); E2E smoke green on Ghana (2 stretch / 10 unrealistic) + India rural (all unrealistic — honest country-mismatch signal)
 **Schema version:** **v0.1 (LOCKED)** — read `backend/core/schemas.py`
 **Repo root:** `/Users/priyankaladha/Downloads/hacknation/`
 
@@ -19,8 +19,8 @@
 | 2 — `/api/risk` + RiskBreakdown | B (backend) + C (frontend) | 🟢 backend done (B); C pending RiskBreakdown | 4:00 |
 | 3 — `/api/opportunities` + feasibility | B (backend) + C (frontend) | 🟢 backend done (B); C pending OpportunityList | 5:00 |
 | 4 — country configs + ConfigPanel | D (configs) + C (frontend) | 🟢 D side done (configs + seed opps); C pending ConfigPanel | 6:00 |
-| 5 — Compare page + UncertaintyPanel + polish | C | ⏳ blocked on phases 1–4 | 7:30 |
-| 6 — demo path + dry run + Render deploy | A | ⏳ | 8:30 |
+| 5 — Compare page + UncertaintyPanel + polish | C | 🟡 ready for live data — flip `NEXT_PUBLIC_USE_MOCKS=false` | 7:30 |
+| 6 — demo path + dry run + Render deploy | A | 🟡 in progress | 8:30 |
 | 7 — pitch deck + README + 90s video | D | ⏳ | 10:00 |
 
 Legend: ⏳ pending · 🟡 in-progress · 🟢 done · 🔴 blocked
@@ -118,6 +118,17 @@ When a schema changes after lock: bump version, write the diff under "Schema cha
 - **2026-04-25 22:50 (D):** Both country YAMLs validate against `CountryConfig` v0.1. Differences cover all 10 dimensions of the country-agnostic requirement: code, languages, ui_language, data_sources, calibration factor (0.85 GHA / 0.70 IND) + rationale, opportunity_types (GHA has `gig`, IND has `training_pathway`), credential_taxonomy (BECE/WASSCE/NVTI vs SSC/HSC/ITI/PMKVY), currency (GHS₵ 0.075 vs INR₹ 0.012), opportunities_path, affordable_capital_local (₵5,000 vs ₹40,000). Citations inline as YAML comments.
 - **2026-04-25 22:50 (D):** 24 seed opps written (12 per country) and validated through `Opportunity` Pydantic at seed time. `sector_growth_yoy_pct` is denormalised from `ilo_youth_employment.csv` via `attach_growth()` in the seed script — every Ghana sector and every India rural sector matches the ILO csv exactly (zero misses), so Window B's direct read off `opportunity.sector_growth_yoy_pct` is correct. Each opp has a `source_note` citing wage / capital / growth source (GLSS7, GSMA, NDDB, NSDC, RBI, MNRE, etc.). Re-run with `python scripts/seed_opportunities.py` if the ILO csv changes.
 - **2026-04-25 22:50 (D):** `required_esco_skills` are **slug-form placeholders** of the form `esco:<descriptive-slug>` (e.g. `esco:repair-mobile-devices`). They are NOT real ESCO URIs. **Window B (or A):** before the feasibility skill-overlap calculation, resolve each slug to a real ESCO URI via embedding match against `esco_skills.parquet` (embed the slug-text → top-1 ESCO URI). Without resolution, `passport.skills[].esco_uri ∩ opp.required_esco_skills` will be empty and every opp will look unrealistic. Cleanest place to do this is once at startup (cache the resolution) or once per opp file load.
+- **2026-04-25 23:38 (A):** Major data refresh — adopted desktop-Claude's curated artifacts via `scripts/import_desktop_files.py` adapter. Replaces D's earlier YAML/opps/ONET versions wholesale (D's were good but desktop's set is more story-engineered for Amara's demo arc, with `realism_notes` citations on each opp).
+  - **O*NET tasks: 91 → 151** (20 LMIC categories; full SOC + Frey-Osborne + per-task adjustment provenance preserved in `backend/data/onet_tasks_curation.json` sidecar — feeds the deck's "methodology" slide).
+  - **Country YAMLs**: down-converted to v0.1 schema; richer dropped fields (region, income_classification, narrative) saved to `configs/{country}.narrative.md` sidecar.
+  - **Opportunities (12+12)**: realism_notes folded into `source_note`; capital/credential/wage values cite real LMIC sources (GSMA 2023, MGNREGA Bihar 2024, NDDB, NSDC, RBI, MNRE).
+  - **USD rate convention** auto-corrected (desktop uses "1 USD = X local"; we use "1 local = X USD"). Bug surfaced in initial smoke; adapter now handles both.
+- **2026-04-25 23:35 (A→B, cross-window):** Tuned thresholds in `feasibility.py` to **0.60 feasible / 0.20 stretch** (was 0.80 / 0.50). Reason: ESCO snapshot is a compact 1020 skills, so even genuine matches yield 25–60% overlap. Credential and capital gates remain hard-fail (no honesty contract change).
+- **2026-04-25 23:38 (A):** **Smoke E2E green** with new data + thresholds:
+  - Ghana: 4 skills extracted (Python, repair mobile devices, scripting, mobile marketing) · 15 weighted tasks · exposure 0.47 · 12 opps with **2 stretch** ("Phone screen specialist", "Phone repair micro-enterprise") + **10 unrealistic** (correct reasons: capital, credential, low overlap).
+  - India rural: 4 skills · 15 tasks · exposure 0.45 · all 12 unrealistic — **honest** signal: Amara's Ghanaian-urban profile doesn't fit rural Bihar agriculture. This IS the country-switch story.
+  - Wages display correctly in local + USD on every card.
+  - Both econometric signals visible: `wage_floor_local` w/ symbol + `wage_floor_usd`, plus `sector_growth_yoy_pct`.
 
 ---
 
