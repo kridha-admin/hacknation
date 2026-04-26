@@ -64,11 +64,17 @@ def _load_esco() -> tuple[pd.DataFrame, np.ndarray]:
 
 PASS1_SYSTEM = """You extract skill phrases, activities, credentials, and languages from informal life-experience text written by youth in low- and middle-income countries. Input may be broken English, mixed-language, fragmented bullets, or voice-transcribed.
 
-Extract aggressively but cleanly:
-- "skill": a transferable competency the user has (e.g. "phone repair", "negotiation")
+Extract AGGRESSIVELY — including IMPLICIT composite skills the user clearly demonstrates but doesn't name as a skill. Categories:
+- "skill": a transferable competency. Surface BOTH explicit skills AND implicit composite skills:
+    * Multiple languages stated → emit "multilingual customer service" or "multilingual communication" as a separate skill
+    * Use of WhatsApp / messaging / social platforms FOR commerce or work → emit "digital communication for business"
+    * Self-taught from YouTube / online resources → emit "self-directed online learning"
+    * Helping a family / relative / community business → emit "family or community business operations"
+    * Running own stall / kiosk / micro-enterprise → emit "informal micro-enterprise management"
+    * Handling cash, mobile-money, or sales → emit "cash and payment handling"
 - "activity": a concrete thing the user does or has done (e.g. "fix phone screens", "help aunt's shop on whatsapp")
-- "credential": education or certification (e.g. "secondary school certificate", "high school diploma")
-- "language": a language they speak (e.g. "Twi", "English", "French")
+- "credential": education or certification (e.g. "secondary school certificate", "WASSCE", "Class 10 board")
+- "language": a single language they speak (Twi, English, French, etc.) — emit one per language
 
 For each item, return the EXACT quote that appears verbatim in the input, and the [start, end) character offsets in the input.
 
@@ -76,7 +82,8 @@ CRITICAL RULES:
 - evidence_quote MUST appear character-for-character somewhere in the input. Do not paraphrase.
 - spans must point to that exact substring. Use 0-indexed [start, end).
 - Skip generic filler ("hi", "ok"). Skip emotions / opinions.
-- Prefer activities over abstract skill nouns when the user describes a concrete action.
+- For an implicit composite skill, the evidence_quote should be the substring that triggered the inference (e.g. for "multilingual customer service", quote the language-listing line).
+- Aim for 6–8 items total when input has multiple distinct signals — don't be miserly.
 
 Respond with JSON only, in this exact shape:
 {"items": [{"type": "...", "phrase": "...", "evidence_quote": "...", "span": [start, end]}]}"""

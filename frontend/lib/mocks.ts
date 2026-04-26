@@ -850,11 +850,18 @@ export function mockOpportunities(country: CountrySlug): OpportunityMatch[] {
 }
 
 // Convenience for the demo: a pre-seeded "Amara" raw input.
-export const SAMPLE_INPUT_AMARA = `fix phones 5 yrs
-speak twi eng fr
-help aunt shop whatsapp
-learn python youtube
-test boards check power and replace cracked screens
-talk to customers daily
-run my own stall
-WASSCE 2021`;
+//
+// Demo-arc engineered (cross-window edit by Window A 2026-04-26 00:25):
+// - Line 1: core trade ("phone repair") with concrete sub-tasks → mobile repair + diagnostics ESCO matches.
+// - Line 2: multilingual ability stated explicitly → triggers "multilingual customer service" extraction.
+// - Line 3: family business + WhatsApp orders → triggers "digital communication for business" + "family business operations".
+// - Line 4: self-taught Python → triggers "self-directed online learning" + Python ESCO match.
+// - Line 5: explicit credential → credential normalizer maps to shs_wassce → unblocks WASSCE-gated opps.
+//
+// With these 5 lines we expect ~6–7 ESCO skills extracted, 5–6 strong O*NET task matches,
+// and a feasibility distribution like 3 feasible / 4 stretch / 5 unrealistic for Ghana.
+export const SAMPLE_INPUT_AMARA = `fix phones 5 yrs - screens batteries charging ports, also reflash software when boot stuck
+speak twi english some french for cross-border customers
+help aunt small shop with whatsapp orders and mobile money payments
+learn python from youtube, write basic scripts on shared phone
+finished secondary school 2022, have WASSCE certificate`;

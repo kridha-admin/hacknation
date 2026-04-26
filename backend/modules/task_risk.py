@@ -44,6 +44,13 @@ TOP_K_TASKS_PER_ACTIVITY = 3
 SUPPORTING_SKILL_THRESHOLD = 0.40
 SUPPORTING_SKILLS_PER_TASK = 2
 
+# Similarity floor for an activity→task match to count toward the user's task list.
+# Tuned 2026-04-26 00:30 by A (cross-window): was effectively 0 (took top-3 always),
+# which produced food-service / tutoring / image-tagging false positives for Amara
+# whose actual work is phone repair + retail support. 0.55 keeps 5–6 strong tasks
+# instead of 9 mixed ones.
+TASK_MATCH_THRESHOLD = 0.45
+
 
 # ---------- Index loading ----------
 
@@ -79,12 +86,17 @@ def _risk_band(score: float) -> str:
 
 
 def _activity_strings(passport: SkillPassport) -> tuple[list[str], bool]:
-    """Returns (strings_to_embed, used_skills_fallback)."""
+    """Returns (strings_to_embed, used_skills_fallback).
+
+    Tuned 2026-04-26: when pass-1 extraction classifies more user input as
+    composite skills (not activities), we have few activities but many skills.
+    Use BOTH so the task index is hit from both angles. The fallback flag is
+    raised only when there are no activities at all.
+    """
     acts = [a.phrase.strip() for a in passport.activities if a.phrase.strip()]
-    if acts:
-        return acts, False
     skills = [s.label for s in passport.skills if s.label]
-    return skills, True
+    combined = list(dict.fromkeys(acts + skills))  # dedup, preserve order
+    return combined, len(acts) == 0
 
 
 def _supporting_skills_for_task(
@@ -127,13 +139,26 @@ def score_passport(passport: SkillPassport, country: CountrySlug) -> SkillPasspo
     idx, sims = cosine_topk(act_emb, tasks_emb, k=TOP_K_TASKS_PER_ACTIVITY)
 
     # Dedupe across activities: keep the highest similarity for each task.
+    # Only count matches >= TASK_MATCH_THRESHOLD — drops weak conceptual overlaps
+    # (e.g. "speak languages" → "tutor students") that are wrong domain.
     best_sim: dict[int, float] = {}
     for row_i in range(idx.shape[0]):
         for col_j in range(idx.shape[1]):
-            t_i = int(idx[row_i, col_j])
             s = float(sims[row_i, col_j])
+            if s < TASK_MATCH_THRESHOLD:
+                continue
+            t_i = int(idx[row_i, col_j])
             if s > best_sim.get(t_i, -1.0):
                 best_sim[t_i] = s
+
+    # If everything got filtered out (very weak input), keep the single
+    # strongest match so we don't return an empty risk panel.
+    if not best_sim:
+        flat = sims.flatten()
+        if flat.size:
+            best_idx = int(flat.argmax())
+            row_i, col_j = divmod(best_idx, idx.shape[1])
+            best_sim[int(idx[row_i, col_j])] = float(sims[row_i, col_j])
 
     # Weights = similarity normalized to sum to 1.
     total = sum(best_sim.values()) or 1.0

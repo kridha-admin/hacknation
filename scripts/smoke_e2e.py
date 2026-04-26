@@ -9,15 +9,14 @@ from collections import Counter
 import httpx
 
 BASE = "http://127.0.0.1:8000"
-# Richer Amara input — matches BRIEF persona (secondary cert, multilingual, 5y phone repair,
-# helps aunt's shop with WhatsApp + mobile money, self-taught Python).
+# Mirror frontend/lib/mocks.ts SAMPLE_INPUT_AMARA — keep these in sync so smoke
+# results match what the demo's "Fill with Amara's example" button produces.
 SAMPLE = (
-    "finished SHS in 2022, got WASSCE\n"
-    "fix phones 5 yrs - screens batteries charging ports, also reflash software\n"
+    "fix phones 5 yrs - screens batteries charging ports, also reflash software when boot stuck\n"
     "speak twi english some french for cross-border customers\n"
-    "help aunt small shop with whatsapp orders and mobile money\n"
-    "learn python from youtube, write basic scripts\n"
-    "no formal training certificate"
+    "help aunt small shop with whatsapp orders and mobile money payments\n"
+    "learn python from youtube, write basic scripts on shared phone\n"
+    "finished secondary school 2022, have WASSCE certificate"
 )
 
 
