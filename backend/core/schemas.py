@@ -127,6 +127,12 @@ class Opportunity(BaseModel):
     sector: str
     isco_group: str | None = None
     required_esco_skills: list[str] = Field(default_factory=list)
+    # Human-readable skill labels — populated by opportunity_loader from the
+    # original slug text (e.g. "esco:repair-mobile-devices" → "repair mobile
+    # devices"). Used by feasibility for semantic match because the resolved
+    # ESCO labels can be off-target when the ideal entry is missing from the
+    # compact snapshot.
+    required_skill_labels: list[str] = Field(default_factory=list)
     wage_floor_local: float
     wage_currency: str
     sector_growth_yoy_pct: float | None = None

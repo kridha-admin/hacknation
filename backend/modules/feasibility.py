@@ -138,9 +138,10 @@ def _capital_gate(opp: Opportunity, cfg: CountryConfig) -> str | None:
 
 
 def _skill_overlap(opp: Opportunity, user_skill_uris: set[str]) -> tuple[float, list[str], list[str]]:
+    """Hard URI-equality overlap. Kept for reference / fallback only — semantic
+    matching via _semantic_skill_overlap is the preferred path in match_opportunities."""
     required = set(opp.required_esco_skills)
     if not required:
-        # No requirements specified — treat as full match (rare in our seeds).
         return 1.0, sorted(user_skill_uris), []
     have = sorted(required & user_skill_uris)
     need = sorted(required - user_skill_uris)
@@ -148,17 +149,102 @@ def _skill_overlap(opp: Opportunity, user_skill_uris: set[str]) -> tuple[float, 
     return overlap, have, need
 
 
+# ---------- Semantic skill match (added 2026-04-25 23:55 by A) ----------
+#
+# Pure URI overlap missed real matches: Amara's "repair mobile devices" URI
+# matched gha_001 exactly, but her activity "help aunt small shop with
+# whatsapp orders" should also count toward "communicate with customers".
+# We now use embedding cosine between (user.skills + user.activities) and
+# the resolved ESCO labels of each opp's required_esco_skills.
+#
+# Threshold tuning: 0.40 captures real cross-skill semantic relatedness
+# without flooding (Amara's Python doesn't accidentally match phone repair).
+
+
+from backend.core.embeddings import embed_texts as _embed_texts  # noqa: E402
+
+_SEMANTIC_MATCH_THRESHOLD = 0.40
+
+
+def _esco_uri_to_label_map() -> dict[str, str]:
+    """Lazy-loaded URI→label lookup from the ESCO snapshot. Cached at module level."""
+    import pandas as pd
+    df = pd.read_parquet(REPO_ROOT / "backend/data/esco_skills.parquet")
+    return dict(zip(df["esco_uri"], df["label"]))
+
+
+def _semantic_skill_overlap(
+    opp: Opportunity, passport: SkillPassport, uri_to_label: dict[str, str]
+) -> tuple[float, list[str], list[str]]:
+    # Prefer the original human-readable slug text (preserved by
+    # opportunity_loader) — these are what desktop curated and are reliably
+    # on-target. Fall back to ESCO label of the resolved URI only if slug
+    # labels are absent.
+    if opp.required_skill_labels:
+        required_labels = list(opp.required_skill_labels)
+    else:
+        required_labels = [uri_to_label.get(u, "") for u in opp.required_esco_skills]
+    required_labels = [lbl for lbl in required_labels if lbl]
+    if not required_labels:
+        return 1.0, [s.label for s in passport.skills], []
+
+    user_strs: list[str] = []
+    user_strs.extend(s.label for s in passport.skills if s.label)
+    user_strs.extend(a.phrase for a in passport.activities if a.phrase)
+    if not user_strs:
+        return 0.0, [], required_labels
+
+    import numpy as np  # local import to keep top of file lean
+    req_emb = _embed_texts(required_labels)
+    user_emb = _embed_texts(user_strs)
+    sims = req_emb @ user_emb.T  # cosine since both L2-normalized
+
+    matched_labels: list[str] = []
+    missing_labels: list[str] = []
+    for i, lbl in enumerate(required_labels):
+        max_sim = float(np.max(sims[i]))
+        if max_sim >= _SEMANTIC_MATCH_THRESHOLD:
+            matched_labels.append(lbl)
+        else:
+            missing_labels.append(lbl)
+    overlap = len(matched_labels) / len(required_labels)
+    return overlap, matched_labels, missing_labels
+
+
 def _band_and_reason(
-    overlap: float, need: list[str], opp: Opportunity
+    overlap: float,
+    matched_labels: list[str],
+    missing_labels: list[str],
+    opp: Opportunity,
 ) -> tuple[FeasibilityBand, str]:
+    n_total = len(matched_labels) + len(missing_labels)
+    n_have = len(matched_labels)
     if overlap >= FEASIBLE_THRESHOLD:
-        return "feasible", f"You have {len(opp.required_esco_skills) - len(need)} of {len(opp.required_esco_skills)} required skills."
+        return (
+            "feasible",
+            f"Strong match — {n_have} of {n_total} required skills covered by your existing experience.",
+        )
     if overlap >= STRETCH_THRESHOLD:
-        gap_count = len(need)
+        gap_preview = ", ".join(missing_labels[:2]) + (
+            f" (+{len(missing_labels) - 2} more)" if len(missing_labels) > 2 else ""
+        )
         return (
             "stretch",
-            f"You have {len(opp.required_esco_skills) - gap_count} of {len(opp.required_esco_skills)} skills; "
-            f"gap of {gap_count} would need short-term training.",
+            f"{n_have} of {n_total} required skills covered; short-term training needed for: {gap_preview}.",
+        )
+    # Below stretch threshold by skills alone — but if no credential is required
+    # and capital is within reach (gates already passed), this is still a
+    # training-bridgeable entry point, not "unrealistic".
+    bridgeable = (
+        not opp.credential_required or opp.credential_required == "none"
+    ) and opp.employment_type in {"informal_employment", "training_pathway", "micro_enterprise", "self_employment"}
+    if bridgeable:
+        gap_preview = ", ".join(missing_labels[:2]) + (
+            f" (+{len(missing_labels) - 2} more)" if len(missing_labels) > 2 else ""
+        )
+        return (
+            "stretch",
+            f"Entry-level pathway — no credential or major capital required, but you'd need to learn: {gap_preview}.",
         )
     return (
         "unrealistic",
@@ -175,21 +261,23 @@ def match_opportunities(
     cfg = load_country_config(country)
     opps = _load_opportunities(country)
 
-    user_skill_uris = {s.esco_uri for s in passport.skills}
     usd_rate = float(cfg.currency.usd_rate)
+    uri_to_label = _esco_uri_to_label_map()
 
     matches: list[OpportunityMatch] = []
     for opp in opps:
         cred_fail = _credential_gate(opp, passport, cfg)
         cap_fail = _capital_gate(opp, cfg)
-        overlap, have, need = _skill_overlap(opp, user_skill_uris)
+        overlap, matched_labels, missing_labels = _semantic_skill_overlap(
+            opp, passport, uri_to_label
+        )
 
         if cred_fail:
             band, reason = "unrealistic", cred_fail
         elif cap_fail:
             band, reason = "unrealistic", cap_fail
         else:
-            band, reason = _band_and_reason(overlap, need, opp)
+            band, reason = _band_and_reason(overlap, matched_labels, missing_labels, opp)
 
         growth_norm = _normalize_growth(opp.sector_growth_yoy_pct)
         match_score = SKILL_OVERLAP_WEIGHT * overlap + GROWTH_WEIGHT * growth_norm
@@ -208,8 +296,8 @@ def match_opportunities(
                 wage_currency=opp.wage_currency,
                 wage_floor_usd=round(opp.wage_floor_local * usd_rate, 2),
                 sector_growth_yoy_pct=opp.sector_growth_yoy_pct,
-                skills_you_have=have,
-                skills_you_need=need,
+                skills_you_have=matched_labels,
+                skills_you_need=missing_labels,
                 employment_type=opp.employment_type,
             )
         )

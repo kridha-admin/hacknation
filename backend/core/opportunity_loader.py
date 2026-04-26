@@ -53,18 +53,32 @@ def load_opportunities(country: CountrySlug) -> list[Opportunity]:
     unique_slugs = list(dict.fromkeys(all_slugs))  # dedup, preserve order
     resolved = resolve_slugs_to_uris(unique_slugs)
 
+    def _slug_to_text(s: str) -> str:
+        """`esco:repair-mobile-devices` → `repair mobile devices`."""
+        s = s[len("esco:") :] if s.startswith("esco:") else s
+        if s.startswith(("http://", "https://")):
+            return s  # already a URI; leave as-is
+        return s.replace("-", " ").replace("_", " ").strip()
+
     out: list[Opportunity] = []
     dropped = 0
     for o in raw:
         slugs = o.get("required_esco_skills") or []
         real_uris: list[str] = []
+        labels: list[str] = []
         for s in slugs:
             uri = resolved.get(s)
+            label = _slug_to_text(s)
             if uri:
                 real_uris.append(uri)
             else:
                 dropped += 1
-        o = {**o, "required_esco_skills": real_uris}
+            # Always keep the human-readable label, even if URI didn't resolve —
+            # feasibility uses these for semantic match (more robust than the
+            # resolver's nearest-neighbor pick when the ideal ESCO entry is
+            # missing from the compact snapshot).
+            labels.append(label)
+        o = {**o, "required_esco_skills": real_uris, "required_skill_labels": labels}
         try:
             out.append(Opportunity.model_validate(o))
         except Exception as e:  # noqa: BLE001
