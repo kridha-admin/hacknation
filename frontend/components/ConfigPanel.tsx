@@ -135,6 +135,21 @@ export function ConfigPanel({ config, loading, className }: Props) {
               ))}
             </div>
           </Row>
+
+          {/* Country-specific honest annotations — only render when defensible. */}
+          {config.country.code === "GHA" && (
+            <p className="mt-1 border-t border-hair pt-3 text-[11px] leading-snug text-muted">
+              + foreign-language signal underweighted (Twi/Fr have low
+              <em> formal-economy</em> demand within Ghana, despite high local
+              utility).
+            </p>
+          )}
+          {config.country.code === "IND-RUR" && (
+            <p className="mt-1 border-t border-hair pt-3 text-[11px] leading-snug text-muted">
+              + agricultural-labour weighted profile; calibration would shift if
+              a clerical/digital profile were dominant.
+            </p>
+          )}
         </dl>
       )}
     </aside>

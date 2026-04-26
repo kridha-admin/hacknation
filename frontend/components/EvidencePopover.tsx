@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Quote } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { EvidenceSpan } from "@/lib/api";
+import { popoverSpring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -28,6 +30,7 @@ export function EvidencePopover({
 }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     if (!open) return;
@@ -67,12 +70,18 @@ export function EvidencePopover({
         {label}
       </button>
 
+      <AnimatePresence>
       {open && (
-        <div
+        <motion.div
           role="dialog"
           aria-label="Evidence quotes"
+          initial={reduced ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.96 }}
+          animate={reduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+          exit={reduced ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.97 }}
+          transition={reduced ? { duration: 0.1 } : popoverSpring}
+          style={{ transformOrigin: "top left" }}
           className={cn(
-            "absolute left-0 z-30 mt-2 w-80 max-w-[90vw] rounded-md border border-slate-200",
+            "absolute left-0 z-30 mt-2 w-80 max-w-[90vw] rounded-md border border-hair",
             "bg-white p-3 text-sm shadow-lg ring-1 ring-black/5"
           )}
         >
@@ -93,16 +102,17 @@ export function EvidencePopover({
             ))}
           </ul>
           {sourceText && evidence[0] && (
-            <div className="mt-3 rounded border border-dashed border-slate-200 bg-slate-50/50 p-2 font-mono text-[11px] leading-relaxed text-slate-600">
+            <div className="mt-3 rounded border border-dashed border-hair bg-paper/60 p-2 font-mono text-[11px] leading-relaxed text-ink/80">
               <span>{sourceText.slice(0, evidence[0].span[0])}</span>
-              <mark className="rounded bg-amber-200/70 px-0.5 text-slate-900">
+              <mark className="evidence-mark">
                 {sourceText.slice(evidence[0].span[0], evidence[0].span[1])}
               </mark>
               <span>{sourceText.slice(evidence[0].span[1])}</span>
             </div>
           )}
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }

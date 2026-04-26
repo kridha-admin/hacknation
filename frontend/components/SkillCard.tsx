@@ -1,5 +1,6 @@
 "use client";
 
+import { motion, useReducedMotion } from "framer-motion";
 import type { Skill } from "@/lib/api";
 import { cn, formatPct } from "@/lib/utils";
 import { EvidencePopover } from "./EvidencePopover";
@@ -18,10 +19,13 @@ function confidenceTone(c: number): string {
 }
 
 export function SkillCard({ skill, sourceText, className }: Props) {
+  const reduced = useReducedMotion();
   return (
-    <div
+    <motion.div
+      whileHover={reduced ? undefined : { y: -2 }}
+      transition={{ type: "spring", stiffness: 320, damping: 24 }}
       className={cn(
-        "rounded-lg border border-slate-200 bg-white p-3 shadow-sm",
+        "rounded-lg border border-hair bg-white p-3 shadow-sm",
         "transition-shadow hover:shadow-md",
         className
       )}
@@ -64,6 +68,6 @@ export function SkillCard({ skill, sourceText, className }: Props) {
           }
         />
       </div>
-    </div>
+    </motion.div>
   );
 }

@@ -47,8 +47,9 @@ SUPPORTING_SKILLS_PER_TASK = 2
 # Similarity floor for an activity→task match to count toward the user's task list.
 # Tuned 2026-04-26 00:30 by A (cross-window): was effectively 0 (took top-3 always),
 # which produced food-service / tutoring / image-tagging false positives for Amara
-# whose actual work is phone repair + retail support. 0.55 keeps 5–6 strong tasks
-# instead of 9 mixed ones.
+# whose actual work is phone repair + retail support. 0.45 keeps 5–6 strong tasks
+# instead of 9 mixed ones; if everything filters, the single strongest match is kept
+# as a fallback so the risk panel is never empty.
 TASK_MATCH_THRESHOLD = 0.45
 
 

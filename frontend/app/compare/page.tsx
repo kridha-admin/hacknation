@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Loader2, Play } from "lucide-react";
+import { motion } from "framer-motion";
 import { ConfigPanel } from "@/components/ConfigPanel";
+import { CountUp } from "@/components/Motion";
 import { OpportunityList } from "@/components/OpportunityList";
 import { RiskBreakdown } from "@/components/RiskBreakdown";
 import { SkillCard } from "@/components/SkillCard";
+import { fadeUp, stagger } from "@/lib/motion";
 import {
   COUNTRY_FLAG,
   COUNTRY_LABEL,
@@ -107,26 +110,29 @@ export default function ComparePage() {
   }, [sides]);
 
   return (
-    <main className="mx-auto w-full max-w-[1400px] px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-      <header className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <div className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500">
+    <main className="mx-auto w-full max-w-[1400px] px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="glass sticky top-0 z-20 -mx-4 mb-6 px-4 py-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <div className="flex items-center justify-between">
+          <div className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
             UNMAPPED · compare
           </div>
-          <h1 className="mt-1 text-2xl font-semibold leading-tight tracking-tight text-ink sm:text-3xl">
-            Same person. Different country. Different future.
-          </h1>
-          <p className="mt-1 max-w-2xl text-sm text-slate-600">
-            One messy input runs through both country configs in parallel — no
-            code changes, just a different YAML.
-          </p>
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1 rounded-md border border-hair bg-white px-3 py-1.5 text-xs font-medium text-ink hover:bg-paper"
+          >
+            ← Edit input
+          </Link>
         </div>
-        <Link
-          href="/"
-          className="inline-flex w-fit items-center gap-1 rounded-md border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
-        >
-          ← Edit input
-        </Link>
+      </div>
+
+      <header className="fade-up">
+        <h1 className="text-2xl font-semibold leading-tight tracking-tightish text-ink sm:text-3xl">
+          Same person. Different country. Different future.
+        </h1>
+        <p className="mt-1 max-w-2xl text-sm text-muted">
+          One messy input runs through both country configs in parallel — no
+          code changes, just a different YAML.
+        </p>
       </header>
 
       <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -174,16 +180,23 @@ export default function ComparePage() {
         </div>
       </section>
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+      <motion.div
+        className="mt-6 grid gap-6 lg:grid-cols-2"
+        variants={stagger(0.12)}
+        initial="hidden"
+        animate="show"
+        key={SIDES.map((c) => sides[c].passport?.user_input_hash ?? "").join("|")}
+      >
         {SIDES.map((c) => (
-          <CountryColumn
-            key={c}
-            country={c}
-            payload={sides[c]}
-            sourceText={text}
-          />
+          <motion.div key={c} variants={fadeUp}>
+            <CountryColumn
+              country={c}
+              payload={sides[c]}
+              sourceText={text}
+            />
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
 
       <p className="mt-8 text-center text-xs text-slate-500">
         Two configs · zero code changes · open infrastructure
@@ -260,6 +273,8 @@ function CountryColumn({
                   ? "warn"
                   : "risk"
           }
+          countUpTo={exposure === null ? undefined : Math.round(exposure * 100)}
+          countUpSuffix={exposure === null ? undefined : "%"}
         />
       </dl>
 
@@ -325,11 +340,15 @@ function Topline({
   value,
   loading,
   tone,
+  countUpTo,
+  countUpSuffix,
 }: {
   label: string;
   value: string;
   loading?: boolean;
   tone?: "ok" | "warn" | "risk";
+  countUpTo?: number;
+  countUpSuffix?: string;
 }) {
   const colour =
     tone === "ok"
@@ -344,8 +363,14 @@ function Topline({
       <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
         {label}
       </div>
-      <div className={`mt-1 font-mono text-xl font-semibold ${colour}`}>
-        {loading ? <span className="text-slate-300">…</span> : value}
+      <div className={`mt-1 font-mono text-xl font-semibold tabular-nums ${colour}`}>
+        {loading ? (
+          <span className="text-slate-300">…</span>
+        ) : typeof countUpTo === "number" ? (
+          <CountUp to={countUpTo} suffix={countUpSuffix} />
+        ) : (
+          value
+        )}
       </div>
     </div>
   );

@@ -1,6 +1,9 @@
 "use client";
 
+import { motion } from "framer-motion";
 import type { TaskRisk } from "@/lib/api";
+import { Bar, CountUp } from "./Motion";
+import { fadeUp, stagger } from "@/lib/motion";
 import { cn, formatPct } from "@/lib/utils";
 
 interface Props {
@@ -84,7 +87,7 @@ export function RiskBreakdown({
             </div>
             <div
               className={cn(
-                "font-mono text-4xl font-semibold leading-none",
+                "font-mono text-4xl font-semibold leading-none tabular-nums",
                 weightedExposure < 0.3
                   ? "text-ok"
                   : weightedExposure < 0.6
@@ -92,15 +95,22 @@ export function RiskBreakdown({
                     : "text-risk"
               )}
             >
-              {formatPct(weightedExposure, 0)}
+              <CountUp to={Math.round(weightedExposure * 100)} suffix="%" />
             </div>
           </div>
         )}
       </div>
 
-      <ul className="mt-5 space-y-3">
-        {sorted.map((t) => (
-          <li key={t.task_id} className="text-sm">
+      <motion.ul
+        className="mt-5 space-y-3"
+        variants={stagger(0.05)}
+        initial="hidden"
+        animate="show"
+        // Re-stagger when the task set changes (country switch).
+        key={sorted.map((t) => t.task_id).join("|")}
+      >
+        {sorted.map((t, i) => (
+          <motion.li key={t.task_id} variants={fadeUp} className="text-sm">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
                 <div className="text-slate-800">{t.statement}</div>
@@ -119,22 +129,15 @@ export function RiskBreakdown({
                 {formatPct(t.risk_score, 0)} {BAND_LABEL[t.risk_band]}
               </span>
             </div>
-            <div
-              className="mt-2 h-2 overflow-hidden rounded-full bg-slate-100"
-              role="img"
-              aria-label={`Risk ${formatPct(t.risk_score, 0)}, weight ${formatPct(
-                t.weight,
-                0
-              )}`}
-            >
-              <div
-                className={cn("h-full rounded-full", BAND_BAR[t.risk_band])}
-                style={{ width: `${Math.round(t.risk_score * 100)}%` }}
-              />
-            </div>
-          </li>
+            <Bar
+              value={t.risk_score}
+              fillClassName={BAND_BAR[t.risk_band]}
+              trackClassName="mt-2"
+              delay={i * 0.04}
+            />
+          </motion.li>
         ))}
-      </ul>
+      </motion.ul>
 
       {calibrationFactor !== undefined && (
         <p className="mt-4 border-t border-slate-100 pt-3 text-[11px] text-slate-500">

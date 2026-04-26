@@ -132,12 +132,19 @@ function OpportunityCard({
   dense?: boolean;
 }) {
   const symbol = config?.currency.symbol ?? opp.wage_currency;
+  const accentLeft: Record<FeasibilityBand, string> = {
+    feasible: "border-l-[rgb(var(--durable))]",
+    stretch: "border-l-[rgb(var(--medium))]",
+    unrealistic: "border-l-[rgb(var(--unrealistic))]",
+  };
 
   return (
     <li
       className={cn(
-        "rounded-lg border bg-white",
-        BAND_CARD[opp.feasibility],
+        "rounded-lg border border-hair bg-white shadow-[0_1px_0_rgba(15,17,21,0.02)]",
+        "border-l-[3px]",
+        accentLeft[opp.feasibility],
+        "transition-shadow hover:shadow-[0_1px_0_rgba(15,17,21,0.02),0_8px_22px_-12px_rgba(15,17,21,0.18)]",
         dense ? "p-3" : "p-4"
       )}
     >
@@ -148,7 +155,7 @@ function OpportunityCard({
             <span className="text-[11px] font-semibold uppercase tracking-wide">
               {BAND_LABEL[opp.feasibility]}
             </span>
-            <span className="text-[11px] text-slate-500">
+            <span className="font-mono text-[11px] text-muted">
               · match {formatPct(opp.match_score, 0)}
             </span>
           </div>
@@ -156,11 +163,11 @@ function OpportunityCard({
             {opp.title}
           </div>
           {!dense && opp.description && (
-            <p className="mt-0.5 line-clamp-2 text-xs text-slate-600">
+            <p className="mt-0.5 line-clamp-2 text-xs text-muted">
               {opp.description}
             </p>
           )}
-          <p className="mt-1 text-xs italic text-slate-700">
+          <p className="mt-1 text-xs italic text-ink/80">
             {opp.feasibility_reason}
           </p>
         </div>
@@ -169,31 +176,33 @@ function OpportunityCard({
       {/* Econometric signals — surfaced visibly per BRIEF §3 */}
       <dl
         className={cn(
-          "mt-3 grid grid-cols-2 gap-2 rounded-md bg-white/60 p-2 text-xs",
+          "mt-3 grid grid-cols-2 gap-2 rounded-md border border-hair/60 bg-paper/60 p-2 text-xs",
           dense && "mt-2"
         )}
       >
         <div>
-          <dt className="text-[10px] uppercase tracking-wide text-slate-500">
+          <dt className="font-mono text-[10px] uppercase tracking-wide text-muted">
             Wage floor (local)
           </dt>
           <dd className="font-mono text-sm font-semibold text-ink">
             {symbol}
             {formatLocal(opp.wage_floor_local)}
-            <span className="ml-1 text-[11px] font-normal text-slate-500">
-              / {formatUsd(opp.wage_floor_usd)}
+            <span className="ml-1 text-[11px] font-normal text-muted">
+              ≈ {formatUsd(opp.wage_floor_usd)}
             </span>
           </dd>
         </div>
         <div>
-          <dt className="text-[10px] uppercase tracking-wide text-slate-500">
+          <dt className="font-mono text-[10px] uppercase tracking-wide text-muted">
             Sector growth (YoY)
           </dt>
           <dd className="flex items-center gap-1 font-mono text-sm font-semibold text-ink">
             <TrendingUp
               className={cn(
                 "h-3.5 w-3.5",
-                (opp.sector_growth_yoy_pct ?? 0) > 0 ? "text-ok" : "text-slate-400"
+                (opp.sector_growth_yoy_pct ?? 0) > 0
+                  ? "text-[rgb(var(--durable))]"
+                  : "text-muted"
               )}
               aria-hidden
             />
@@ -205,13 +214,20 @@ function OpportunityCard({
       </dl>
 
       {!dense && opp.skills_you_need.length > 0 && (
-        <div className="mt-2 text-[11px] text-slate-600">
-          <span className="font-medium text-slate-700">Skills you need: </span>
+        <div className="mt-2 text-[11px] text-muted">
+          <span className="font-medium text-ink">Skills you need: </span>
           {opp.skills_you_need
             .map((s) => s.split("/").pop()?.replace(/-/g, " "))
             .filter(Boolean)
             .join(", ")}
         </div>
+      )}
+
+      {/* Honesty footer — applies to unrealistic only */}
+      {opp.feasibility === "unrealistic" && (
+        <p className="mt-3 border-t border-hair/70 pt-2 text-[11px] italic text-muted">
+          Listed for honesty, not endorsement.
+        </p>
       )}
     </li>
   );

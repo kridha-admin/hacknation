@@ -4,12 +4,15 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Loader2, RefreshCw } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
 import { ConfigPanel } from "@/components/ConfigPanel";
 import { CountrySwitcher } from "@/components/CountrySwitcher";
+import { CountUp } from "@/components/Motion";
 import { OpportunityList } from "@/components/OpportunityList";
 import { RiskBreakdown } from "@/components/RiskBreakdown";
 import { SkillCard } from "@/components/SkillCard";
 import { UncertaintyPanel } from "@/components/UncertaintyPanel";
+import { fadeUp, stagger } from "@/lib/motion";
 import {
   COUNTRY_FLAG,
   COUNTRY_LABEL,
@@ -125,12 +128,14 @@ function PassportContent() {
   const loading = state.stage !== "done" && state.stage !== "idle";
 
   return (
-    <main className="mx-auto w-full max-w-7xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-      <TopBar
-        country={country}
-        onSwitchCountry={onSwitchCountry}
-        loading={loading}
-      />
+    <main className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+      <div className="glass sticky top-0 z-20 -mx-4 mb-4 px-4 py-3 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+        <TopBar
+          country={country}
+          onSwitchCountry={onSwitchCountry}
+          loading={loading}
+        />
+      </div>
 
       {state.error && (
         <div className="mt-4 flex items-center justify-between rounded-lg border border-risk/30 bg-risk/5 p-3 text-sm text-risk">
@@ -286,6 +291,8 @@ function PassportHeader({
                   ? "warn"
                   : "risk"
           }
+          countUpTo={exposure === null ? undefined : Math.round(exposure * 100)}
+          countUpSuffix={exposure === null ? undefined : "%"}
         />
       </div>
       {text && (
@@ -307,11 +314,16 @@ function Stat({
   value,
   loading,
   tone,
+  countUpTo,
+  countUpSuffix,
 }: {
   label: string;
   value: string;
   loading?: boolean;
   tone?: "ok" | "warn" | "risk";
+  /** When provided, render an animated CountUp instead of the static value. */
+  countUpTo?: number;
+  countUpSuffix?: string;
 }) {
   const colour =
     tone === "ok"
@@ -322,12 +334,18 @@ function Stat({
           ? "text-risk"
           : "text-ink";
   return (
-    <div className="rounded-lg border border-slate-100 bg-paper p-3">
+    <div className="rounded-lg border border-hair bg-paper p-3">
       <div className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
         {label}
       </div>
       <div className={`mt-1 font-mono text-2xl font-semibold ${colour}`}>
-        {loading ? <span className="text-slate-300">…</span> : value}
+        {loading ? (
+          <span className="text-slate-300">…</span>
+        ) : typeof countUpTo === "number" ? (
+          <CountUp to={countUpTo} suffix={countUpSuffix} />
+        ) : (
+          value
+        )}
       </div>
     </div>
   );
@@ -372,13 +390,20 @@ function SkillsSection({
       {loading && skills.length === 0 ? (
         <SkillSkeleton />
       ) : (
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        <motion.ul
+          className="mt-4 grid gap-3 sm:grid-cols-2"
+          variants={stagger(0.05)}
+          initial="hidden"
+          animate="show"
+          // Re-stagger when the skill set changes (country switch)
+          key={skills.map((s) => s.esco_uri).join("|")}
+        >
           {skills.map((s) => (
-            <li key={s.esco_uri}>
+            <motion.li key={s.esco_uri} variants={fadeUp}>
               <SkillCard skill={s} sourceText={text ?? undefined} />
-            </li>
+            </motion.li>
           ))}
-        </ul>
+        </motion.ul>
       )}
     </section>
   );

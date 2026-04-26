@@ -5,13 +5,20 @@ For each seed opportunity in the country's opportunities JSON:
      have (ordered by the country's credential_taxonomy), label `unrealistic`.
   2. Hard capital gate — if opp.capital_required_local exceeds the country's
      `affordable_capital_local`, label `unrealistic`.
-  3. Skill overlap gate — overlap = |user.esco ∩ opp.required| / |opp.required|.
-     ≥ 0.80 → feasible. ≥ 0.50 → stretch. else → unrealistic.
+  3. Semantic skill overlap (cosine ≥ 0.40 between each opp required-skill
+     label and any user.skill_label or user.activity_phrase). Bands:
+     ≥ 0.60 feasible, ≥ 0.20 stretch, else unrealistic — *unless* the opp is
+     in a training-bridgeable employment_type (informal / training_pathway /
+     micro_enterprise / self_employment) and has no credential block, in
+     which case it stays in `stretch` with a "no credential or major capital
+     required, but you'd need to learn X" reason.
 
 Match score blends skill overlap (0.7) and a normalized sector-growth signal
 (0.3). Returned list is sorted by feasibility band, then match_score desc.
 
 Returns list[OpportunityMatch] — wrapped by the router into {ok, opportunities}.
+Thresholds tuned 2026-04-25 23:35 by A (cross-window) against the compact
+1020-skill ESCO snapshot — see inline NOTE blocks for full rationale.
 """
 
 from __future__ import annotations
