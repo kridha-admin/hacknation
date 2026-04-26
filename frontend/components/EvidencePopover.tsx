@@ -76,8 +76,8 @@ export function EvidencePopover({
             "bg-white p-3 text-sm shadow-lg ring-1 ring-black/5"
           )}
         >
-          <div className="mb-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-            Evidence (verbatim from input)
+          <div className="mb-2 font-mono text-[11px] uppercase tracking-wide text-slate-500">
+            Why we think you have this skill
           </div>
           <ul className="space-y-2">
             {evidence.map((e, i) => (

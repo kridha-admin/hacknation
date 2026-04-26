@@ -10,16 +10,38 @@ const config: Config = {
     extend: {
       colors: {
         // UNMAPPED palette — calm, evidence-first
-        ink: "#0F172A",
-        paper: "#FAFAF9",
+        ink: "#0F1115",
+        paper: "#F6F7F9",
         accent: "#0EA5E9",
-        warn: "#F59E0B",
+        // semantic
+        warn: "#D97706",
         risk: "#DC2626",
         ok: "#16A34A",
+        durable: "#16A34A",
+        coral: "#DC2626",
+        // hairline border token (paired with border-hair class)
+        hair: "#D7DBE2",
+        muted: "#6E7482",
       },
       fontFamily: {
-        sans: ["ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
-        mono: ["ui-monospace", "SFMono-Regular", "monospace"],
+        sans: [
+          "var(--font-sans)",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Inter",
+          "ui-sans-serif",
+          "system-ui",
+          "sans-serif",
+        ],
+        mono: [
+          "var(--font-mono)",
+          "ui-monospace",
+          "SFMono-Regular",
+          "monospace",
+        ],
+      },
+      letterSpacing: {
+        tightish: "-0.01em",
       },
     },
   },

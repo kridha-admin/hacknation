@@ -343,6 +343,14 @@ function SkillsSection({
   loading: boolean;
 }) {
   const skills = useMemo(() => passport?.skills ?? [], [passport]);
+  const insight = useMemo(() => {
+    if (skills.length === 0) return null;
+    const high = skills.filter((s) => s.confidence >= 0.8).length;
+    const total = skills.length;
+    if (total < 3) return null;
+    return `${high} of ${total} skills extracted with high confidence — each cites verbatim text from your input.`;
+  }, [skills]);
+
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <header className="flex items-end justify-between">
@@ -356,6 +364,11 @@ function SkillsSection({
           <span className="text-xs text-slate-500">{skills.length} skills</span>
         )}
       </header>
+      {insight && (
+        <p className="mt-2 italic text-[13px] leading-snug text-slate-700">
+          {insight}
+        </p>
+      )}
       {loading && skills.length === 0 ? (
         <SkillSkeleton />
       ) : (

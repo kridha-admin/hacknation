@@ -353,31 +353,35 @@ def extract_passport(text: str, country: str) -> SkillPassport:
     log.info("pass1: extracted %d phrases", len(phrases))
 
     sk_phrases = [p for p in phrases if p.type in ("skill", "activity")]
-    log.info("pass2: disambiguating %d skill/activity phrases against ESCO", len(sk_phrases))
-    skills = pass2_disambiguate(sk_phrases, df, emb)
-    log.info("pass2: produced %d unique ESCO skills", len(skills))
-
     activities = [p for p in phrases if p.type == "activity"]
     credentials_raw = [p for p in phrases if p.type == "credential"]
     languages = [p for p in phrases if p.type == "language"]
 
-    # Normalize credentials to country taxonomy ids so Window B's credential
-    # gate in feasibility.py can do exact-id matching. We fold the taxonomy id
-    # back into the phrase string so it's visible to downstream consumers
-    # without requiring a schema bump.
+    # Pass-2 disambig and credential normalization both depend on pass-1 only,
+    # not on each other — run them concurrently to save ~3–4s on the demo path.
+    from concurrent.futures import ThreadPoolExecutor
+
+    log.info(
+        "pass2 + credential-norm: parallel — %d skill/activity phrases, %d credential phrases",
+        len(sk_phrases),
+        len(credentials_raw),
+    )
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        skills_future = pool.submit(pass2_disambiguate, sk_phrases, df, emb)
+        creds_future = pool.submit(
+            normalize_credentials, credentials_raw, country  # type: ignore[arg-type]
+        ) if credentials_raw else None
+        skills = skills_future.result()
+        normalized = creds_future.result() if creds_future is not None else []
+    log.info("pass2: produced %d unique ESCO skills", len(skills))
+
     credentials: list[ExtractedPhrase] = []
-    if credentials_raw:
-        normalized = normalize_credentials(credentials_raw, country)  # type: ignore[arg-type]
-        for p, tid in normalized:
-            if tid:
-                credentials.append(p.model_copy(update={"phrase": tid}))
-            else:
-                credentials.append(p)
+    for p, tid in normalized:
+        credentials.append(p.model_copy(update={"phrase": tid}) if tid else p)
+    if normalized:
         log.info(
             "credentials normalized: %s",
-            ", ".join(
-                f"{p.evidence_quote!r}→{tid}" for p, tid in normalized
-            ),
+            ", ".join(f"{p.evidence_quote!r}→{tid}" for p, tid in normalized),
         )
 
     return SkillPassport(

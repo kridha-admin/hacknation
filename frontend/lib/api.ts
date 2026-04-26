@@ -195,27 +195,36 @@ export async function health() {
   );
 }
 
-// Convenience: chain extract → risk → opportunities + config in one call.
+// Convenience: chain extract → (risk ‖ opportunities) + config in one call.
 // Used by passport page on mount and by Compare page (twice in parallel).
+//
+// Parallelization: config can run alongside extract; risk and opportunities both
+// depend only on the post-extract passport (opps doesn't need passport.tasks),
+// so we fire those concurrently. Cuts ~3–5s off the demo path.
 export async function runPipeline(text: string, country: CountrySlug) {
-  const cfg = await getConfig(country);
-  if (!cfg.ok) return { ok: false as const, error: cfg.error, stage: "config" };
+  const [cfgRes, exRes] = await Promise.all([
+    getConfig(country),
+    extract(text, country),
+  ]);
+  if (!cfgRes.ok)
+    return { ok: false as const, error: cfgRes.error, stage: "config" };
+  if (!exRes.ok)
+    return { ok: false as const, error: exRes.error, stage: "extract" };
 
-  const ex = await extract(text, country);
-  if (!ex.ok) return { ok: false as const, error: ex.error, stage: "extract" };
-
-  const rk = await risk(ex.passport, country);
-  if (!rk.ok) return { ok: false as const, error: rk.error, stage: "risk" };
-
-  const op = await opportunities(rk.passport, country);
-  if (!op.ok)
-    return { ok: false as const, error: op.error, stage: "opportunities" };
+  const [rkRes, opRes] = await Promise.all([
+    risk(exRes.passport, country),
+    opportunities(exRes.passport, country),
+  ]);
+  if (!rkRes.ok)
+    return { ok: false as const, error: rkRes.error, stage: "risk" };
+  if (!opRes.ok)
+    return { ok: false as const, error: opRes.error, stage: "opportunities" };
 
   return {
     ok: true as const,
-    config: cfg.config,
-    passport: rk.passport,
-    opportunities: op.opportunities,
+    config: cfgRes.config,
+    passport: rkRes.passport,
+    opportunities: opRes.opportunities,
   };
 }
 

@@ -77,6 +77,25 @@ export function OpportunityList({
           <p className="mt-1 text-xs text-slate-600">
             Filtered for feasibility — not aspirational matching.
           </p>
+          {(() => {
+            const f = counts.feasible;
+            const s = counts.stretch;
+            const u = counts.unrealistic;
+            if (f + s + u === 0) return null;
+            let text: string;
+            if (f >= 1) {
+              text = `${f} strong match${f === 1 ? "" : "es"} in your existing trade${s > 0 ? `, ${s} reachable with focused training` : ""}.`;
+            } else if (s >= 1) {
+              text = `No exact matches yet — ${s} entry-level pathway${s === 1 ? "" : "s"} would build toward feasible work.`;
+            } else {
+              text = `All ${u} options gated by credentials or capital — your skill profile may fit better in a different country context.`;
+            }
+            return (
+              <p className="mt-2 italic text-[13px] leading-snug text-slate-700">
+                {text}
+              </p>
+            );
+          })()}
         </div>
         <div className="flex items-center gap-3 text-xs text-slate-700">
           <span className="inline-flex items-center gap-1">

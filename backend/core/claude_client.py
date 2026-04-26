@@ -36,18 +36,27 @@ def claude_json(
     user: str,
     max_tokens: int = MAX_TOKENS_DEFAULT,
     temperature: float = 0.0,
+    cache_system: bool = True,
 ) -> Any:
     """Call Claude and return parsed JSON. Retries on transient + parse errors.
 
-    Strategy: include "Respond with JSON only" in system prompt; the model is reliable
-    enough that we don't need a parser library. On parse failure, tenacity retries.
+    Prompt caching is enabled by default on the system prompt — our pass-1 /
+    pass-2 / credential-normalize system prompts are stable across calls, so
+    after the first warm-up the per-call cost drops by ~30-50% on input tokens.
+    The cache TTL is ~5 minutes, which covers a demo session comfortably.
     """
     client = get_client()
+    # System block must be a list of content parts when using cache_control.
+    system_param = (
+        [{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}]
+        if cache_system
+        else system
+    )
     msg = client.messages.create(
         model=MODEL_ID,
         max_tokens=max_tokens,
         temperature=temperature,
-        system=system,
+        system=system_param,  # type: ignore[arg-type]
         messages=[{"role": "user", "content": user}],
     )
     text = "".join(block.text for block in msg.content if getattr(block, "type", None) == "text")

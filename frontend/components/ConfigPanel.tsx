@@ -1,8 +1,41 @@
 "use client";
 
-import { Database, Globe, Languages, SlidersHorizontal } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, Database, Globe, Languages, SlidersHorizontal } from "lucide-react";
 import type { CountryConfig } from "@/lib/api";
 import { cn } from "@/lib/utils";
+
+function CalibrationRationale({ text }: { text: string }) {
+  const [expanded, setExpanded] = useState(false);
+  if (!text) return null;
+  return (
+    <button
+      type="button"
+      onClick={() => setExpanded((v) => !v)}
+      aria-expanded={expanded}
+      className="mt-1 block w-full text-left"
+    >
+      <span className="mb-0.5 inline-flex items-center gap-1 text-[10px] font-mono uppercase tracking-wide text-slate-500 hover:text-ink">
+        Why this factor?
+        <ChevronDown
+          className={cn(
+            "h-3 w-3 transition-transform",
+            expanded && "rotate-180"
+          )}
+          aria-hidden
+        />
+      </span>
+      <p
+        className={cn(
+          "text-[11px] leading-snug text-slate-600",
+          !expanded && "line-clamp-2"
+        )}
+      >
+        {text}
+      </p>
+    </button>
+  );
+}
 
 interface Props {
   config: CountryConfig | null;
@@ -78,9 +111,7 @@ export function ConfigPanel({ config, loading, className }: Props) {
             <div className="font-mono text-base font-semibold text-ink">
               ×{config.automation_calibration.factor.toFixed(2)}
             </div>
-            <p className="mt-1 text-[11px] leading-snug text-slate-600">
-              {config.automation_calibration.rationale}
-            </p>
+            <CalibrationRationale text={config.automation_calibration.rationale} />
           </Row>
 
           <Row icon={<span className="font-mono">{config.currency.symbol}</span>} label="Currency">

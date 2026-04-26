@@ -41,6 +41,21 @@ export function RiskBreakdown({
 }: Props) {
   const sorted = [...tasks].sort((a, b) => b.weight - a.weight);
 
+  // Plain-English insight, computed strictly from the data on screen.
+  const insight = (() => {
+    if (tasks.length === 0) return null;
+    const lowCount = tasks.filter((t) => t.risk_band === "low").length;
+    const highCount = tasks.filter((t) => t.risk_band === "high").length;
+    const total = tasks.length;
+    if (lowCount >= total - highCount && lowCount >= 2) {
+      return `${lowCount} of ${total} tasks score low risk — these are your durable skills.`;
+    }
+    if (highCount >= 2) {
+      return `${highCount} of ${total} tasks score high risk — the routine parts are most exposed.`;
+    }
+    return `Mixed exposure across ${total} tasks — your durable skills offset the routine ones.`;
+  })();
+
   return (
     <section
       className={cn(
@@ -56,6 +71,11 @@ export function RiskBreakdown({
             Task-level, not whole-occupation. Each task scored against curated
             O*NET statements with Frey-Osborne risk.
           </p>
+          {insight && (
+            <p className="mt-2 italic text-[13px] leading-snug text-slate-700">
+              {insight}
+            </p>
+          )}
         </div>
         {weightedExposure !== null && (
           <div className="text-right">

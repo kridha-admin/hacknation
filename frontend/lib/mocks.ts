@@ -23,76 +23,82 @@ import type {
 // Country configs (BRIEF §8.1)
 // -----------------------------------------------------------------------------
 
+// All values mirror configs/ghana.yaml and configs/india_rural.yaml verbatim
+// (data sources, calibration factors, FX, credential taxonomies, capital).
+// If the YAML moves, this moves with it.
 export const mockConfigs: Record<CountrySlug, CountryConfig> = {
   ghana: {
     country: {
       code: "GHA",
       name: "Ghana",
-      display_name: "Ghana (urban informal economy)",
+      display_name: "Ghana (urban informal economy, Greater Accra focus)",
     },
-    languages: ["en", "tw", "fr"],
+    languages: ["en", "tw", "ga", "ew", "fr"],
     ui_language: "en",
     data_sources: {
-      wages: "ILOSTAT_GHA_2023",
-      employment: "ILOSTAT_EMP_TEMP_SEX_AGE_ECO_NB_A",
-      automation_baseline: "FreyOsborne2017_US",
+      wages: "ILOSTAT_EAR_4MTH_SEX_OCU_NB_A_2023",
+      employment: "ILOSTAT_EMP_TEMP_SEX_AGE_ECO_NB_A_2023",
+      automation_baseline: "Frey & Osborne 2017",
     },
     automation_calibration: {
       factor: 0.85,
       rationale:
-        "Lower broadband + capital intensity reduces near-term automation in informal urban sectors.",
+        "Frey-Osborne probabilities reflect US capital intensity and broadband saturation. Ghana's informal-sector dominance, lower capital availability, and uneven broadband access (73 mobile-broadband subs / 100, 2023) reduce near-term automation feasibility for routine occupations by ~15% relative to the US baseline.",
     },
     opportunity_types: [
-      "informal_employment",
       "self_employment",
       "micro_enterprise",
+      "informal_employment",
       "training_pathway",
     ],
     credential_taxonomy: [
       { id: "none", label: "No formal credential" },
-      { id: "primary", label: "Primary education" },
-      { id: "secondary", label: "Secondary school certificate" },
-      { id: "vocational", label: "Vocational training certificate" },
-      { id: "tertiary", label: "Tertiary degree" },
+      { id: "primary", label: "Primary school (BECE not completed)" },
+      { id: "jhs", label: "Junior High School / BECE" },
+      { id: "shs", label: "Senior High School / WASSCE" },
+      { id: "vocational", label: "Technical / vocational certificate (e.g. NVTI)" },
+      { id: "tertiary", label: "Tertiary diploma or degree" },
     ],
-    currency: { code: "GHS", symbol: "₵", usd_rate: 0.083 },
-    opportunities_path: "data/opportunities_ghana.json",
-    affordable_capital_local: 1500,
+    currency: { code: "GHS", symbol: "₵", usd_rate: 0.0741 },
+    opportunities_path: "backend/data/opportunities_ghana.json",
+    affordable_capital_local: 3000,
   },
   india_rural: {
     country: {
-      code: "IND",
-      name: "India",
-      display_name: "India (rural micro-enterprise)",
+      code: "IND-RUR",
+      name: "India (rural)",
+      display_name: "India (rural agricultural economy, Bihar focus)",
     },
-    languages: ["en", "hi"],
-    ui_language: "en",
+    languages: ["hi", "bho", "en", "mai", "ur"],
+    ui_language: "hi",
     data_sources: {
-      wages: "ILOSTAT_IND_2023",
-      employment: "ILOSTAT_EMP_TEMP_SEX_AGE_ECO_NB_A",
-      automation_baseline: "FreyOsborne2017_US",
+      wages: "ILOSTAT_EAR_4MTH_SEX_OCU_NB_A_2023",
+      employment: "PLFS_India_2023",
+      automation_baseline: "Frey & Osborne 2017",
     },
     automation_calibration: {
-      factor: 0.75,
+      factor: 0.8,
       rationale:
-        "Manual agricultural and micro-enterprise tasks dominate; near-term automation pressure is lower than urban Ghana.",
+        "India's rural automation profile is bimodal. Manual labour in agriculture remains cheap relative to capital (pulls risk DOWN). Rural digital services (CSC kiosks, UPI, Jio data) are digitising clerical and last-mile financial roles (pulls risk UP). Net 0.80 reflects the agricultural-labour weighting of the typical Bihar youth profile.",
     },
     opportunity_types: [
       "self_employment",
-      "micro_enterprise",
-      "informal_employment",
       "training_pathway",
+      "informal_employment",
+      "micro_enterprise",
     ],
     credential_taxonomy: [
       { id: "none", label: "No formal credential" },
-      { id: "primary", label: "Primary education" },
-      { id: "secondary", label: "Secondary school certificate" },
-      { id: "iti", label: "ITI / vocational" },
-      { id: "tertiary", label: "Tertiary degree" },
+      { id: "primary", label: "Primary (Class 5)" },
+      { id: "middle", label: "Middle school (Class 8)" },
+      { id: "secondary", label: "Secondary (Class 10) / Matric" },
+      { id: "senior_secondary", label: "Senior Secondary (Class 12) / Intermediate" },
+      { id: "iti", label: "ITI / Skill India / vocational certificate" },
+      { id: "tertiary", label: "Graduation / post-graduation" },
     ],
-    currency: { code: "INR", symbol: "₹", usd_rate: 0.012 },
-    opportunities_path: "data/opportunities_india_rural.json",
-    affordable_capital_local: 12000,
+    currency: { code: "INR", symbol: "₹", usd_rate: 0.01136 },
+    opportunities_path: "backend/data/opportunities_india_rural.json",
+    affordable_capital_local: 8000,
   },
 };
 
